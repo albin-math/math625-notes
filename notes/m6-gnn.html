@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Module 6: Graph Neural Networks – Mathematical Principles of Artificial Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../homework/hw1.html" rel="next">
+<link href="../notes/m5-geometric.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-083871497264fdaee75f0d6f12be389c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m6-gnn.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathematical Principles of Artificial Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../setup/classroom50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accessing Assignments with Classroom 50</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Course Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m1-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m2-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m3-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m4-autodiff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m5-geometric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m6-gnn.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Written Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/hw1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-message-passing" id="toc-sec-message-passing" class="nav-link active" data-scroll-target="#sec-message-passing"><span class="header-section-number">8.1</span> Message Passing: The General Pattern</a>
+  <ul class="collapse">
+  <li><a href="#aggregate-then-update" id="toc-aggregate-then-update" class="nav-link" data-scroll-target="#aggregate-then-update">Aggregate, then update</a></li>
+  <li><a href="#hatmathbf-a-is-a-valid-operatornameaggregate-step" id="toc-hatmathbf-a-is-a-valid-operatornameaggregate-step" class="nav-link" data-scroll-target="#hatmathbf-a-is-a-valid-operatornameaggregate-step"><span class="math inline">\(\hat{\mathbf A}\)</span> is a valid <span class="math inline">\(\operatorname{AGGREGATE}\)</span> step</a></li>
+  </ul></li>
+  <li><a href="#sec-self-loops" id="toc-sec-self-loops" class="nav-link" data-scroll-target="#sec-self-loops"><span class="header-section-number">8.2</span> Self-Loops and Degree Normalization, Revisited</a>
+  <ul class="collapse">
+  <li><a href="#nodes-that-cant-hear-themselves" id="toc-nodes-that-cant-hear-themselves" class="nav-link" data-scroll-target="#nodes-that-cant-hear-themselves">Nodes that can’t hear themselves</a></li>
+  <li><a href="#self-loops-tildemathbf-a-and-tildemathbf-d" id="toc-self-loops-tildemathbf-a-and-tildemathbf-d" class="nav-link" data-scroll-target="#self-loops-tildemathbf-a-and-tildemathbf-d">Self-loops: <span class="math inline">\(\tilde{\mathbf A}\)</span> and <span class="math inline">\(\tilde{\mathbf D}\)</span></a></li>
+  <li><a href="#hatmathbf-a-redefined" id="toc-hatmathbf-a-redefined" class="nav-link" data-scroll-target="#hatmathbf-a-redefined"><span class="math inline">\(\hat{\mathbf A}\)</span>, redefined</a></li>
+  </ul></li>
+  <li><a href="#sec-gcn-layer" id="toc-sec-gcn-layer" class="nav-link" data-scroll-target="#sec-gcn-layer"><span class="header-section-number">8.3</span> The GCN Layer</a>
+  <ul class="collapse">
+  <li><a href="#assembling-the-layer" id="toc-assembling-the-layer" class="nav-link" data-scroll-target="#assembling-the-layer">Assembling the layer</a></li>
+  <li><a href="#a-full-forward-pass-on-p_4" id="toc-a-full-forward-pass-on-p_4" class="nav-link" data-scroll-target="#a-full-forward-pass-on-p_4">A full forward pass on <span class="math inline">\(P_4\)</span></a></li>
+  <li><a href="#where-this-is-headed" id="toc-where-this-is-headed" class="nav-link" data-scroll-target="#where-this-is-headed">Where this is headed</a></li>
+  </ul></li>
+  <li><a href="#sec-gcn-equivariance" id="toc-sec-gcn-equivariance" class="nav-link" data-scroll-target="#sec-gcn-equivariance"><span class="header-section-number">8.4</span> Permutation Equivariance of the GCN</a>
+  <ul class="collapse">
+  <li><a href="#self-loops-dont-break-anything" id="toc-self-loops-dont-break-anything" class="nav-link" data-scroll-target="#self-loops-dont-break-anything">Self-loops don’t break anything</a></li>
+  <li><a href="#the-full-gcn-layer-is-equivariant" id="toc-the-full-gcn-layer-is-equivariant" class="nav-link" data-scroll-target="#the-full-gcn-layer-is-equivariant">The full GCN layer is equivariant</a></li>
+  </ul></li>
+  <li><a href="#sec-training-gnn" id="toc-sec-training-gnn" class="nav-link" data-scroll-target="#sec-training-gnn"><span class="header-section-number">8.5</span> Training a Graph Neural Network</a>
+  <ul class="collapse">
+  <li><a href="#the-recipe-hasnt-changed" id="toc-the-recipe-hasnt-changed" class="nav-link" data-scroll-target="#the-recipe-hasnt-changed">The recipe hasn’t changed</a></li>
+  <li><a href="#semi-supervised-node-classification" id="toc-semi-supervised-node-classification" class="nav-link" data-scroll-target="#semi-supervised-node-classification">Semi-supervised node classification</a></li>
+  <li><a href="#backward-and-why-the-fixed-adjacency-is-free" id="toc-backward-and-why-the-fixed-adjacency-is-free" class="nav-link" data-scroll-target="#backward-and-why-the-fixed-adjacency-is-free">Backward, and why the fixed adjacency is free</a></li>
+  <li><a href="#the-optimizer-step-and-whats-left-to-build" id="toc-the-optimizer-step-and-whats-left-to-build" class="nav-link" data-scroll-target="#the-optimizer-step-and-whats-left-to-build">The optimizer step, and what’s left to build</a></li>
+  </ul></li>
+  <li><a href="#sec-attention" id="toc-sec-attention" class="nav-link" data-scroll-target="#sec-attention"><span class="header-section-number">8.6</span> Where GNNs Go Next: Attention</a>
+  <ul class="collapse">
+  <li><a href="#the-one-thing-still-fixed" id="toc-the-one-thing-still-fixed" class="nav-link" data-scroll-target="#the-one-thing-still-fixed">The one thing still fixed</a></li>
+  <li><a href="#learned-attention-weights-the-gat" id="toc-learned-attention-weights-the-gat" class="nav-link" data-scroll-target="#learned-attention-weights-the-gat">Learned attention weights: the GAT</a></li>
+  <li><a href="#the-connection-to-transformers" id="toc-the-connection-to-transformers" class="nav-link" data-scroll-target="#the-connection-to-transformers">The connection to Transformers</a></li>
+  <li><a href="#module-recap" id="toc-module-recap" class="nav-link" data-scroll-target="#module-recap">Module recap</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m6-gnn.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OUTLINE STATUS: full prose draft complete for all six sections (Message Passing: The
+  General Pattern; Self-Loops and Degree Normalization, Revisited; The GCN Layer; Permutation
+  Equivariance of the GCN; Training a Graph Neural Network; Where GNNs Go Next: Attention), as
+  of 2026-08-16. See design/module-6-plan.md for the full section table, running-example plan,
+  textbook-anchor verification, and the Project 3 scaffold design. Section 6 introduces the
+  course's first Ungraded Challenge callout (DEVELOPMENT_PLAN.md §2.4) -- uses
+  .callout-tip .callout-challenge since no custom Challenge CSS/SCSS exists in the project yet.
+-->
+<!-- PRIMARY TEXTBOOK FOR THIS MODULE
+  HAMILTON = Graph Representation Learning (William L. Hamilton) - free PDF, per-chapter, at
+  cs.mcgill.ca/~wlh/grl_book/. Chapter 5 ("The Graph Neural Network Model") is the anchor for
+  nearly this entire module -- verified 2026-08-15 by direct PDF fetch, not title-matching
+  (see design/module-6-plan.md §3 for the full verification record):
+  - §5.1.1-5.1.3 ("Neural Message Passing" / "The Basic GNN") -- the UPDATE/AGGREGATE
+    framework; anchor for §1. States message-passing layers are "permutation equivariant by
+    design" without deriving it -- §4 of these notes supplies that derivation.
+  - §5.1.4 ("Message Passing with Self-loops") -- anchor for §2's self-loop half.
+  - §5.2.1 ("Neighborhood Normalization") -- motivates degree normalization and names "the
+    symmetric normalization employed by Kipf and Welling [2016a]"; a dedicated "Graph
+    convolutional networks (GCNs)" subsection assembles self-loops + normalization into
+    exactly this module's formula -- anchor for §2's normalization half and for §3.
+  - §5.2.3 ("Neighborhood Attention") -- Veličković et al.'s GAT, cited by name -- anchor for
+    §6's bridge/challenge close.
+  Two gaps Hamilton doesn't fill, both instructor-original by design (see module-6-plan.md
+  §3): §4's algebraic proof that the full GCN layer (with W and sigma) is equivariant, and
+  §5's training-loop material (better served by continuity with Projects 1-2 than a new
+  citation). GDL Ch. 5's "three flavors" (Convolutional/Attentional/Message-passing) framing
+  is optional color, not required, per module-6-plan.md §3.
+
+  Running example: continue the 4-node path graph P_4 from Module 5, now with self-loops
+  added (Atilde = A + I, Dtilde = diag(2,3,3,2)), verified hand-computable. Reserve the
+  Karate Club graph exclusively for Project 3's actual training run and the GAT challenge,
+  matching Hamilton's own Ch. 1 choice of Karate Club as *his* book's running example.
+-->
+<section id="sec-message-passing" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-message-passing"><span class="header-section-number">8.1</span> Message Passing: The General Pattern</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, §5.1.1 (“Overview of the Message Passing Framework”) and §5.1.3 (“The Basic GNN”). Read for the UPDATE/AGGREGATE decomposition and the general shape of a single layer; §5.1.2’s motivating discussion is worth a skim but not required.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="m5-geometric.html#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a> (Module 5) argued that any graph operation has to be consistent under relabeling and robust to a varying number of neighbors. This section shows a mechanism for accomplishing this goal: message passing. Beyond the book, these notes connect message passing directly back to <span class="math inline">\(\hat{\mathbf A}\)</span> itself.</em></p>
+<section id="aggregate-then-update" class="level3">
+<h3 class="anchored" data-anchor-id="aggregate-then-update">Aggregate, then update</h3>
+<p>Every layer of a graph neural network performs the same simple process at every node. We look at the node’s neighbors, and use what we find there to produce a new value for the node. For a given node <span class="math inline">\(u\)</span>, let <span class="math inline">\(\mathbf h_u^{(0)}\)</span> be <span class="math inline">\(u\)</span>’s original feature vector. After applying one layer of the graph neural network, <span class="math inline">\(u\)</span> will have a new feature vector, <span class="math inline">\(\mathbf h_u^{(1)}\)</span>, computed from <span class="math inline">\(\mathbf
+h_u^{(0)}\)</span> and the feature vectors of <span class="math inline">\(u\)</span>’s neighbors. After repeating this process a few times, suppose we’re ready to compute the <span class="math inline">\(k\)</span>-th layer’s output. That is, we want to find <span class="math inline">\(\mathbf h_u^{(k)}\)</span>. Let <span class="math inline">\(N(u)\)</span> be the set of <span class="math inline">\(u\)</span>’s neighbors (its <strong>neighborhood</strong>). A <strong>message-passing layer</strong> computes</p>
+<p><span class="math display">\[\mathbf h_u^{(k)} = \operatorname{UPDATE}\Big(\mathbf h_u^{(k-1)},\ \operatorname{AGGREGATE}\big(\{\mathbf h_v^{(k-1)} : v \in N(u)\}\big)\Big).\]</span></p>
+<p>There are two important ingredients in applying a layer. <span class="math inline">\(\operatorname{AGGREGATE}\)</span> takes the whole set of the neighbors’ current feature vectors and combines them into a single <strong>message</strong>, a vector summarizing “what’s going on in my neighborhood.” <span class="math inline">\(\operatorname{UPDATE}\)</span> then combines that message with the node’s own previous value <span class="math inline">\(\mathbf h_u^{(k-1)}\)</span> to produce the new value <span class="math inline">\(\mathbf h_u^{(k)}\)</span>. This two-step decomposition provides a core infrastructure for message-passing networks. There is a lot of flexibility in what can be used for <span class="math inline">\(\operatorname{AGGREGATE}\)</span> and <span class="math inline">\(\operatorname{UPDATE}\)</span>, and different choices produce different graph neural network architectures.</p>
+<p>There is one important constraint on <span class="math inline">\(\operatorname{AGGREGATE}\)</span>: it has to be <strong>permutation invariant</strong>. That is, the output of <span class="math inline">\(\operatorname{AGGREGATE}\)</span> can’t depend on the order in which the neighbors are listed. If you look closely at the notation, you’ll see that this is indicated by the use of set brackets <span class="math inline">\(\{\cdots\}\)</span> around the neighbors’ feature vectors. Technically, what we have here is a multiset, since it’s possible for two neighbors to have the same feature vector. The key point is that the ordering of the elements in the multiset should not affect the output of <span class="math inline">\(\operatorname{AGGREGATE}\)</span>. Moreover, the definition of <span class="math inline">\(\operatorname{AGGREGATE}\)</span> needs to make sense for any number of neighbors. Examples of aggregation operations that satisfy these requirements include summing, averaging, or taking maxima or minima within the set of neighbors’ feature vectors.</p>
+<p>In fact, we can be even more flexible when defining <span class="math inline">\(\operatorname{AGGREGATE}\)</span>. The only important requirement is permutation invariance. So, in computing the message, <span class="math inline">\(\operatorname{AGGREGATE}\)</span> can use any property of the neighbors that is intrinsic to the graph; it just can’t use any property that depends on the specific labeling or ordering of the neighbors. Specifically, <span class="math inline">\(\operatorname{AGGREGATE}\)</span> can depend on permutation-invariant facts about each neighbor, such as degree.</p>
+</section>
+<section id="hatmathbf-a-is-a-valid-operatornameaggregate-step" class="level3">
+<h3 class="anchored" data-anchor-id="hatmathbf-a-is-a-valid-operatornameaggregate-step"><span class="math inline">\(\hat{\mathbf A}\)</span> is a valid <span class="math inline">\(\operatorname{AGGREGATE}\)</span> step</h3>
+<p>Recall the computation from <a href="m5-geometric.html#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a>: for <span class="math inline">\(P_4\)</span>’s normalized adjacency matrix and the feature vector <span class="math inline">\(\mathbf x = (2,\ 5,\ 5,\ 1)^\top\)</span>,</p>
+<p><span class="math display">\[\hat{\mathbf A}\mathbf x \approx (3.54,\ 3.91,\ 3.21,\ 3.54)^\top.\]</span></p>
+<p>Look at a single entry of this, say node <span class="math inline">\(2\)</span>’s: <span class="math inline">\((\hat{\mathbf A}\mathbf x)_2 =
+\hat A_{21}x_1 + \hat A_{23}x_3\)</span> (the only two nonzero terms in row <span class="math inline">\(2\)</span>, since node <span class="math inline">\(2\)</span>’s neighbors are nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>), where each weight is <span class="math inline">\(\hat A_{2v} =
+1/\sqrt{\deg(2)\deg(v)}\)</span>. This is the kind of weighting the last paragraph allowed for: each neighbor’s contribution is scaled by its own degree, <span class="math inline">\(\deg(1)\)</span> and <span class="math inline">\(\deg(3)\)</span>, together with node <span class="math inline">\(2\)</span>’s own degree. These are facts intrinsic to the graph and independent of the labeling.</p>
+<p>We’ll use this aggregation method (with a small tweak) to build the GCN layer in <a href="#sec-gcn-layer" class="quarto-xref"><span>Section 8.3</span></a>. The choice of <span class="math inline">\(\hat{\mathbf A}\)</span> as the aggregation step is what makes this a GCN; other choices of aggregation lead to different architectures.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: a node’s neighborhood, a message, a message-passing layer, and permutation invariant. You should also be able to state the general <span class="math inline">\(\operatorname{UPDATE}\)</span>/<span class="math inline">\(\operatorname{AGGREGATE}\)</span> decomposition of a message-passing layer; explain why <span class="math inline">\(\operatorname{AGGREGATE}\)</span> can depend on structural facts about each neighbor, like its degree, without breaking permutation invariance, while a dependence on an arbitrary listing order or numeric label would break it; and recognize <span class="math inline">\(\hat{\mathbf A}\mathbf x\)</span> from Module 5 as a valid <span class="math inline">\(\operatorname{AGGREGATE}\)</span> step.</p>
+<hr>
+<!-- CHECKLIST (Section 1 prose draft)
+  [x] UPDATE/AGGREGATE message-passing layer defined via the general formula, matching
+      Hamilton §5.1.1/5.1.3's notation (h_u^(k), N(u))
+  [x] AGGREGATE's set-valued input tied explicitly back to sec-why-not-cnn's two requirements
+      (consistency under relabeling, robustness to varying neighbor count) as a type-signature
+      restatement, not just an assertion
+  [x] Ahat x reinterpreted as an AGGREGATE step on the exact P_4/x=(2,5,5,1) numbers already
+      verified in sec-normalizing (Ahat x ~ (3.54,3.91,3.21,3.54)); gaps (no self-term, no
+      learned params) named explicitly and forward-pointed to sec-self-loops/sec-gcn-layer
+  [x] GCN framed as one instance of the general pattern, not asserted as THE architecture --
+      trimmed by the author to one closing sentence before the self-check ("other choices of
+      aggregation lead to different architectures"), rather than a dedicated subsection
+  [x] Self-check trimmed to match the author's cuts (two things, not four): the general
+      decomposition, and recognizing Ahat x as a valid AGGREGATE step
+  [x] Author cut (2026-08-15) the "Why the pattern is automatically well-behaved" subsection
+      (the informal equivariance preview) as premature/repetitive -- sec-gcn-equivariance will
+      derive this properly for the full GCN layer and doesn't need a preview here
+  [x] Fixed 2026-08-15 (author flagged): the first draft claimed AGGREGATE takes only the
+      neighbors' bare feature vectors, then presented Ahat x as an instance of exactly that --
+      false, since Ahat's weights depend on deg(u)/deg(v), structural information, not feature
+      values. Corrected throughout: AGGREGATE may depend on any permutation-invariant fact
+      about a neighbor (degree included), not just its feature vector; the only thing
+      forbidden is dependence on an arbitrary label or list position. This is the same
+      structure-vs-labels distinction sec-why-not-cnn already draws -- the fix strengthens the
+      callback rather than complicating it.
+  [x] Verify Hamilton citation: §5.1.1/§5.1.3 confirmed via direct PDF fetch 2026-08-15 (see
+      design/module-6-plan.md §3) -- UPDATE/AGGREGATE formula and "permutation equivariant by
+      design" claim both directly verified, not title-matched
+-->
+</section>
+</section>
+<section id="sec-self-loops" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-self-loops"><span class="header-section-number">8.2</span> Self-Loops and Degree Normalization, Revisited</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, §5.1.4 (“Message Passing with Self-loops”) and the opening of §5.2.1 (“Neighborhood Normalization”), through the symmetric-normalization formula credited to Kipf and Welling.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a> mentioned “a small tweak” to turn <span class="math inline">\(\hat{\mathbf A}\)</span>’s aggregation into the GCN architecture. This section defines and explains that tweak.</em></p>
+<section id="nodes-that-cant-hear-themselves" class="level3">
+<h3 class="anchored" data-anchor-id="nodes-that-cant-hear-themselves">Nodes that can’t hear themselves</h3>
+<p>A simple graph, as defined in <a href="m5-geometric.html#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a>, forbids a node from being connected to itself, so <span class="math inline">\(A_{uu} = 0\)</span> for every <span class="math inline">\(u\)</span>. This same zero-diagonal property is inherited by the degree-normalized adjacency matrix <span class="math inline">\(\hat{\mathbf
+A}\)</span>. That means the aggregated message <span class="math inline">\((\hat{\mathbf A}\mathbf x)_u\)</span> depends entirely on <span class="math inline">\(u\)</span>’s <em>neighbors’</em> features and not at all on <span class="math inline">\(u\)</span>’s own features. Two nodes with identical neighborhoods but completely different features of their own would get exactly the same message, which is probably not what we want. We need a way for a node to remember its own features as part of its aggregated message.</p>
+</section>
+<section id="self-loops-tildemathbf-a-and-tildemathbf-d" class="level3">
+<h3 class="anchored" data-anchor-id="self-loops-tildemathbf-a-and-tildemathbf-d">Self-loops: <span class="math inline">\(\tilde{\mathbf A}\)</span> and <span class="math inline">\(\tilde{\mathbf D}\)</span></h3>
+<p>One simple fix is to add a self-loop to every node. That is, each node is considered to be one of its own neighbors.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Adjacency Matrix with Self-Loops).</strong> For a graph with adjacency matrix <span class="math inline">\(\mathbf A\)</span>, <span class="math inline">\(\tilde{\mathbf A} = \mathbf A + \mathbf I\)</span>.</p>
+</div>
+</div>
+<p>Since <span class="math inline">\(A_{uu} = 0\)</span> to begin with, adding <span class="math inline">\(\mathbf I\)</span> sets every diagonal entry to exactly <span class="math inline">\(1\)</span> without disturbing any of the existing off-diagonal entries. For <span class="math inline">\(P_4\)</span>,</p>
+<p><span class="math display">\[\tilde{\mathbf A} = \mathbf A + \mathbf I = \begin{pmatrix} 1&amp;1&amp;0&amp;0 \\ 1&amp;1&amp;1&amp;0 \\ 0&amp;1&amp;1&amp;1 \\ 0&amp;0&amp;1&amp;1 \end{pmatrix}.\]</span></p>
+<p>A node’s degree has to be recomputed to match: with the self-loop counted, every node has exactly one more neighbor than before.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Degree with Self-Loops).</strong> <span class="math inline">\(\tilde{\mathbf D}\)</span> is the diagonal matrix with <span class="math inline">\(\tilde D_{uu} = \sum_j \tilde A_{uj}\)</span>.</p>
+</div>
+</div>
+<p>For <span class="math inline">\(P_4\)</span>, <span class="math inline">\(\tilde{\mathbf D} = \operatorname{diag}(2,\ 3,\ 3,\ 2)\)</span>. Each entry is one larger than the corresponding entry of <span class="math inline">\(\mathbf D\)</span> from <a href="m5-geometric.html#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a>.</p>
+<p>There are many other ways to let a node’s own features participate in its update, but the self-loop approach is easy to understand and to implement, so we’ll use it here. Other approaches can be found in the text.</p>
+</section>
+<section id="hatmathbf-a-redefined" class="level3">
+<h3 class="anchored" data-anchor-id="hatmathbf-a-redefined"><span class="math inline">\(\hat{\mathbf A}\)</span>, redefined</h3>
+<p>From here on, <span class="math inline">\(\hat{\mathbf A}\)</span> means the normalized version of <span class="math inline">\(\tilde{\mathbf
+A}\)</span>, not <span class="math inline">\(\mathbf A\)</span>. Alternatively, you can imagine that we always start with a graph with self-loops on every node.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Normalized Adjacency Matrix, with Self-Loops).</strong> For a graph with self-loop adjacency <span class="math inline">\(\tilde{\mathbf A}\)</span> and self-loop degree matrix <span class="math inline">\(\tilde{\mathbf D}\)</span>, <span class="math display">\[\hat{\mathbf A} = \tilde{\mathbf D}^{-1/2}\tilde{\mathbf A}\tilde{\mathbf D}^{-1/2}.\]</span></p>
+</div>
+</div>
+<p>For <span class="math inline">\(P_4\)</span>, <span class="math inline">\(\tilde{\mathbf D}^{-1/2} = \operatorname{diag}\!\left(\tfrac{1}{\sqrt2},\ \tfrac{1}{\sqrt3},\ \tfrac{1}{\sqrt3},\ \tfrac{1}{\sqrt2}\right)\)</span>, so</p>
+<p><span class="math display">\[\hat{\mathbf A} = \begin{pmatrix} \tfrac12 &amp; \tfrac{1}{\sqrt6} &amp; 0 &amp; 0 \\ \tfrac{1}{\sqrt6} &amp; \tfrac13 &amp; \tfrac13 &amp; 0 \\ 0 &amp; \tfrac13 &amp; \tfrac13 &amp; \tfrac{1}{\sqrt6} \\ 0 &amp; 0 &amp; \tfrac{1}{\sqrt6} &amp; \tfrac12 \end{pmatrix}
+\approx \begin{pmatrix} 0.5 &amp; 0.408 &amp; 0 &amp; 0 \\ 0.408 &amp; 0.333 &amp; 0.333 &amp; 0 \\ 0 &amp; 0.333 &amp; 0.333 &amp; 0.408 \\ 0 &amp; 0 &amp; 0.408 &amp; 0.5 \end{pmatrix}.\]</span></p>
+<p>Every diagonal entry is now nonzero, which allows each node to see its own features in the aggregated message. Applying this new matrix to the feature vector <span class="math inline">\(\mathbf x = (2,\ 5,\ 5,\ 1)^\top\)</span> from <a href="m5-geometric.html#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a> yields</p>
+<p><span class="math display">\[\hat{\mathbf A}\mathbf x \approx (3.04,\ 4.15,\ 3.74,\ 2.54)^\top.\]</span></p>
+<p>Compare this to <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a>‘s original computation without self-loops, <span class="math inline">\(\hat{\mathbf A}\mathbf x \approx (3.54,\ 3.91,\ 3.21,\ 3.54)^\top\)</span>. Nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span>, whose <em>own</em> features (<span class="math inline">\(2\)</span> and <span class="math inline">\(1\)</span>) are lower than their neighbors’, get pulled down; nodes <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, whose own features (<span class="math inline">\(5\)</span> and <span class="math inline">\(5\)</span>) are as high as or higher than what they had before, get pulled up.</p>
+<p>To complete the picture, <a href="#sec-gcn-layer" class="quarto-xref"><span>Section 8.3</span></a> takes this <span class="math inline">\(\hat{\mathbf A}\)</span>, adds a learned weight matrix and a nonlinearity, and assembles the full GCN layer.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: the adjacency matrix with self-loops <span class="math inline">\(\tilde{\mathbf A}\)</span>, the degree matrix with self-loops <span class="math inline">\(\tilde{\mathbf D}\)</span>, and the normalized adjacency matrix with self-loops <span class="math inline">\(\hat{\mathbf A}\)</span>. Given a small graph’s adjacency matrix, you should be able to compute all three by hand, and explain in one or two sentences why <span class="math inline">\(\hat{\mathbf A}\)</span> without self-loops leaves a node’s own features out of its own aggregated message.</p>
+<hr>
+<!-- CHECKLIST (Section 2 prose draft)
+  [x] Motivation: Ahat (no self-loops) has zero diagonal, so a node's own features never enter
+      its own aggregated message -- stated precisely (not "the graph forgets itself" hand-
+      waving), tied to sec-graphs-as-data's "simple graph" definition (A_uu=0 always)
+  [x] Atilde = A+I defined via callout, computed explicitly on P_4
+  [x] Dtilde defined via callout (row sums of Atilde), computed on P_4 -- diag(2,3,3,2),
+      explicitly compared to Module 5's diag(1,2,2,1) to show "+1 per node"
+  [x] Brief aside (not a full subsection, kept lean per the author's Section 1 trims): a
+      separate UPDATE function with its own weight matrix is an equally valid alternative;
+      self-loops are the cheaper option (shared weight matrix), per Hamilton's own framing
+  [x] Ahat redefined via callout on the self-loop graph; symbol reuse flagged explicitly and
+      justified (same formula, different input) rather than silently overloading the symbol --
+      directly following the precision standard set after Section 1's AGGREGATE correction
+  [x] Full Ahat matrix computed on P_4 (exact radicals + 3-decimal approximations, matching
+      Module 5's numeric-presentation convention)
+  [x] Payoff computation: Ahat x with self-loops ~ (3.04,4.15,3.74,2.54), verified by hand
+      against the self-loop-free (3.54,3.91,3.21,3.54) from sec-message-passing; the
+      node-by-node comparison (which entries move up/down, and why) is a genuine numeric
+      confirmation of the section's motivating claim, not just an assertion
+  [x] Forward pointer to sec-gcn-layer (learned W + nonlinearity, the remaining pieces)
+  [x] Self-check covers Atilde/Dtilde/Ahat definitions, hand computation, and the motivating
+      "why" in one sentence
+  [x] Verify Hamilton citation: §5.1.4 ("Message Passing with Self-loops") and the opening of
+      §5.2.1 through the Kipf-and-Welling symmetric-normalization formula, confirmed via direct
+      PDF fetch 2026-08-15 (see design/module-6-plan.md §3); explicitly scoped to stop before
+      the "Graph convolutional networks (GCNs)" subsection, reserved for sec-gcn-layer
+-->
+</section>
+</section>
+<section id="sec-gcn-layer" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-gcn-layer"><span class="header-section-number">8.3</span> The GCN Layer</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, the “Graph convolutional networks (GCNs)” subsection at the end of §5.2.1. Read for how self-loops and normalization combine into the GCN’s actual update rule.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a> built <span class="math inline">\(\operatorname{AGGREGATE}\)</span> but didn’t deal with <span class="math inline">\(\operatorname{UPDATE}\)</span>. <a href="#sec-self-loops" class="quarto-xref"><span>Section 8.2</span></a> fixed <span class="math inline">\(\operatorname{AGGREGATE}\)</span>, so each node can hear itself. But there’s still nothing to learn here; <span class="math inline">\(\hat{\mathbf A}\)</span> is fixed by the graph, and <span class="math inline">\(\operatorname{UPDATE}\)</span> is unspecified. This section supplies the last ingredients to turn this into a trainable model, a learned weight matrix and a nonlinearity. The result is a GCN layer that you’ll implement in Project 3.</em></p>
+<section id="assembling-the-layer" class="level3">
+<h3 class="anchored" data-anchor-id="assembling-the-layer">Assembling the layer</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (GCN Layer).</strong> Given layer-<span class="math inline">\(l\)</span> node features <span class="math inline">\(\mathbf H^{(l)}
+\in \mathbb R^{N \times d_l}\)</span>, a learned weight matrix <span class="math inline">\(\mathbf W^{(l)} \in
+\mathbb R^{d_l \times d_{l+1}}\)</span>, and the self-loop normalized adjacency matrix <span class="math inline">\(\hat{\mathbf A}\)</span> from <a href="#sec-self-loops" class="quarto-xref"><span>Section 8.2</span></a>, a GCN layer computes <span class="math display">\[\mathbf H^{(l+1)} = \sigma\big(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)}\big) \in \mathbb R^{N \times d_{l+1}},\]</span> where <span class="math inline">\(\sigma\)</span> is a nonlinearity (such as ReLU, as in Module 3).</p>
+</div>
+</div>
+<p>As always, you should reinforce the habit of checking shapes. Do all the matrix multiplications make sense? What is the shape of the output? <span class="math inline">\(\hat{\mathbf A}\)</span> is <span class="math inline">\(N \times N\)</span>, so <span class="math inline">\(\hat{\mathbf A}\mathbf H^{(l)}\)</span> is <span class="math inline">\(N
+\times d_l\)</span>, the same shape as <span class="math inline">\(\mathbf H^{(l)}\)</span>, just with every row replaced by its aggregated message. Multiplying by <span class="math inline">\(\mathbf W^{(l)}\)</span> (<span class="math inline">\(d_l \times
+d_{l+1}\)</span>) then gives <span class="math inline">\(N \times d_{l+1}\)</span>. This matrix still has one row per node, but possibly a new feature dimension. <span class="math inline">\(\sigma\)</span> applies entrywise, so it doesn’t change the shape of its argument.</p>
+<p>In the <span class="math inline">\(\operatorname{UPDATE}\)</span>/<span class="math inline">\(\operatorname{AGGREGATE}\)</span> pattern of <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a>: <span class="math inline">\(\hat{\mathbf A}\mathbf H^{(l)}\)</span> is <span class="math inline">\(\operatorname{AGGREGATE}\)</span>. It computes a weighted sum over each node’s neighborhood (itself included, via <a href="#sec-self-loops" class="quarto-xref"><span>Section 8.2</span></a>). That creates the message. Next, multiplying by <span class="math inline">\(\mathbf W^{(l)}\)</span> and applying <span class="math inline">\(\sigma\)</span> is <span class="math inline">\(\operatorname{UPDATE}\)</span>. Notice that every node uses the same <span class="math inline">\(\mathbf W^{(l)}\)</span>, so the number of learned parameters in a layer, <span class="math inline">\(d_l \times d_{l+1}\)</span>, doesn’t depend on <span class="math inline">\(N\)</span> at all. The same layer works whether the graph has <span class="math inline">\(4\)</span> nodes or <span class="math inline">\(4\)</span> million.</p>
+</section>
+<section id="a-full-forward-pass-on-p_4" class="level3">
+<h3 class="anchored" data-anchor-id="a-full-forward-pass-on-p_4">A full forward pass on <span class="math inline">\(P_4\)</span></h3>
+<p>Take <span class="math inline">\(\mathbf H^{(0)} = \mathbf x = (2,\ 5,\ 5,\ 1)^\top\)</span>, the feature vector from <a href="m5-geometric.html#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a> (<span class="math inline">\(N=4\)</span>, <span class="math inline">\(d_0=1\)</span>), and suppose the weight matrix is <span class="math inline">\(\mathbf W^{(0)} = \begin{pmatrix} 1 &amp; -1 \end{pmatrix} \in \mathbb
+R^{1\times2}\)</span>. Then</p>
+<p><span class="math display">\[\mathbf H^{(0)}\mathbf W^{(0)} = \begin{pmatrix} 2&amp;-2\\5&amp;-5\\5&amp;-5\\1&amp;-1 \end{pmatrix}.\]</span></p>
+<p>Recall that one way to think about matrix-matrix multiplication is as the application of the left matrix to each column of the right matrix. If we apply <span class="math inline">\(\hat{\mathbf A}\)</span> from <a href="#sec-self-loops" class="quarto-xref"><span>Section 8.2</span></a> to each column of <span class="math inline">\(\mathbf H^{(0)}\mathbf
+W^{(0)}\)</span> separately, we obtain</p>
+<p><span class="math display">\[\hat{\mathbf A}\mathbf H^{(0)}\mathbf W^{(0)} \approx \begin{pmatrix} 3.04&amp;-3.04\\4.15&amp;-4.15\\3.74&amp;-3.74\\2.54&amp;-2.54 \end{pmatrix}.\]</span></p>
+<p>Finally, apply ReLU entrywise. The first column is entirely positive and passes through unchanged; the second is entirely negative and is zeroed out completely:</p>
+<p><span class="math display">\[\mathbf H^{(1)} = \operatorname{ReLU}\big(\hat{\mathbf A}\mathbf H^{(0)}\mathbf W^{(0)}\big) \approx \begin{pmatrix} 3.04&amp;0\\4.15&amp;0\\3.74&amp;0\\2.54&amp;0 \end{pmatrix}.\]</span></p>
+<p>A second GCN layer could then take <span class="math inline">\(\mathbf H^{(1)}\)</span> as its own input and repeat the same three steps (with a different learnable weight matrix): aggregate, transform, apply nonlinearity — exactly the way stacking layers worked in Module 3.</p>
+</section>
+<section id="where-this-is-headed" class="level3">
+<h3 class="anchored" data-anchor-id="where-this-is-headed">Where this is headed</h3>
+<p><span class="math inline">\(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)}\)</span> and <span class="math inline">\(\hat{\mathbf A}\big(\mathbf
+H^{(l)}\mathbf W^{(l)}\big)\)</span> give the same result, because matrix multiplication is associative, so Project 3’s actual implementation is free to pick whichever order costs less to compute. The project implements a small GCN and trains it, with the Karate Club graph in place of <span class="math inline">\(P_4\)</span>, using the <code>Tensor</code> and <code>backward()</code> you built in Project 2.</p>
+<p>There is one detail we’ve been treating intuitively without proof. Does the architecture we’ve built here, with a learned weight matrix and a nonlinearity, still satisfy the permutation-equivariance property that <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a> asked for? <a href="#sec-gcn-equivariance" class="quarto-xref"><span>Section 8.4</span></a> answers that question.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: the GCN layer. You should be able to state the GCN layer formula <span class="math inline">\(\mathbf H^{(l+1)} =
+\sigma(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)})\)</span>, identify which part is <span class="math inline">\(\operatorname{AGGREGATE}\)</span> and which is <span class="math inline">\(\operatorname{UPDATE}\)</span>, check the shapes of each factor given <span class="math inline">\(N\)</span>, <span class="math inline">\(d_l\)</span>, and <span class="math inline">\(d_{l+1}\)</span>, and, given a small graph, a feature matrix, and a weight matrix, compute one full forward pass by hand.</p>
+<hr>
+<!-- CHECKLIST (Section 3 prose draft)
+  [x] GCN layer defined via callout, matching backward-design's exact formula H^(l+1) =
+      sigma(Ahat H^(l) W^(l)); shapes stated for every factor
+  [x] Shape-check paragraph, explicitly named as the same habit sec-matmul-grad (Module 4)
+      built, not a new one
+  [x] Explicit closure of the UPDATE/AGGREGATE loop opened in sec-message-passing: Ahat H^(l)
+      = AGGREGATE, W^(l)+sigma = UPDATE -- names precisely which piece is which, doesn't just
+      assert "this is a GNN layer"
+  [x] Parameter-count-independent-of-N point made in one sentence (W^(l) is d_l x d_{l+1},
+      same for every node) -- true and relevant to Project 3 generalizing across graph sizes,
+      kept brief per the author's established preference for lean asides
+  [x] Full forward pass computed on P_4: H^(0)=X (d_0=1), W^(0) a 1x2 matrix (deliberately
+      chosen with one negative weight), H^(0)W^(0), Ahat(H^(0)W^(0)) via linearity (second
+      column = -1 * first column, reusing sec-self-loops's own Ahat x computation rather than
+      re-deriving), then ReLU -- verified numerically in Python before writing (3.041, 4.150,
+      3.742, 2.541 in the surviving column, 0 in the dead one)
+  [x] The fully-dead second column is explained precisely rather than avoided or hand-waved:
+      every entry of x is nonnegative, so a negative weight guarantees a fully-negative
+      pre-activation column -- tied explicitly to sec-activations's "dead ReLU" vocabulary from
+      Module 3, turning a slightly unusual-looking result into a correctly-grounded one (same
+      precision standard as Sections 1-2)
+  [x] Associativity remark (Ahat(HW) = (AhatH)W) given as a one-line practical note for
+      Project 3's implementation, not developed further
+  [x] Explicit Project 3 pointer: two stacked layers, Karate Club graph, Ahat fixed/precomputed
+      via requires_grad semantics from Module 4, W(l) the only trainable piece
+  [x] Forward pointer to sec-gcn-equivariance, framed as the natural next question (does this
+      new, LEARNED layer preserve the equivariance sec-message-passing argued informally for
+      plain message-passing?) rather than just "next section covers equivariance"
+  [x] Verify Hamilton citation: the "Graph convolutional networks (GCNs)" subsection at the end
+      of §5.2.1, confirmed via direct PDF fetch 2026-08-15 (see design/module-6-plan.md §3);
+      this course presents the formula in matrix form (matching backward-design and this
+      module's own established Ahat notation) rather than Hamilton's per-node sum form, so no
+      further reconciliation with Hamilton's exact indexing needed
+-->
+</section>
+</section>
+<section id="sec-gcn-equivariance" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-gcn-equivariance"><span class="header-section-number">8.4</span> Permutation Equivariance of the GCN</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> this proof doesn’t appear to be in any of our textbooks. But, the proof is straightforward, so we’ll just show it here.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-gcn-layer" class="quarto-xref"><span>Section 8.3</span></a> closed by asking whether the GCN layer, now with a learned <span class="math inline">\(\mathbf W\)</span> and a nonlinearity <span class="math inline">\(\sigma\)</span>, still has the permutation-equivariance property. This section shows that the answer is yes.</em></p>
+<section id="self-loops-dont-break-anything" class="level3">
+<h3 class="anchored" data-anchor-id="self-loops-dont-break-anything">Self-loops don’t break anything</h3>
+<p><em>Proof.</em> <a href="m5-geometric.html#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a> proved <span class="math inline">\(\hat{\mathbf A}' = \mathbf P\hat{\mathbf
+A}\mathbf P^\top\)</span>, where <span class="math inline">\(\hat{\mathbf A}\)</span> was built from <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf D\)</span>. <a href="#sec-self-loops" class="quarto-xref"><span>Section 8.2</span></a> replaced those with <span class="math inline">\(\tilde{\mathbf A} = \mathbf
+A+\mathbf I\)</span> and <span class="math inline">\(\tilde{\mathbf D}\)</span>. The original proof didn’t rely on the lack of self-loops, so it should still work, but we can also just verify the property directly. Since <span class="math inline">\(\mathbf P^\top = \mathbf P^{-1}\)</span> for any permutation matrix, <span class="math inline">\(\mathbf{PIP}^\top = \mathbf{PP}^\top = \mathbf I\)</span>, so</p>
+<p><span class="math display">\[\tilde{\mathbf A}' = \mathbf A' + \mathbf I = \mathbf{PAP}^\top + \mathbf{PIP}^\top = \mathbf P(\mathbf A+\mathbf I)\mathbf P^\top = \mathbf P\tilde{\mathbf A}\mathbf P^\top.\]</span></p>
+<p>With that checked, <a href="m5-geometric.html#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a>’s entire argument, applied to <span class="math inline">\(\tilde{\mathbf A}\)</span> and <span class="math inline">\(\tilde{\mathbf D}\)</span> instead of <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf
+D\)</span>, gives <span class="math inline">\(\hat{\mathbf A}' = \mathbf P\hat{\mathbf A}\mathbf P^\top\)</span> for the self-loop version of <span class="math inline">\(\hat{\mathbf A}\)</span> too, unchanged. <span class="math inline">\(\blacksquare\)</span></p>
+</section>
+<section id="the-full-gcn-layer-is-equivariant" class="level3">
+<h3 class="anchored" data-anchor-id="the-full-gcn-layer-is-equivariant">The full GCN layer is equivariant</h3>
+<p><em>Proof.</em> Write <span class="math inline">\(\mathbf H'^{(l)}\)</span> for the layer-<span class="math inline">\(l\)</span> features we’d get running the same network on the relabeled graph, <span class="math inline">\(\mathbf A' = \mathbf{PAP}^\top\)</span> and <span class="math inline">\(\mathbf x'
+= \mathbf{Px}\)</span>. At layer <span class="math inline">\(0\)</span>, <span class="math inline">\(\mathbf H'^{(0)} = \mathbf x' = \mathbf{Px} =
+\mathbf P\mathbf H^{(0)}\)</span>, equivariant by definition. Now we apply induction. We have our base case. Suppose layer <span class="math inline">\(l\)</span>’s output is equivariant: <span class="math inline">\(\mathbf
+H'^{(l)} = \mathbf P\mathbf H^{(l)}\)</span>. Then</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf H'^{(l+1)} &amp;= \sigma\big(\hat{\mathbf A}'\mathbf H'^{(l)}\mathbf W^{(l)}\big) \\
+&amp;= \sigma\big((\mathbf P\hat{\mathbf A}\mathbf P^\top)(\mathbf P\mathbf H^{(l)})\mathbf W^{(l)}\big) \\
+&amp;= \sigma\big(\mathbf P\hat{\mathbf A}(\mathbf P^\top\mathbf P)\mathbf H^{(l)}\mathbf W^{(l)}\big) \\
+&amp;= \sigma\big(\mathbf P\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)}\big) &amp; (\mathbf P^\top\mathbf P = \mathbf I)\\
+&amp;= \sigma\big(\mathbf P\,(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)})\big) &amp; (\text{associativity})\\
+&amp;= \mathbf P\,\sigma\big(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)}\big) &amp; (\sigma\text{ acts entrywise})\\
+&amp;= \mathbf P\mathbf H^{(l+1)}.
+\end{aligned}
+\]</span></p>
+<p>To understand this proof, it’s important to understand the three steps in the middle. <span class="math inline">\(\mathbf P^\top\mathbf P = \mathbf I\)</span> uses a fact about permutation matrices. Associativity allows us to “peel off” the permutation matrix on the left of the product. Finally, the fact that <span class="math inline">\(\sigma\)</span> acts entrywise means that it commutes with the permutation. In other words, we can either permute the rows first and then apply <span class="math inline">\(\sigma\)</span>, or we can apply <span class="math inline">\(\sigma\)</span> first and then permute the rows. The result is the same either way.</p>
+<p>The conclusion is that if we permute the graph and features, then the same permutation is applied to the output of every GCN layer and, eventually, to the final output of the network. This shows that the GCN architecture is permutation equivariant. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: the self-loop relabeling identity <span class="math inline">\(\mathbf{PIP}^\top = \mathbf I\)</span>, and the permutation-equivariance argument for the full GCN layer. You should be able to show that <span class="math inline">\(\tilde{\mathbf A}\)</span> (and hence the self-loop <span class="math inline">\(\hat{\mathbf A}\)</span>) relabels correctly, using <span class="math inline">\(\mathbf{PIP}^\top = \mathbf I\)</span>; walk through the three-step argument that <span class="math inline">\(\mathbf H^{(l+1)} =
+\sigma(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)})\)</span> is equivariant; and state, in one sentence each, why the <span class="math inline">\(\mathbf P^\top\mathbf P=\mathbf I\)</span> step, the associativity step, and the entrywise-<span class="math inline">\(\sigma\)</span> step each hold.</p>
+<hr>
+<!-- CHECKLIST (Section 4 prose draft)
+  [x] Preliminary lemma: Atilde relabels correctly (Atilde' = P Atilde P^T), proved via
+      PIP^T=I rather than asserted -- earns the "self-loops don't break equivariance" claim
+      instead of hand-waving it, closing the one genuine gap between sec-invariance-
+      equivariance's proof (plain A, D) and this module's self-loop A/D
+  [x] Explicitly states this reduces to reapplying sec-invariance-equivariance's own argument
+      verbatim to Atilde/Dtilde rather than re-deriving Ahat'=P Ahat P^T from scratch --
+      economical, cites the existing proof as a black box once the one new fact (self-loops
+      relabel correctly) is established
+  [x] Full GCN layer equivariance proof: induction setup (base case H^(0)=X trivial, inductive
+      step shown), then the five-line computation reusing Ahat'=P Ahat P^T from
+      sec-invariance-equivariance/the lemma above
+  [x] The three distinct reasons behind the three middle steps (P^T P=I / associativity /
+      entrywise-sigma-commutes) are named and distinguished explicitly, not left as "clearly
+      true" -- matches the precision standard from Sections 1-3: each claim gets its own
+      one-sentence justification rather than being bundled into "it obviously works out"
+  [x] Verified numerically before writing (Python, P4, swap-1-and-4 permutation from
+      sec-permutations, W^(0)=(1,-1) from sec-gcn-layer's own worked example): direct
+      relabel-then-run output matches P times the original H^(1) exactly. Not included as a
+      worked table in the prose itself, keeping the section to pure derivation (matching
+      sec-invariance-equivariance's own economical style, which also has no separate numeric
+      spot-check after its algebra) -- available to add if a concrete P_4 confirmation is
+      wanted alongside the algebra
+  [x] Self-check covers the self-loop lemma and all three steps of the main proof
+  [x] Read-first callout is honest about there being no textbook source, pointing back at
+      sec-invariance-equivariance as the real prerequisite instead, matching the M5 §4
+      ("Specializing to the Domain") precedent for a section with no single external anchor
+-->
+</section>
+</section>
+<section id="sec-training-gnn" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-training-gnn"><span class="header-section-number">8.5</span> Training a Graph Neural Network</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> this section just assembles pieces from previous sections.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: in <a href="#sec-gcn-layer" class="quarto-xref"><span>Section 8.3</span></a> we defined a trainable GCN layer, and in <a href="#sec-gcn-equivariance" class="quarto-xref"><span>Section 8.4</span></a> we proved it behaves the way a graph model should. Now, we need to train it. For that, we can use all the pieces we’ve been building throughout the course: the training loop from Module 2, the forward pass and cross-entropy from Module 3, the <code>Tensor</code> and <code>backward()</code> from Module 4. This section shows how to assemble these pieces to define and train a GCN.</em></p>
+<section id="the-recipe-hasnt-changed" class="level3">
+<h3 class="anchored" data-anchor-id="the-recipe-hasnt-changed">The recipe hasn’t changed</h3>
+<p>The high-level structure is exactly what it was before.</p>
+<ol type="1">
+<li>Perform a forward pass.</li>
+<li>Compute a loss.</li>
+<li>Call <code>backward()</code> to compute gradients.</li>
+<li>Take a gradient step with an optimizer.</li>
+</ol>
+<p>Repeat until convergence.</p>
+</section>
+<section id="semi-supervised-node-classification" class="level3">
+<h3 class="anchored" data-anchor-id="semi-supervised-node-classification">Semi-supervised node classification</h3>
+<p>Suppose we stack GCN layers the way <a href="#sec-gcn-layer" class="quarto-xref"><span>Section 8.3</span></a> described. This gives us a sequence <span class="math inline">\(\mathbf x = \mathbf H^{(0)} \to \mathbf H^{(1)} \to \cdots \to \mathbf
+H^{(\text{final})}\)</span>. People often think of these intermediate matrices as “embeddings” of the nodes. Each row of <span class="math inline">\(\mathbf H^{(l)}\)</span> is a vector associated with a corresponding node, so we can picture each <span class="math inline">\(H^{(l)}\in\mathbb{R}^{N
+\times d_l}\)</span> as a table of coordinates. This places the nodes into some <span class="math inline">\(d_l\)</span>-dimensional space. The picture we should have in mind is that the GCN is learning a sequence of such embeddings. It moves the nodes around in these spaces, trying to arrange them in a way that makes the overall task easier. For example, in classification problems, the GCN will try to move nodes with the same label closer together in the embedding space.</p>
+<p>How we treat the final layer’s output depends on the task. Suppose we want to do node classification. In that case, we treat the final layer’s output rows as class scores, with one row per node. We can turn each row into a probability distribution using softmax, and then score the predicted distribution against true labels using cross-entropy. Basically, we do what we did in <a href="m3-networks.html#sec-softmax" class="quarto-xref"><span>Section 5.3</span></a>, but for each node.</p>
+<p>But we need to be a little careful. What kind of data do we have? Here are a couple of examples to show the different kinds of options.</p>
+<ol type="1">
+<li>We may have a sequence of graphs. Some of the graphs have all of their nodes labeled, and some have none. In that case, we want to learn the labeling from the labeled graphs and then apply the model to the unlabeled graphs.</li>
+<li>Alternatively, we might just have a single graph, but only a few of the nodes are labeled. In that case, we want to learn how to label the remaining nodes from the few labeled ones.</li>
+</ol>
+<p>And, of course, there’s still the possibility of graph-level tasks and — something we haven’t even mentioned yet — edge-level tasks. Basically, there are a lot of different ways to set up a graph learning problem, and we can’t cover all of them here. We’ll focus on one type of problem for the rest of this course, but it’s worth keeping in mind that there are other possibilities. They’ll share some of the same ideas, but there will also be some differences.</p>
+<p>For this course, we’ll focus on Case 2 above. We’ll have a single graph, with some labeled nodes. The goal is to learn how to label the remaining nodes. This is called <strong>semi-supervised node classification</strong> (<em>semi</em>-supervised because only some of the node labels are known).</p>
+<p>To describe the problem mathematically, we assume that there is a subset of nodes <span class="math inline">\(\mathcal L \subseteq V\)</span> that are labeled, and the rest of the nodes are unlabeled. When we run a forward pass through the GCN, we get probability distributions for the labels of all nodes, but we only compute the loss on the labeled nodes. The loss is defined as</p>
+<p><span class="math display">\[L = \frac{1}{|\mathcal L|}\sum_{u \in \mathcal L} \operatorname{CE}\big(\operatorname{softmax}(\mathbf h_u^{(\text{final})}),\ \mathbf y_u\big).\]</span></p>
+<p>There’s something interesting to keep in mind here. The loss function <span class="math inline">\(L\)</span> only depends directly on the predicted labels of the labeled nodes. Predictions for the unlabeled nodes don’t appear in the loss function, because we don’t know their true labels. However, the features of the unlabeled nodes still participate indirectly in the loss function, because they contribute to the aggregated messages of their neighbors. In this way, both the graph structure and the features of the unlabeled nodes influence the predictions of the labeled nodes and, thus, the loss function. It’s worth thinking about this carefully, because it can seem kind of subtle at first.</p>
+</section>
+<section id="backward-and-why-the-fixed-adjacency-is-free" class="level3">
+<h3 class="anchored" data-anchor-id="backward-and-why-the-fixed-adjacency-is-free">Backward, and why the fixed adjacency is free</h3>
+<p>The nice thing about abstracting automatic differentiation as we’ve done is that <code>backward()</code> doesn’t need to know anything about the graph structure, or which nodes are labeled, or even the fact that this is a graph at all. The <code>Tensor</code>s just know how they were computed, and <code>backward()</code> just follows that chain of computation in reverse, computing a gradient along the way.</p>
+<p>The computational graph now includes matrix multiplications by <span class="math inline">\(\hat{\mathbf
+A}\)</span>, alongside the same matrix multiplications, ReLUs, and the fused log-softmax/cross-entropy gradient from Module 4. We don’t actually need to implement anything new in <code>backward()</code> for this.</p>
+<p>We’ll construct <span class="math inline">\(\hat{\mathbf A}\)</span> itself with <code>requires_grad=False</code> because it’s a fixed structural matrix and not a parameter. Only the <span class="math inline">\(\mathbf W^{(l)}\)</span> tensors will accumulate gradient information.</p>
+</section>
+<section id="the-optimizer-step-and-whats-left-to-build" class="level3">
+<h3 class="anchored" data-anchor-id="the-optimizer-step-and-whats-left-to-build">The optimizer step, and what’s left to build</h3>
+<p>For gradient descent, the optimizer just needs to know what parameters to update based on their gradients. We’ll just pass it a list of the <span class="math inline">\(\mathbf W^{(l)}\)</span> tensors, and it will update those on each step. Again, because of the abstraction, the optimizer doesn’t need to know anything about where their parameters came from, how they are related to the graph, or anything else about the model. It just needs to know how to update the parameters based on their gradients.</p>
+<p>This is what Project 3 will implement. It will assemble a GCN with two layers, and train it on the Karate Club graph, using the <code>Tensor</code> and <code>backward()</code> from Project 2, and the <code>GradientDescent</code> optimizer from Project 1. The only new piece to implement is the GCN layer itself, which is just a combination of matrix multiplication by <span class="math inline">\(\hat{\mathbf A}\)</span>, a learned weight matrix, and a nonlinearity.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: semi-supervised node classification. You should also be able to state the four-step training loop and explain what stays the same and what changes for a GCN; write the semi-supervised loss formula and explain, in one or two sentences, why an unlabeled node’s features still receive a gradient even though its own prediction is never in the loss; and explain why <span class="math inline">\(\hat{\mathbf A}\)</span> needs <code>requires_grad=False</code>.</p>
+<hr>
+<!-- CHECKLIST (Section 5 prose draft)
+  [x] Explicit "nothing new" framing per module-6-plan.md §3: this section is assembly, not
+      new theory -- training loop (M2), forward pass + cross-entropy (M3), Tensor/backward()
+      (M4) all named and cited, not re-derived
+  [x] Semi-supervised node classification defined precisely: forward pass runs on every node
+      regardless of label availability; loss sums only over the labeled subset L, formula given
+  [x] The subtle point addressed directly rather than hand-waved: an unlabeled node's own
+      prediction never appears in L, but gradient still flows to/through it because its
+      features contributed to a labeled neighbor's aggregated message -- this is exactly the
+      kind of claim Section 1's AGGREGATE correction taught to state precisely rather than
+      assert
+  [x] backward() explicitly needs no new _backward -- reuses matmul/ReLU/fused-loss gradients
+      from Module 4 unchanged, now applied to a graph that includes Ahat multiplications
+  [x] requires_grad=False payoff cashed in explicitly, quoting/pointing at BOTH of Module 4's
+      forward references (sec-tensor's "this matters in Project 3..." and sec-matmul-grad's
+      "That's precisely how Project 3 will multiply by its fixed graph-adjacency matrix...")
+      rather than just alluding to them generically
+  [x] Optimizer step: Project 1's GradientDescent reused unchanged, one sentence, matching
+      Module 3 HW6's own "the optimizer only ever sees a flat list of parameter arrays" framing
+  [x] Equivariance/invariance tie-back: node classification needs equivariant output (no
+      pooling), contrasted explicitly with sec-invariance-equivariance's molecule/graph-level
+      example, closing the loop on why Project 3 skips pooling entirely
+  [x] No full numeric worked example for the whole training loop -- deliberate scope decision:
+      this section is expository assembly (per the plan), and Project 3 itself is the actual
+      worked example; a full multi-layer forward+loss+backward by hand would be very long for
+      a reading-guide section. Flag if a short toy numeric illustration is wanted after all.
+  [x] Explicit Project 3 pointer: two GCN layers, Karate Club, labeled/unlabeled split,
+      backward() and GradientDescent both reused unchanged
+  [x] Self-check covers the four-step loop, the semi-supervised loss and its gradient-flow
+      subtlety, requires_grad, and the equivariance/pooling point
+  [x] Updated 2026-08-16 to match the author's substantial expansion of this section (the
+      "embeddings" framing for H^(l), the taxonomy of data-scope scenarios -- labeled/unlabeled
+      graphs vs. single semi-supervised graph vs. graph/edge-level tasks -- and a rewritten,
+      more conversational Backward/optimizer discussion). The self-check's closing clause about
+      equivariance/pooling no longer matched the body (that paragraph was cut), so it was
+      trimmed to match what's actually taught; the rest of the checklist above describes the
+      original draft and is now partly superseded by the author's edit, kept for history rather
+      than rewritten line by line
+  [x] Fixed 2026-08-16: this self-check + checklist had become detached from Section 5's body
+      and was stranded after Section 6's own closing checklist, at the very end of the file --
+      an artifact of reordering/editing. Moved back to immediately follow Section 5's body, its
+      correct position, matching every other section's content -> self-check -> checklist ->
+      next-section rhythm.
+-->
+</section>
+</section>
+<section id="sec-attention" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-attention"><span class="header-section-number">8.6</span> Where GNNs Go Next: Attention</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, §5.2.3 (“Neighborhood Attention”). Read for the idea and the name it’s built on, Veličković et al.’s Graph Attention Network (GAT); this section only needs the idea, not a full derivation.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: every weight in <span class="math inline">\(\hat{\mathbf A}\)</span> is fixed by the graph structure, completely ignoring the nodes’ features. That gives the GCN a simple structure, but it also means that the model can’t adapt to details of the features. This section describes a mechanism to address that.</em></p>
+<section id="the-one-thing-still-fixed" class="level3">
+<h3 class="anchored" data-anchor-id="the-one-thing-still-fixed">The one thing still fixed</h3>
+<p>Every other piece of the GCN layer is learned: <span class="math inline">\(\mathbf W^{(l)}\)</span> is trained, <span class="math inline">\(\sigma\)</span> reshapes whatever comes out of it. Only the aggregation weights, <span class="math inline">\(\hat
+A_{uv} = 1/\sqrt{\deg(u)\deg(v)}\)</span>, are fixed in advance and never change, no matter what the training data looks like. That’s exactly why <span class="math inline">\(\hat{\mathbf A}\)</span> could be built once with <code>requires_grad=False</code> in <a href="#sec-training-gnn" class="quarto-xref"><span>Section 8.5</span></a>. But it also means every node weighs its neighbors by degree alone, treating two neighbors with the same degree identically, regardless of their features. But, what if a node could instead learn <em>which</em> neighbors to weight more heavily, based on what those neighbors’ features actually are?</p>
+</section>
+<section id="learned-attention-weights-the-gat" class="level3">
+<h3 class="anchored" data-anchor-id="learned-attention-weights-the-gat">Learned attention weights: the GAT</h3>
+<p>To obtain a <strong>Graph Attention Network (GAT)</strong> layer, we replace the fixed aggregation weights with learned ones. For a given node <span class="math inline">\(u\)</span> and for each neighbor <span class="math inline">\(v \in N(u)\)</span> (including self-loops), we compute a raw score from both nodes’ features, then normalize the scores over <span class="math inline">\(u\)</span>’s neighborhood with softmax so they sum to <span class="math inline">\(1\)</span>:</p>
+<p><span class="math display">\[\alpha_{uv} = \operatorname{softmax}_{v \in N(u)}\big(\operatorname{score}(\mathbf h_u,\ \mathbf h_v)\big).\]</span></p>
+<p><span class="math inline">\(\operatorname{score}\)</span> is itself a small learned function of the two feature vectors (the original GAT paper builds it from a single learned vector applied to <span class="math inline">\(\mathbf h_u\)</span> and <span class="math inline">\(\mathbf h_v\)</span> concatenated together, but you can imagine other possibilities). A Graph Attention Network (GAT) layer then aggregates with these learned weights instead of <span class="math inline">\(\hat{\mathbf A}\)</span>’s fixed ones,</p>
+<p><span class="math display">\[\mathbf h_u' = \sigma\Big(\textstyle\sum_{v \in N(u)} \alpha_{uv}\,\mathbf W\mathbf h_v\Big).\]</span></p>
+<p>We can check that this is still a valid aggregation operator. It essentially follows from the fact that the operator only uses graph connectivity and feature vectors for the computation, never anything to do with the order of the nodes.</p>
+</section>
+<section id="the-connection-to-transformers" class="level3">
+<h3 class="anchored" data-anchor-id="the-connection-to-transformers">The connection to Transformers</h3>
+<p>The idea of attention became famous in the context of large language models, built on the Transformer architecture. The challenge problem in this section is actually very close to the mechanism at the heart of a Transformer. Suppose we replace the underlying graph structure with the most connected graph possible, a complete graph. Then, every node is connected to every other node, and <span class="math inline">\(N(u)\)</span> becomes the entire graph. The result is the self-attention mechanism behind Transformers: every node (token) attends to every other node (token). A Transformer is essentially a GAT that doesn’t need to keep track of an adjacency matrix because all nodes are connected. (It’s a little more complicated than that, but it’s a good first approximation.)</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Challenge (Ungraded).</strong> Implement a single GAT layer using the <code>Tensor</code> class from Project 2: pick any differentiable <span class="math inline">\(\operatorname{score}\)</span> function of two feature vectors (a learned linear function of their concatenation is the standard choice), normalize with softmax over each node’s neighborhood, and aggregate. Train it on the same Karate Club node-classification task Project 3 uses, in place of the GCN layer, and compare the attention weights it learns to <span class="math inline">\(\hat{\mathbf A}\)</span>’s fixed, degree-based ones. Do the learned weights agree with degree in the cases where you’d expect them to? Where do they disagree, and can you tell a story about <em>why</em>, based on the two nodes’ features?</p>
+</div>
+</div>
+</section>
+<section id="module-recap" class="level3">
+<h3 class="anchored" data-anchor-id="module-recap">Module recap</h3>
+<p><a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a> established a general pattern for graph neural networks: aggregate then update. The normalized adjacency matrix turns out to be a good aggregation operator. <a href="#sec-self-loops" class="quarto-xref"><span>Section 8.2</span></a> gave every node a way to hear its own voice. <a href="#sec-gcn-layer" class="quarto-xref"><span>Section 8.3</span></a> added a trainable ingredient (a learned weight matrix), and a nonlinearity to keep the model from collapsing to a linear function. <a href="#sec-gcn-equivariance" class="quarto-xref"><span>Section 8.4</span></a> proved that GCN layers respect label shuffling, so that the result relies only on the input data and not on the specific labeling of the graph. <a href="#sec-training-gnn" class="quarto-xref"><span>Section 8.5</span></a> showed that training can be done entirely with the machinery built in earlier modules. This section closed with one more idea, learned attention, showing the fixed weights this module built aren’t the only option, and that the attention idea is essentially the mechanism inside most modern language models.</p>
+<p>That also brings us to the end of the course. Module 1 gave data and models a common language. Module 2 showed how a model learns at all: measure error, follow the gradient, take a step. Module 3 built networks by layer stacking, and Module 4 automated the calculus so we don’t have to compute big gradients by hand. Module 5 then gave a new kind of data, one where the connections among data points matter as much as the values, and explored the symmetry inherent in such datasets. Module 6 built the graph neural network model. Every module along the way built to this point.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: a Graph Attention Network (GAT). You should also be able to state the attention coefficient formula in its general “score function, then softmax over the neighborhood” form, explain why it’s still a valid <span class="math inline">\(\operatorname{AGGREGATE}\)</span> step in <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a>’s sense even though the weights are no longer fixed by degree, and explain, in one or two sentences, the connection between a GAT applied to a complete graph and a Transformer’s self-attention layer.</p>
+<hr>
+<!-- CHECKLIST (Section 6 prose draft)
+  [x] Bridge opens from the one thing sec-training-gnn already flagged as fixed (Ahat's
+      requires_grad=False weights), not from a fresh, unmotivated "what if" -- direct callback
+      to the module's own established thread
+  [x] Attention coefficient given in backward-design's own generic score-function form (not
+      overcommitting to the original GAT paper's exact LeakyReLU/concatenation formula), with
+      an honest one-clause note that the original paper's specific choice exists but isn't the
+      point here -- avoids overclaiming precision on content explicitly de-emphasized per
+      backward-design
+  [x] Self-loops explicitly folded into GAT's neighborhood too (N(u) includes u), reusing
+      sec-self-loops's own trick by name rather than silently assuming it
+  [x] Explicit AGGREGATE-validity check for the learned weights, in sec-message-passing's own
+      precise vocabulary (permutation-invariant facts about specific nodes' features, softmax
+      over the SET N(u)) -- same precision standard as every other section, applied one more
+      time to close the module consistently
+  [x] Transformer connection: GAT on a complete graph = self-attention, stated precisely (N(u)
+      becomes the whole graph, no adjacency matrix needed since the densest possible graph is
+      assumed) rather than a vague "it's kind of like attention" gesture
+  [x] Challenge callout: used .callout-tip with an added .callout-challenge class and an
+      explicit "Challenge (ungraded)" title, since no custom Challenge CSS/SCSS exists yet in
+      the project (_quarto.yml still has the theme:cosmo placeholder comment "replace with
+      custom WCAG-AA SCSS before publishing") -- renders correctly today as a tip callout, and
+      picks up custom styling automatically once/if that SCSS is written. First actual use of
+      the Ungraded Challenge format described in DEVELOPMENT_PLAN.md §2.4; matches its design
+      rules (one paragraph of context + a precise task, no solution given, pose as a
+      construction task not a reading task, completable with tools already in hand -- Project
+      2's Tensor class, no new prerequisites)
+  [x] Module recap covers all six sections by name, one clause each, ending on the challenge as
+      a forward-looking close rather than a flat summary
+  [x] Course recap (this is the last section of the last module): one sentence per module,
+      1 through 6, tying the whole course's arc together -- calibrated as a genuine capstone
+      given this is the actual end of the course's content, not just this module's end,
+      matching the weight (without extra length) that seemed warranted
+  [x] Self-check covers the attention formula, the AGGREGATE-validity point, and the
+      Transformer connection
+  [x] Verify Hamilton citation: §5.2.3 ("Neighborhood Attention"), Veličković et al.'s GAT cited
+      by name, confirmed via direct PDF fetch 2026-08-15 (see design/module-6-plan.md §3)
+-->
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/m5-geometric.html" class="pagination-link" aria-label="Module 5: The Language of Geometric Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../homework/hw1.html" class="pagination-link" aria-label="Written Homework 1">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

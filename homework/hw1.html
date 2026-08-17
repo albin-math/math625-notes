@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Written Homework 1 – Mathematical Principles of Artificial Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/m6-gnn.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-083871497264fdaee75f0d6f12be389c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../homework/hw1.html">Written Homework</a></li><li class="breadcrumb-item"><a href="../homework/hw1.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathematical Principles of Artificial Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../setup/classroom50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accessing Assignments with Classroom 50</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Course Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m1-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m2-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m3-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m4-autodiff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m5-geometric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m6-gnn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Written Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/hw1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#problem-1-5-points-the-shape-of-a-learning-task" id="toc-problem-1-5-points-the-shape-of-a-learning-task" class="nav-link active" data-scroll-target="#problem-1-5-points-the-shape-of-a-learning-task"><span class="header-section-number">9.1</span> Problem 1 (5 points): The shape of a learning task</a></li>
+  <li><a href="#problem-2-9-points-vectors-norms-distance-and-similarity" id="toc-problem-2-9-points-vectors-norms-distance-and-similarity" class="nav-link" data-scroll-target="#problem-2-9-points-vectors-norms-distance-and-similarity"><span class="header-section-number">9.2</span> Problem 2 (9 points): Vectors, norms, distance, and similarity</a></li>
+  <li><a href="#problem-3-7-points-cosine-similarity-and-scaling" id="toc-problem-3-7-points-cosine-similarity-and-scaling" class="nav-link" data-scroll-target="#problem-3-7-points-cosine-similarity-and-scaling"><span class="header-section-number">9.3</span> Problem 3 (7 points): Cosine similarity and scaling</a></li>
+  <li><a href="#problem-4-7-points-one-product-three-views" id="toc-problem-4-7-points-one-product-three-views" class="nav-link" data-scroll-target="#problem-4-7-points-one-product-three-views"><span class="header-section-number">9.4</span> Problem 4 (7 points): One product, three views</a></li>
+  <li><a href="#problem-5-10-points-matrix-products-transpose-and-linear-maps" id="toc-problem-5-10-points-matrix-products-transpose-and-linear-maps" class="nav-link" data-scroll-target="#problem-5-10-points-matrix-products-transpose-and-linear-maps"><span class="header-section-number">9.5</span> Problem 5 (10 points): Matrix products, transpose, and linear maps</a></li>
+  <li><a href="#problem-6-5-points-tensors-and-broadcasting" id="toc-problem-6-5-points-tensors-and-broadcasting" class="nav-link" data-scroll-target="#problem-6-5-points-tensors-and-broadcasting"><span class="header-section-number">9.6</span> Problem 6 (5 points): Tensors and broadcasting</a></li>
+  <li><a href="#problem-7-7-points-from-the-design-matrix-to-a-prediction" id="toc-problem-7-7-points-from-the-design-matrix-to-a-prediction" class="nav-link" data-scroll-target="#problem-7-7-points-from-the-design-matrix-to-a-prediction"><span class="header-section-number">9.7</span> Problem 7 (7 points): From the design matrix to a prediction</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../homework/hw1.html">Written Homework</a></li><li class="breadcrumb-item"><a href="../homework/hw1.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></h1>
+<p class="subtitle lead">Due: Course Week 2</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>What this assignment practices:</strong> the core language of Module 1: feature vectors and the dot product, norms, distance, and cosine similarity; matrices and the matrix–vector and matrix–matrix products; tensors and broadcasting; matrices as linear maps; and the linear model written as a parameterized function. Every problem can be done by hand, and every answer is a specific number, vector, matrix, or short written justification.</p>
+<p><strong>How your answers should look.</strong> Show your steps, not just final answers. For the computational problems, a grader should be able to follow each line. For the proof in Problem 3, aim for the level of detail and explanation modeled by the Cauchy–Schwarz proof in the Module 1 notes: a short argument that states each key step and the reason for it, not just a chain of symbols.</p>
+<hr>
+<section id="problem-1-5-points-the-shape-of-a-learning-task" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="problem-1-5-points-the-shape-of-a-learning-task"><span class="header-section-number">9.1</span> Problem 1 (5 points): The shape of a learning task</h2>
+<p>Recall the three running examples from the notes: <strong>image classification</strong>, <strong>spam detection</strong>, and <strong>house price prediction</strong>.</p>
+<ol type="a">
+<li><p>For each of the three tasks, state whether the output is a <em>category</em> or a <em>number</em>, and name which of the two (classification or regression) the task is.</p></li>
+<li><p>The house price predictor takes four numbers (square footage, bedrooms, lot size, year built) directly as its input, but an email cannot be fed into a function as-is. In one or two sentences, name the problem this raises and explain what must happen to an email before a model can process it. (The notes give this problem a specific one-word name.)</p></li>
+<li><p>In one or two sentences, explain what it means for a model to <strong>generalize</strong>, and why a model that perfectly memorizes its training examples has not necessarily generalized.</p></li>
+</ol>
+<hr>
+</section>
+<section id="problem-2-9-points-vectors-norms-distance-and-similarity" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="problem-2-9-points-vectors-norms-distance-and-similarity"><span class="header-section-number">9.2</span> Problem 2 (9 points): Vectors, norms, distance, and similarity</h2>
+<p>Let <span class="math display">\[\mathbf{a} = (3,\ 0,\ 4), \qquad \mathbf{b} = (1,\ 2,\ 2).\]</span></p>
+<ol type="a">
+<li><p>Compute <span class="math inline">\(\mathbf{a} + \mathbf{b}\)</span> and <span class="math inline">\(2\mathbf{a} - \mathbf{b}\)</span>.</p></li>
+<li><p>Compute the dot product <span class="math inline">\(\mathbf{a}^\top \mathbf{b}\)</span>.</p></li>
+<li><p>Compute all three norms <span class="math inline">\(\|\mathbf{a}\|_1\)</span>, <span class="math inline">\(\|\mathbf{a}\|_2\)</span>, and <span class="math inline">\(\|\mathbf{a}\|_\infty\)</span>, and likewise for <span class="math inline">\(\mathbf{b}\)</span>.</p></li>
+<li><p>Compute the Euclidean distance <span class="math inline">\(d(\mathbf{a}, \mathbf{b}) =
+\|\mathbf{a} - \mathbf{b}\|_2\)</span>. Leave your answer in exact form (a simplified radical is fine).</p></li>
+<li><p>Compute the cosine similarity between <span class="math inline">\(\mathbf{a}\)</span> and <span class="math inline">\(\mathbf{b}\)</span>. Based on its sign and magnitude, are these two vectors pointing in roughly the same direction, roughly opposite directions, or close to perpendicular?</p></li>
+</ol>
+<hr>
+</section>
+<section id="problem-3-7-points-cosine-similarity-and-scaling" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="problem-3-7-points-cosine-similarity-and-scaling"><span class="header-section-number">9.3</span> Problem 3 (7 points): Cosine similarity and scaling</h2>
+<p>For nonzero vectors <span class="math inline">\(\mathbf{x}, \mathbf{y} \in \mathbb{R}^n\)</span>, the cosine similarity is <span class="math display">\[\cos\phi = \frac{\mathbf{x}^\top \mathbf{y}}{\|\mathbf{x}\|_2\,\|\mathbf{y}\|_2}.\]</span></p>
+<ol type="a">
+<li><p>Let <span class="math inline">\(c &gt; 0\)</span> be a positive scalar. Prove that scaling the first vector does not change the cosine similarity: <span class="math display">\[\frac{(c\mathbf{x})^\top \mathbf{y}}{\|c\mathbf{x}\|_2\,\|\mathbf{y}\|_2}
+= \frac{\mathbf{x}^\top \mathbf{y}}{\|\mathbf{x}\|_2\,\|\mathbf{y}\|_2}.\]</span> In your argument, state explicitly which norm property you use to simplify <span class="math inline">\(\|c\mathbf{x}\|_2\)</span>.</p></li>
+<li><p>Now suppose instead that <span class="math inline">\(c &lt; 0\)</span>. Redo the simplification and state what happens to the cosine similarity in that case. Explain the result in one sentence in terms of the geometric picture of “alignment.”</p></li>
+<li><p>Cosine similarity is supposed to be the cosine of an angle, so it should never leave the interval <span class="math inline">\([-1, 1]\)</span>. State which theorem from the notes guarantees this, and write the one inequality that makes <span class="math inline">\(|\cos\phi| \le 1\)</span> follow.</p></li>
+</ol>
+<hr>
+</section>
+<section id="problem-4-7-points-one-product-three-views" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="problem-4-7-points-one-product-three-views"><span class="header-section-number">9.4</span> Problem 4 (7 points): One product, three views</h2>
+<p>Let <span class="math display">\[\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 3 \end{bmatrix}, \qquad
+\mathbf{x} = (1,\ -1,\ 2).\]</span></p>
+<ol type="a">
+<li><p>State the shape of <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span>, and explain in one sentence why <span class="math inline">\(\mathbf{x}\)</span> must live in <span class="math inline">\(\mathbb{R}^3\)</span> for this product to be defined.</p></li>
+<li><p><strong>Row view.</strong> Compute <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> as the vector whose entries are the dot products of the rows of <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(\mathbf{x}\)</span>.</p></li>
+<li><p><strong>Column view.</strong> Write <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> as a linear combination of the columns of <span class="math inline">\(\mathbf{A}\)</span>, with the entries of <span class="math inline">\(\mathbf{x}\)</span> as the coefficients. Evaluate it and confirm you get the same vector as in part (b).</p></li>
+<li><p><strong>Entry formula.</strong> Using <span class="math inline">\((\mathbf{A}\mathbf{x})_i = \sum_{j=1}^{n}
+A_{ij} x_j\)</span>, write out and evaluate the sum for <span class="math inline">\((\mathbf{A}\mathbf{x})_1\)</span>.</p></li>
+</ol>
+<hr>
+</section>
+<section id="problem-5-10-points-matrix-products-transpose-and-linear-maps" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="problem-5-10-points-matrix-products-transpose-and-linear-maps"><span class="header-section-number">9.5</span> Problem 5 (10 points): Matrix products, transpose, and linear maps</h2>
+<p><strong>Part I: A matrix–matrix product.</strong> Let <span class="math display">\[\mathbf{A} = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 3 &amp; 1 &amp; 0 \end{bmatrix}, \qquad
+\mathbf{B} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}.\]</span></p>
+<ol type="a">
+<li><p>Compute the product <span class="math inline">\(\mathbf{A}\mathbf{B}\)</span>.</p></li>
+<li><p>State the shape of <span class="math inline">\(\mathbf{B}\mathbf{A}\)</span>. Then explain, in terms of shapes, why <span class="math inline">\(\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}\)</span> for these particular matrices.</p></li>
+<li><p>Verify the identity <span class="math inline">\((\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top
+\mathbf{A}^\top\)</span> by computing both sides and checking that they agree.</p></li>
+</ol>
+<p><strong>Part II: Matrices as maps.</strong> Let <span class="math display">\[\mathbf{R} = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}, \qquad
+\mathbf{S} = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, \qquad
+\mathbf{P} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.\]</span></p>
+<ol start="4" type="a">
+<li><p>Compute the product <span class="math inline">\(\mathbf{S}\mathbf{R}\)</span>. Then compute its effect on the canonical basis vectors <span class="math inline">\(\mathbf{e}_1 = (1, 0)\)</span> and <span class="math inline">\(\mathbf{e}_2 = (0, 1)\)</span>, and describe in words the geometric operation <span class="math inline">\(\mathbf{S}\mathbf{R}\)</span> performs (recall that applying <span class="math inline">\(\mathbf{S}\mathbf{R}\)</span> first applies <span class="math inline">\(\mathbf{R}\)</span>, then <span class="math inline">\(\mathbf{S}\)</span>).</p></li>
+<li><p>For the matrix <span class="math inline">\(\mathbf{P}\)</span>, viewed as a linear map <span class="math inline">\(\mathbb{R}^2 \to
+\mathbb{R}^2\)</span>, describe its <strong>range</strong> and its <strong>null space</strong> (each is a line or a point; say which, and which line), and state its <strong>rank</strong>.</p></li>
+</ol>
+<hr>
+</section>
+<section id="problem-6-5-points-tensors-and-broadcasting" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="problem-6-5-points-tensors-and-broadcasting"><span class="header-section-number">9.6</span> Problem 6 (5 points): Tensors and broadcasting</h2>
+<p>A batch of color images is stored as an order-4 tensor of shape <span class="math inline">\((N, H, W, 3)\)</span>, where <span class="math inline">\(N\)</span> is the number of images, <span class="math inline">\(H\)</span> and <span class="math inline">\(W\)</span> are the pixel height and width, and the last axis indexes the red, green, and blue channels.</p>
+<ol type="a">
+<li><p>Take <span class="math inline">\(N = 32\)</span> and <span class="math inline">\(H = W = 28\)</span>. How many individual numbers does this tensor contain?</p></li>
+<li><p>A single image from this batch has shape <span class="math inline">\((28, 28, 3)\)</span>. If it is flattened into a vector, what is the order of the result, and what is its shape?</p></li>
+<li><p><strong>Broadcasting.</strong> We want to add a per-channel bias to a single image of shape <span class="math inline">\((28, 28, 3)\)</span>. Of the two candidate bias tensors below, one is broadcast-compatible with the image and one is not. State which is which, and give the shape of the result in the valid case.</p></li>
+</ol>
+<ul>
+<li>a bias of shape <span class="math inline">\((3,)\)</span>,</li>
+<li>a bias of shape <span class="math inline">\((28,)\)</span>.</li>
+</ul>
+<hr>
+</section>
+<section id="problem-7-7-points-from-the-design-matrix-to-a-prediction" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="problem-7-7-points-from-the-design-matrix-to-a-prediction"><span class="header-section-number">9.7</span> Problem 7 (7 points): From the design matrix to a prediction</h2>
+<p>Five houses, each described by the four features (square footage, bedrooms, lot size, year built) in that fixed order, are collected into the design matrix <span class="math display">\[\mathbf{X} = \begin{bmatrix}
+2100 &amp; 3 &amp; 7200 &amp; 1998 \\
+1800 &amp; 2 &amp; 6000 &amp; 1995 \\
+2500 &amp; 4 &amp; 9000 &amp; 2005 \\
+1500 &amp; 2 &amp; 5000 &amp; 1970 \\
+3200 &amp; 5 &amp; 12{,}000 &amp; 2015
+\end{bmatrix}.\]</span> A trained linear model uses the weight vector and bias <span class="math display">\[\mathbf{w} = (150,\ 10{,}000,\ 2,\ 500), \qquad b = -900{,}000.\]</span></p>
+<ol type="a">
+<li><p>State the values of <span class="math inline">\(N\)</span> (number of data points) and <span class="math inline">\(n\)</span> (number of features). In one sentence each, say what the third <em>row</em> of <span class="math inline">\(\mathbf{X}\)</span> represents and what the first <em>column</em> of <span class="math inline">\(\mathbf{X}\)</span> represents.</p></li>
+<li><p>Using the linear model <span class="math inline">\(f(\mathbf{x}; \mathbf{w}, b) = \mathbf{w}^\top
+\mathbf{x} + b\)</span>, compute the predicted price for the <strong>second house</strong> and the <strong>fourth house</strong> (rows 2 and 4 of <span class="math inline">\(\mathbf{X}\)</span>).</p></li>
+<li><p>We would like all five predictions at once, as a single vector <span class="math inline">\(\hat{\mathbf{y}} \in \mathbb{R}^5\)</span>. First, state the shape of the product <span class="math inline">\(\mathbf{X}\mathbf{w}\)</span> and describe in one sentence what its <span class="math inline">\(i\)</span>-th entry is (compare with the calculation you did in part (b), before the bias was added). Then write an expression for <span class="math inline">\(\hat{\mathbf{y}}\)</span> in terms of <span class="math inline">\(\mathbf{X}\)</span>, <span class="math inline">\(\mathbf{w}\)</span>, and <span class="math inline">\(b\)</span>, and name the operation from the tensors section that adds the bias <span class="math inline">\(b\)</span> to the vector <span class="math inline">\(\mathbf{X}\mathbf{w}\)</span>. This vectorized form is exactly the <strong>affine map</strong> you will meet again in Module 3.</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/m6-gnn.html" class="pagination-link" aria-label="Module 6: Graph Neural Networks">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

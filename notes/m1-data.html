@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Module 1: The Language of Data and Learning – Mathematical Principles of Artificial Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/m2-optimization.html" rel="next">
+<link href="../setup/classroom50.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-083871497264fdaee75f0d6f12be389c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m1-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathematical Principles of Artificial Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../setup/classroom50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accessing Assignments with Classroom 50</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Course Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m1-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m2-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m3-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m4-autodiff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m5-geometric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m6-gnn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Written Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/hw1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-what-is-learning" id="toc-sec-what-is-learning" class="nav-link active" data-scroll-target="#sec-what-is-learning"><span class="header-section-number">3.1</span> What Is Learning?</a>
+  <ul class="collapse">
+  <li><a href="#defining-machine-learning-tasks" id="toc-defining-machine-learning-tasks" class="nav-link" data-scroll-target="#defining-machine-learning-tasks">Defining machine learning tasks</a></li>
+  </ul></li>
+  <li><a href="#sec-vectors-matrices" id="toc-sec-vectors-matrices" class="nav-link" data-scroll-target="#sec-vectors-matrices"><span class="header-section-number">3.2</span> Representing Data as Vectors and Matrices</a>
+  <ul class="collapse">
+  <li><a href="#scalars-and-vectors" id="toc-scalars-and-vectors" class="nav-link" data-scroll-target="#scalars-and-vectors">Scalars and Vectors</a></li>
+  <li><a href="#matrices" id="toc-matrices" class="nav-link" data-scroll-target="#matrices">Matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-tensors" id="toc-sec-tensors" class="nav-link" data-scroll-target="#sec-tensors"><span class="header-section-number">3.3</span> Tensors</a></li>
+  <li><a href="#sec-linear-maps" id="toc-sec-linear-maps" class="nav-link" data-scroll-target="#sec-linear-maps"><span class="header-section-number">3.4</span> Matrices as Linear Maps</a>
+  <ul class="collapse">
+  <li><a href="#range-null-space-and-rank" id="toc-range-null-space-and-rank" class="nav-link" data-scroll-target="#range-null-space-and-rank">Range, null space, and rank</a></li>
+  </ul></li>
+  <li><a href="#sec-learning-problem" id="toc-sec-learning-problem" class="nav-link" data-scroll-target="#sec-learning-problem"><span class="header-section-number">3.5</span> Parameterized Functions and the Learning Problem</a>
+  <ul class="collapse">
+  <li><a href="#the-linear-model" id="toc-the-linear-model" class="nav-link" data-scroll-target="#the-linear-model">The Linear Model</a></li>
+  <li><a href="#the-affine-map-multiple-outputs" id="toc-the-affine-map-multiple-outputs" class="nav-link" data-scroll-target="#the-affine-map-multiple-outputs">The Affine Map (Multiple Outputs)</a></li>
+  <li><a href="#the-learning-problem" id="toc-the-learning-problem" class="nav-link" data-scroll-target="#the-learning-problem">The Learning Problem</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m1-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OUTLINE STATUS: full prose draft complete; remaining before publishing — vocab
+  cross-check vs HW 1 / Quiz 1, and verification of MML/d2l section numbers
+  (see checklist at end of file) -->
+<!-- PRIMARY TEXTBOOKS FOR THIS MODULE
+  MML = Mathematics for Machine Learning (Deisenroth, Faisal, Ong) — mml-book.github.io
+  d2l = Dive into Deep Learning (Zhang, Lipton, Li, Smola) — d2l.ai
+  These notes are a reading guide. Each section names what to read first, then adds
+  the instructor's layer: emphasis, intuition, worked examples, and connections to the
+  course arc that the textbooks do not make.
+-->
+<section id="sec-what-is-learning" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-what-is-learning"><span class="header-section-number">3.1</span> What Is Learning?</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://mml-book.github.io">MML</a> Chapter 1 (introduction &amp; motivation). Read it through to get a sense of the big picture. It is narrative, not technical, so there’s no math or theory to work through.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: this establishes a framework for the course. It introduces several key concepts including data, models, and learning. Beyond MML, these notes contrast traditional programming with machine learning and introduce the three running examples, image classification, spam detection, house prices, that we return to throughout the module.</em></p>
+<p><strong>Traditional programming vs.&nbsp;machine learning.</strong> In traditional programming, a programmer writes an explicit set of rules defining the behavior of a system. For example, <em>if the email body contains the text “earn extra cash,” mark it as spam.</em> The programmer’s job is to anticipate every possible case and write the code to handle it. In machine learning, the programmer instead designs a <strong>model</strong> and a process for <strong>learning</strong>. For example, they may provide the model with a collection of labeled examples (spam / not spam), and let it infer the rules from the data, providing a mechanism for updating the model based on the errors it makes. The rules are never written explicitly, they emerge as the model is trained to fit the data.</p>
+<section id="defining-machine-learning-tasks" class="level3">
+<h3 class="anchored" data-anchor-id="defining-machine-learning-tasks">Defining machine learning tasks</h3>
+<p>Although machine learning is a broad field, many problems share a common structure. At a high level, a machine learning task consists of two components: a set of <strong>inputs</strong> and an associated set of desired <strong>outputs</strong>. The learning process is the search for a function that maps the inputs to the outputs. In order to accomplish this, the learning process must discover the underlying patterns in the data that connect the inputs to the outputs. Uncovering this pattern is the key to <strong>generalization</strong>, as described in MML Chapter 1. We don’t want the model to just memorize the examples it is trained on, we want it to learn the patterns so it behaves well on new data it has never seen before.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Input</th>
+<th>Output</th>
+<th>What learning must discover</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Image classification</strong></td>
+<td>a grid of image pixels</td>
+<td>a label: <em>cat</em> or <em>not cat</em></td>
+<td>which pixel patterns correspond to a cat</td>
+</tr>
+<tr class="even">
+<td><strong>Spam detection</strong></td>
+<td>the raw text of an email</td>
+<td>a label: <em>spam</em> or <em>not spam</em></td>
+<td>which word patterns signal spam</td>
+</tr>
+<tr class="odd">
+<td><strong>House price prediction</strong></td>
+<td>square footage, bedrooms, lot size, year built</td>
+<td>a number: the price in dollars</td>
+<td>how much each feature moves the price, and in which direction</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What is the same.</strong> In all three examples, no programmer writes the rule. Nobody writes specific code for the logic “a cat has pointed ears” or “a house gains $X per bedroom.” These rules are inferred from the examples used in training. Each task is, at an abstract level, the search for a function that maps the raw input to the output.</p>
+<p><strong>What differs.</strong> These three examples also differ in important ways. They explicitly illustrate two fundamental axes along which machine learning problems vary:</p>
+<ul>
+<li><p><strong>The shape and type of the output.</strong> Image classification and spam detection produce a <em>category</em> (one of finitely many labels, like “cat” vs.&nbsp;“not cat” or “spam” vs.&nbsp;“not spam”); predicting a categorical output like this is called <strong>classification</strong>. House price prediction instead produces a <em>number</em> on a continuous scale, a task called <strong>regression</strong>. These are fundamentally different tasks, and they require different methods. We’ll explore ways to handle these tasks in later modules.</p></li>
+<li><p><strong>The shape and type of the input.</strong> The house features in the example are just a collection of numbers. Images and emails are more complex. In order to work with image and text data, we need to first convert them into numerical representations. Turning an image or an email into something a function can process is the <strong>representation</strong> problem. We’ll explore this in <a href="#sec-vectors-matrices" class="quarto-xref"><span>Section 3.2</span></a>.</p></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Aside (From ELIZA to Large Language Models).</strong> In 1966, Joseph Weizenbaum wrote ELIZA, a program that imitated a psychotherapist by chatting with the user. Every reply came from handwritten rules based on keyword patterns. For example, when the user types <em>“I am X”</em>, the program may respond with <em>“Why are you X?”</em>. This is traditional programming. The virtual therapist’s “intelligence” is a list of patterns and responses that a programmer determined.</p>
+<p>A modern AI chatbot based on a large language model also holds conversations, but it is built completely differently. No one wrote explicit rules for what it should say. Instead, its creators designed a highly flexible mathematical model with billions of adjustable parameters. Those parameters were then tuned on an enormous body of text until the model produced output that fit the data. This is the same idea as the spam filter above, but at a scale that once felt impossible.</p>
+<p>ELIZA’s rules fit on a few pages. You could read every line of code and understand exactly what ELIZA does. A language model’s “rules” are encoded in billions of numbers learned by training. It is impossible to understand the behavior of a large language model in the same way as ELIZA, highlighting a fundamental shift in how we build intelligent systems.</p>
+</div>
+</div>
+<p><strong>Where this is all heading.</strong> Underneath their differences, the three tasks are the same kind of object: a function that turns an input into a prediction. For example, the house price predictor is a function that takes in a set of numerical features about the house and outputs the predicted price of the house. This function is the model. It is a mathematical object that converts input to output, and its behavior depends on a set of <strong>parameters</strong>. People often think of the parameters as the “knobs” or “dials” of the model. They are the things we can adjust to change the model’s behavior. During the learning process, a training algorithm repeatedly asks the model for predictions on the training data, compares those predictions to the true outputs, and then updates the parameters so that the predictions get closer to the desired outputs. This is the crux of this course in a nutshell. As we go through the coming modules, we’ll be building both the mathematical machinery to describe these models and the algorithms to adjust their parameters. In order to understand this, you’ll need to be fluent in the language of data and learning. The rest of Module 1 builds the base vocabulary for this language: vectors and matrices for the inputs, and linear maps as the fundamental structure on which all of our models are built. <a href="#sec-learning-problem" class="quarto-xref"><span>Section 3.5</span></a> assembles those pieces and gives the model its standard notation. Then, you’ll be able to move on to Module 2 where we discover how to learn model parameters from data.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: model, learning, input, output, classification, regression, generalization, representation, and parameters.</p>
+<hr>
+</section>
+</section>
+<section id="sec-vectors-matrices" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-vectors-matrices"><span class="header-section-number">3.2</span> Representing Data as Vectors and Matrices</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://mml-book.github.io">MML</a> the Chapter 2 introduction (the opening pages before §2.1, where vectors are introduced) and §2.2 (matrices), plus §3.1–3.2 (norms &amp; inner products) · <a href="https://d2l.ai">d2l</a> §2.3 (linear algebra overview). Pay attention to notation. We’ll adopt MML’s conventions in these notes. You don’t need to understand MML’s general inner-product explanation at the moment; we only need the standard dot product.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: every model, loss, and gradient in this course is written in this notation. Beyond the books, these notes develop two mental models for the matrix–vector product and the dataset-matrix layout you will build in Project 1.</em></p>
+<section id="scalars-and-vectors" class="level3">
+<h3 class="anchored" data-anchor-id="scalars-and-vectors">Scalars and Vectors</h3>
+<p>A single “data point” is rarely just one number. A house has a square footage, a number of bedrooms, a lot size, a year built; an email has counts of many different words or phrases. The natural way to hold an ordered collection of numbers like this is a <em>vector</em>, and it is the basic unit we use to represent one data point.</p>
+<p>A <strong>scalar</strong> is a single real number: a price, a temperature, a count. A <strong>vector</strong> <span class="math inline">\(\mathbf{x} \in \mathbb{R}^n\)</span> is an ordered list of <span class="math inline">\(n\)</span> scalars, written</p>
+<p><span class="math display">\[\mathbf{x} = (x_1, x_2, \ldots, x_n).\]</span></p>
+<p>Each entry <span class="math inline">\(x_i\)</span> records one measurement, or <strong>feature</strong>, of the data point, which is why we call <span class="math inline">\(\mathbf{x}\)</span> a <strong>feature vector</strong>. The count <span class="math inline">\(n\)</span> is the <strong>dimension</strong> of the vector and names the space it lives in: <span class="math inline">\(\mathbb{R}^4\)</span> for the houses below, and far larger spaces once each pixel of an image becomes its own feature.</p>
+<p>These notes hold to a fixed set of notation conventions. Keeping them consistent lets you tell what kind of object a symbol denotes at a glance. But you should be aware that there are many different conventions in use. Not every book or paper you read will follow these rules. It’s important as you’re reading to periodically check your understanding of the notation and make sure it makes sense in context. It’s good practice in general when you read a definition, theorem, or proof to pause briefly on each symbol and ask yourself “what kind of object is this?” The following table summarizes the conventions used in these notes.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 40%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Convention</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scalar, index, or dimension</td>
+<td>plain, non-bold</td>
+<td><span class="math inline">\(x\)</span>, <span class="math inline">\(n\)</span>, <span class="math inline">\(\alpha\)</span>; <span class="math inline">\(N\)</span>, <span class="math inline">\(H\)</span>, <span class="math inline">\(W\)</span></td>
+</tr>
+<tr class="even">
+<td>Vector</td>
+<td>bold lowercase</td>
+<td><span class="math inline">\(\mathbf{x}\)</span>, <span class="math inline">\(\mathbf{w}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Matrix</td>
+<td>bold uppercase</td>
+<td><span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{X}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Bold is what distinguishes a vector or matrix from everything else: a plain, non-bold letter is a scalar or an index/dimension, regardless of whether it is lowercase (<span class="math inline">\(x\)</span>, <span class="math inline">\(n\)</span>, <span class="math inline">\(i\)</span>) or one of the standard capitalized counts (<span class="math inline">\(N\)</span> for the number of data points, <span class="math inline">\(H\)</span> and <span class="math inline">\(W\)</span> for image dimensions).</p>
+<p><strong>Example (A House as a Feature Vector).</strong> In our house price example, we describe a house by four features in a fixed order: square footage, number of bedrooms, lot size in square feet, and year built. One particular house in our dataset might be</p>
+<p><span class="math display">\[\mathbf{x} = (2100,\ 3,\ 7200,\ 1998) \in \mathbb{R}^4.\]</span></p>
+<p>Here, the dimension is <span class="math inline">\(n = 4\)</span>. The ordering is part of the representation: <span class="math inline">\(x_1
+= 2100\)</span> is <em>always</em> the square footage and <span class="math inline">\(x_2 = 3\)</span> is <em>always</em> the bedroom count, so reading off a feature is just indexing into the vector: <span class="math inline">\(x_4 = 1998\)</span> is the year built. Every house in the dataset is described by a vector in this same <span class="math inline">\(\mathbb{R}^4\)</span> space under the same ordering, and that shared structure is exactly what lets us compare and compute with them.</p>
+<section id="vector-operations" class="level4">
+<h4 class="anchored" data-anchor-id="vector-operations">Vector Operations</h4>
+<p>Two vectors of the same dimension can be added entry by entry, and a vector can be scaled by a single number. For <span class="math inline">\(\mathbf{x}, \mathbf{y} \in \mathbb{R}^n\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>,</p>
+<p><span class="math display">\[\mathbf{x} + \mathbf{y} = (x_1 + y_1,\ \ldots,\ x_n + y_n), \qquad
+c\mathbf{x} = (cx_1,\ \ldots,\ cx_n).\]</span></p>
+<p>In two or three dimensions these carry the geometric interpretations you’ve probably seen before. Addition joins vectors tip to tail, scaling stretches or flips them. That geometric intuition can be helpful in this course. But it also pays to be careful about intuition. The data vectors in this course live in tens, hundreds, or thousands of dimensions, where the geometric intuition you’ve developed in 2 or 3 dimensions can be surprisingly misleading. When your mental picture and the algebra seem to disagree in high dimensions, trust the algebra.</p>
+<p>The <strong>dot product</strong> combines two vectors of the same dimension into a single number, by multiplying matching entries and summing the results:</p>
+<p><span class="math display">\[\mathbf{x}^\top \mathbf{y} = \sum_{i=1}^n x_i y_i.\]</span></p>
+<p>The name comes from the traditional notation <span class="math inline">\(\mathbf{x} \cdot \mathbf{y}\)</span>, which includes a “dot” written between the two vectors. These notes write it <span class="math inline">\(\mathbf{x}^\top \mathbf{y}\)</span> instead, and the reason is worth spending a moment on. In general, we’ll treat vectors like <span class="math inline">\(\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{y}\)</span> in <span class="math inline">\(\mathbb{R}^n\)</span> as <span class="math inline">\(n \times 1\)</span> <em>column vectors</em> (i.e., matrices with a single column). With this convention, <span class="math inline">\(\mathbf{x}^\top\)</span> is a <span class="math inline">\(1 \times n\)</span> row vector, and the matrix product <span class="math inline">\(\mathbf{x}^\top \mathbf{y}\)</span> has shape <span class="math inline">\(1\times 1\)</span>, a matrix with a single entry, equal to <span class="math inline">\(\sum_i x_i y_i\)</span>. Mathematically, we tend to be a little lazy and treat this <span class="math inline">\(1\times 1\)</span> matrix as a scalar. Writing the dot product this way keeps it inside the single framework of matrix multiplication (developed below), with no separate rule to remember. We use <span class="math inline">\(\mathbf{x}^\top \mathbf{y}\)</span> exclusively from here on.</p>
+<p>Two other notations appear in the reference books; you should learn to recognize them even though we don’t use them in these notes.</p>
+<ul>
+<li><span class="math inline">\(\mathbf{x} \cdot \mathbf{y}\)</span>: common in introductory texts; the same computation.</li>
+<li><span class="math inline">\(\langle \mathbf{x}, \mathbf{y} \rangle\)</span>: used in MML Chapter 3, where it denotes a general <em>inner product</em>. For the standard Euclidean case, which is all we need, <span class="math inline">\(\langle \mathbf{x}, \mathbf{y} \rangle = \mathbf{x}^\top \mathbf{y}\)</span>.</li>
+</ul>
+<p>The dot product measures how <em>aligned</em> two vectors are, which makes it our basic tool for asking how similar two data points are: it is large and positive when they point in the same general direction, near zero when they are unrelated, and negative when they point in opposing directions. We make this alignment intuition precise with “cosine similarity” shortly.</p>
+<p><strong>Example (Dot Product of Two Houses).</strong> Take two houses, using the same four-feature ordering as before:</p>
+<p><span class="math display">\[\mathbf{x} = (2100,\ 3,\ 7200,\ 1998), \qquad \mathbf{y} = (1800,\ 2,\ 6000,\ 1995).\]</span></p>
+<p>Multiplying matching entries and summing,</p>
+<p><span class="math display">\[\mathbf{x}^\top \mathbf{y} = (2100)(1800) + (3)(2) + (7200)(6000) + (1998)(1995)
+= 50{,}966{,}016.\]</span></p>
+<p>Note again that this is just the sum <span class="math inline">\(\sum_i x_i y_i\)</span>. The linear algebra notation just gives us a compact way to write the same calculation. The value itself is not very useful. It is dominated almost entirely by lot size, simply because that feature carries the largest raw numbers. This is worth noting now because it raises a common pitfall of dot products that we return to later. Before a dot product can serve as a meaningful measure of similarity, the features usually need to be placed on comparable scales.</p>
+</section>
+<section id="norms" class="level4">
+<h4 class="anchored" data-anchor-id="norms">Norms</h4>
+<p>A vector has not only a direction but a <em>size</em>. The mathematical way to define the size of a vector is with a <strong>norm</strong>. A norm provides a single nonnegative number giving the magnitude of a vector, or equivalently its distance from the origin. Norms turn up constantly in this course. We use them to describe how large a set of parameters is, how far a prediction is from its target, or how close two data points are. Which norm we use is a modeling choice, and a vector’s size depends on it; the norm of a vector need not coincide with the usual geometric notion of length. That familiar straight-line length is itself just one norm, the <strong>Euclidean norm</strong>, and there are many others, each useful in different contexts.</p>
+<p>The most common norms you’re likely to encounter are summarized in the following table.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 32%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Norm</th>
+<th>Formula</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(L^1\)</span></td>
+<td><span class="math inline">\(\|\mathbf{x}\|_1 = \sum_i |x_i|\)</span></td>
+<td>“ell-one norm”, Manhattan norm</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(L^2\)</span></td>
+<td><span class="math inline">\(\|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}\)</span></td>
+<td>“ell-two norm”, Euclidean norm</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(L^p\)</span></td>
+<td><span class="math inline">\(\|\mathbf{x}\|_p = \left(\sum_i |x_i|^p\right)^{1/p}\)</span></td>
+<td>“ell-p norm”</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(L^\infty\)</span></td>
+<td><span class="math inline">\(\|\mathbf{x}\|_\infty = \max_i |x_i|\)</span></td>
+<td>“ell-infinity norm”, Chebyshev norm</td>
+</tr>
+</tbody>
+</table>
+<p>The <span class="math inline">\(L^2\)</span> norm is the ordinary straight-line length familiar from geometry, and it is our default throughout these notes: when we write <span class="math inline">\(\|\mathbf{x}\|\)</span> with no subscript, we mean <span class="math inline">\(\|\mathbf{x}\|_2\)</span>. Note that <span class="math inline">\(\|\mathbf{x}\|_2^2 =
+\mathbf{x}^\top \mathbf{x}\)</span>, which provides an important connection between the Euclidean norm and the dot product. What all norms share is a common set of defining properties.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Norm).</strong> A norm on <span class="math inline">\(\mathbb{R}^n\)</span> is a function <span class="math inline">\(\|\cdot\| : \mathbb{R}^n \to \mathbb{R}\)</span> satisfying, for all <span class="math inline">\(\mathbf{x}, \mathbf{y} \in \mathbb{R}^n\)</span> and every scalar <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
+<ol type="1">
+<li><strong>Positive definiteness:</strong> <span class="math inline">\(\|\mathbf{x}\| \geq 0\)</span>, with <span class="math inline">\(\|\mathbf{x}\| = 0\)</span> if and only if <span class="math inline">\(\mathbf{x} = \mathbf{0}\)</span>.</li>
+<li><strong>Absolute homogeneity:</strong> <span class="math inline">\(\|c\mathbf{x}\| = |c|\,\|\mathbf{x}\|\)</span>.</li>
+<li><strong>Triangle inequality:</strong> <span class="math inline">\(\|\mathbf{x} + \mathbf{y}\| \leq \|\mathbf{x}\| +
+\|\mathbf{y}\|\)</span>.</li>
+</ol>
+</div>
+</div>
+<p>Once we can measure size, we can measure <strong>distance</strong>: the distance between two points is the size of their difference, <span class="math display">\[d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\|.\]</span> Every norm comes with a notion of distance in exactly this way, so the norm we choose is what fixes the meaning of distance (the <span class="math inline">\(\|\cdot\|\)</span> here stands for whichever norm that is). Choosing the <span class="math inline">\(L^2\)</span> norm recovers the ordinary straight-line <strong>Euclidean distance</strong> familiar from geometry — the distance that comes from the Euclidean norm — <span class="math display">\[\|\mathbf{x} - \mathbf{y}\|_2 = \sqrt{\sum_i (x_i - y_i)^2}\,;\]</span> a different norm measures the separation differently. The <span class="math inline">\(L^1\)</span> norm, for instance, gives the Manhattan distance, the sum of the coordinate-wise gaps.</p>
+<p>We can also turn the dot product into a <em>scale-free</em> measure of alignment. Dividing the dot product by both magnitudes gives the <strong>cosine similarity</strong>, <span class="math display">\[\cos\phi = \frac{\mathbf{x}^\top
+\mathbf{y}}{\|\mathbf{x}\|_2\,\|\mathbf{y}\|_2},\]</span> which is exactly the cosine of the angle <span class="math inline">\(\phi\)</span> between the two vectors. This is the precise mathematical statement of how the dot product measures alignment.</p>
+<p>If you look closely at the formula, you may wonder how it can be a cosine. We know that cosine always lies in the interval <span class="math inline">\([-1, 1]\)</span>. How can we know that the fraction on the right has that property? The answer is that the Cauchy–Schwarz inequality guarantees it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Theorem (Cauchy–Schwarz).</strong> For all <span class="math inline">\(\mathbf{x}, \mathbf{y} \in \mathbb{R}^n\)</span>, <span class="math display">\[|\mathbf{x}^\top \mathbf{y}| \leq \|\mathbf{x}\|_2\,\|\mathbf{y}\|_2,\]</span> with equality if and only if <span class="math inline">\(\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{y}\)</span> are scalar multiples of one another.</p>
+</div>
+</div>
+<p><em>Proof.</em> First, note that if <span class="math inline">\(\mathbf{y} = \mathbf{0}\)</span> then both sides are zero and the inequality holds. Now assume <span class="math inline">\(\mathbf{y} \neq \mathbf{0}\)</span>, and define the function <span class="math display">\[q(t) = \|\mathbf{x} + t\mathbf{y}\|_2^2 = (\mathbf{x} + t\mathbf{y})^\top
+(\mathbf{x} + t\mathbf{y}) = \|\mathbf{y}\|_2^2\, t^2 + 2(\mathbf{x}^\top
+\mathbf{y})\,t + \|\mathbf{x}\|_2^2, \]</span> where <span class="math inline">\(t\)</span> is a real number. Since <span class="math inline">\(q(t)\)</span> is defined as the square of a number, we know that <span class="math inline">\(q(t) \geq 0\)</span> for every <span class="math inline">\(t\)</span>. From the last equality, we can see that it is a quadratic function in <span class="math inline">\(t\)</span> with a positive leading coefficient <span class="math inline">\(\|\mathbf{y}\|_2^2\)</span>. This means that the graph of <span class="math inline">\(q\)</span> is a parabola opening upward (the positive leading coefficient ensures this) and that the parabola never dips below zero (because of the <span class="math inline">\(q(t) \ge 0\)</span> part). So, <span class="math inline">\(q(t)\)</span> has at most one real root, which means its discriminant must be nonpositive. That is,</p>
+<p><span class="math display">\[\bigl(2\,\mathbf{x}^\top \mathbf{y}\bigr)^2 -
+4\,\|\mathbf{y}\|_2^2\,\|\mathbf{x}\|_2^2 \leq 0.\]</span></p>
+<p>Rearranging gives <span class="math inline">\((\mathbf{x}^\top \mathbf{y})^2 \leq \|\mathbf{x}\|_2^2\,
+\|\mathbf{y}\|_2^2\)</span>, and taking square roots yields the Cauchy–Schwarz inequality.</p>
+<p>Now, think about what must be true for this inequality to hold as equality. Equality holds exactly when the discriminant is zero, that is, when <span class="math inline">\(q\)</span> has a real root <span class="math inline">\(t_0\)</span> with <span class="math inline">\(q(t_0) = \|\mathbf{x} + t_0\mathbf{y}\|_2^2 = 0\)</span>. Since the square of <span class="math inline">\(\|\mathbf{x} + t_0\mathbf{y}\|_2\)</span> is zero, the norm itself must be zero. But the only vector with zero norm is the zero vector, so <span class="math inline">\(\mathbf{x} +
+t_0\mathbf{y} = \mathbf{0}\)</span>. Or, rewriting, <span class="math inline">\(\mathbf{x} = -t_0\,\mathbf{y}\)</span>; the two vectors are scalar multiples of each other. <span class="math inline">\(\blacksquare\)</span></p>
+<p>Notice that the entire argument rests on one idea: a real quadratic that is never negative cannot have two distinct roots. The equality case may not seem like much at first, but it is important because it tells us exactly when two vectors are maximally aligned, namely when one is a rescaling of the other, which is exactly the situation <span class="math inline">\(\cos\phi = \pm 1\)</span> describes.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Note.</strong> Pay attention to the level of detail and the style of the proof above. This is the level of rigor and explanation you should aim for in your homework proofs. The argument is not complicated, but it is important to spell out the key steps and the intuition behind them. The proof is not just a sequence of algebraic manipulations, it is a story about how the geometry of vectors and the properties of quadratics interact to give us the inequality. When you write your own proofs, try to tell a similar story.</p>
+</div>
+</div>
+<div id="cell-fig-unit-balls" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-unit-balls" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four unit balls in the plane in a two-by-two grid, in order of increasing p. Top left, the L1 ball is a diamond with vertices on the coordinate axes at distance 1 from the origin. Top right, the L1.5 ball is a rounded diamond bulging slightly outward from the L1 diamond. Bottom left, the L2 ball is a circle of radius 1. Bottom right, the L-infinity ball is an axis-aligned square with corners at plus or minus 1 in each coordinate.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-unit-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="m1-data_files/figure-html/fig-unit-balls-output-1.png" alt="Four unit balls in the plane in a two-by-two grid, in order of increasing p. Top left, the L1 ball is a diamond with vertices on the coordinate axes at distance 1 from the origin. Top right, the L1.5 ball is a rounded diamond bulging slightly outward from the L1 diamond. Bottom left, the L2 ball is a circle of radius 1. Bottom right, the L-infinity ball is an axis-aligned square with corners at plus or minus 1 in each coordinate." width="598" height="614" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unit-balls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Unit balls of the <span class="math inline">\(L^p\)</span> norm in <span class="math inline">\(\mathbb{R}^2\)</span> for <span class="math inline">\(p = 1,\ 1.5,\ 2,\ \infty\)</span>. As <span class="math inline">\(p\)</span> grows the ball inflates from the <span class="math inline">\(L^1\)</span> diamond, rounds through the <span class="math inline">\(L^2\)</span> disk, and fills out to the <span class="math inline">\(L^\infty\)</span> square, with <span class="math inline">\(L^{1.5}\)</span> intermediate between the diamond and the disk.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Each norm has an associated <strong>unit ball</strong> (also called the norm ball or unit norm ball). This is the set of vectors whose size is at most one. Put more succinctly in mathematical notation, the unit ball for a norm <span class="math inline">\(\|\cdot\|\)</span> is the set of points</p>
+<p><span class="math display">\[
+\left\{\mathbf{x}\in\mathbb{R}^n : \|\mathbf{x}\| \le 1\right\}.
+\]</span></p>
+<p>The shape of the unit ball differs from norm to norm, and these shapes will eventually provide some insight into why specific norms are used in certain circumstances. <a href="#fig-unit-balls" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows four unit balls in the plane <span class="math inline">\(\mathbb{R}^2\)</span>, one each for <span class="math inline">\(p = 1\)</span>, <span class="math inline">\(1.5\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(\infty\)</span>. Try to imagine how these shapes generalize into higher dimensions. In the plane, the <span class="math inline">\(L^2\)</span> norm unit ball is a round disk; it looks the same in every direction. For the <span class="math inline">\(L^1\)</span> norm it is a diamond whose corners sit exactly on the coordinate axes, and for the <span class="math inline">\(L^\infty\)</span> norm it is an axis-aligned square. The intermediate <span class="math inline">\(L^{1.5}\)</span> ball sits between the <span class="math inline">\(L^1\)</span> diamond and the <span class="math inline">\(L^2\)</span> disk, which hints at a general pattern: increasing <span class="math inline">\(p\)</span> from <span class="math inline">\(1\)</span> inflates the diamond and rounds off its corners until, at <span class="math inline">\(p = 2\)</span>, it is the circle, and pushing <span class="math inline">\(p\)</span> on toward <span class="math inline">\(\infty\)</span> swells it out to the square. Those <span class="math inline">\(L^1\)</span> corners on the axes are the geometric reason we’ll use the <span class="math inline">\(L^1\)</span> norm as a penalty function in certain applications. It has a tendency to induce lots of zero entries into solutions, a feature called <strong>sparsity</strong>. We’ll return to this sparsity effect later when we use norms as penalty functions and compare the behavior of <span class="math inline">\(L^1\)</span> and <span class="math inline">\(L^2\)</span> regularization.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Common Mistake.</strong> The <span class="math inline">\(L^p\)</span> “norm” for <span class="math inline">\(p &lt; 1\)</span> does not satisfy the triangle inequality and is not a true norm. It appears in some sparsity-promoting formulations but should not be called a norm.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="matrices" class="level3">
+<h3 class="anchored" data-anchor-id="matrices">Matrices</h3>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://mml-book.github.io">MML</a> §2.2 (matrices &amp; matrix operations). Work through the matrix-multiplication examples by hand.</p>
+</div>
+</div>
+</div>
+<p><em>Beyond the books, these notes develop the row-view and column-view of the matrix–vector product, a mental model that is very helpful in Modules 3 and 4.</em></p>
+<p>A <strong>matrix</strong> <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{m \times n}\)</span> is a rectangular grid of numbers with <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns; the entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> is written <span class="math inline">\(A_{ij}\)</span>. If we think of a vector as a single data point, then a matrix is the natural container for a whole collection of vectors.</p>
+<p>An important example for our purposes is the <strong>dataset matrix</strong>, or <strong>design matrix</strong>, <span class="math inline">\(\mathbf{X} \in \mathbb{R}^{N \times n}\)</span>, where <span class="math inline">\(N\)</span> is the number of data points and <span class="math inline">\(n\)</span> the number of features. Each row is one data point’s feature vector, stacked on top of the next. This row-wise stacking of data points is standard. It’s typical, for example, to store data in a spreadsheet where each column represents a data feature and each row represents a data point.</p>
+<p><strong>Example (The Housing Design Matrix).</strong> We can collect the data for five houses, each described by the same four features, into a <span class="math inline">\(5 \times 4\)</span> matrix:</p>
+<p><span class="math display">\[\mathbf{X} = \begin{bmatrix}
+2100 &amp; 3 &amp; 7200 &amp; 1998 \\
+1800 &amp; 2 &amp; 6000 &amp; 1995 \\
+2500 &amp; 4 &amp; 9000 &amp; 2005 \\
+1500 &amp; 2 &amp; 5000 &amp; 1970 \\
+3200 &amp; 5 &amp; 12{,}000 &amp; 2015
+\end{bmatrix}.\]</span></p>
+<p>Each <em>row</em> is one house. The first row is the vector <span class="math inline">\(\mathbf{x}\)</span> from the dot-product example above. Each <em>column</em> is one feature recorded across all five houses. For example, the third column contains the lot sizes for each house. Reading across a row recovers a single data point; reading down a column isolates a single feature. Here <span class="math inline">\(N = 5\)</span> and <span class="math inline">\(n = 4\)</span>; real datasets tend to have more features and many more data points.</p>
+<section id="matrix-operations" class="level4">
+<h4 class="anchored" data-anchor-id="matrix-operations">Matrix Operations</h4>
+<p><strong>Transpose.</strong> The transpose <span class="math inline">\(\mathbf{A}^\top\)</span> flips a matrix across its diagonal, turning rows into columns: <span class="math inline">\((\mathbf{A}^\top)_{ij} = A_{ji}\)</span>, so an <span class="math inline">\(m \times n\)</span> matrix becomes <span class="math inline">\(n \times m\)</span>. Here are two useful properties of the transpose:</p>
+<ul>
+<li><p><span class="math inline">\((\mathbf{A}^\top)^\top = \mathbf{A}\)</span>, applying transpose twice is the same as doing nothing at all,</p></li>
+<li><p><span class="math inline">\((\mathbf{AB})^\top = \mathbf{B}^\top \mathbf{A}^\top\)</span>, the transpose of a product is the product of the transposes, but multiplied in the opposite order.</p></li>
+</ul>
+<p><strong>The matrix–vector product.</strong> For <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{m \times n}\)</span> and <span class="math inline">\(\mathbf{x} \in \mathbb{R}^n\)</span>, the product <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> is a vector in <span class="math inline">\(\mathbb{R}^m\)</span>. There are three common ways to think about a matrix–vector product. All three can be useful, so it pays to learn and practice them all.</p>
+<ol type="1">
+<li><p><strong>Row view.</strong> In this view, we think of <span class="math inline">\(\mathbf{A}\)</span> as a collection of row vectors stacked on top of each other. Because it’s natural to think of vectors as columns, we’ll use the transpose notation to create row vectors. <span class="math display">\[
+\mathbf{A} = \begin{bmatrix}
+  \mathbf{a}_1^\top \\ \mathbf{a}_2^\top \\ \vdots \\ \mathbf{a}_m^\top
+\end{bmatrix}
+\]</span> where each of the vectors <span class="math inline">\(\mathbf{a}_1,\ldots,\mathbf{a}_m\)</span> is a column vector in <span class="math inline">\(\mathbb{R}^n\)</span>. From this viewpoint, the <span class="math inline">\(i\)</span>-th entry of <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> is the dot product of the <span class="math inline">\(i\)</span>-th row of <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(\mathbf{x}\)</span>. That is, <span class="math display">\[
+  \mathbf{A}\mathbf{x} = \begin{bmatrix}
+  \mathbf{a}_1^\top\mathbf{x} \\ \mathbf{a}_2^\top\mathbf{x} \\ \vdots \\ \mathbf{a}_m^\top\mathbf{x}
+  \end{bmatrix}.
+\]</span> This is probably the method you’re already familiar with for computing the matrix–vector product.</p></li>
+<li><p><strong>Column view.</strong> Another way to understand the matrix–vector product is by thinking of <span class="math inline">\(\mathbf{A}\)</span> as a collection of column vectors: <span class="math display">\[
+  \mathbf{A} = \begin{bmatrix}
+\mathbf{a}_1 &amp; \mathbf{a}_2 &amp; \cdots &amp; \mathbf{a}_n
+  \end{bmatrix}.
+\]</span> Although we’re reusing the notation <span class="math inline">\(\mathbf{a}_i\)</span> again, these are different vectors. Now we have <span class="math inline">\(n\)</span> column vectors living in <span class="math inline">\(\mathbb{R}^m\)</span>. The key to understanding matrix–vector multiplication in this view is to see it as a linear combination of these column vectors. Namely, <span class="math display">\[
+  \mathbf{A}\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n.
+\]</span> The entries of <span class="math inline">\(\mathbf{x}\)</span> scale the columns of <span class="math inline">\(\mathbf{A}\)</span>, then these scaled columns are added together.</p></li>
+<li><p><strong>Entry formula.</strong> This is probably the one that students struggle with the most. In undergraduate classes, we usually learn a technique for matrix–vector multiplication so that we can carry it out by hand, but we rarely internalize the associated formula. Recall that <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> is a vector. So we can talk about its entries. Suppose we want to compute the <span class="math inline">\(i\)</span>th entry of <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span>, a quantity which we’ll denote <span class="math inline">\((\mathbf{A}\mathbf{x})_i\)</span>. The formula for this entry can be expressed succinctly as <span class="math display">\[
+  (\mathbf{A}\mathbf{x})_i = \sum_{j=1}^nA_{ij}x_j.
+\]</span> If the index notation is confusing, you need to practice. There are two indices here. The index <span class="math inline">\(i\)</span> is a kind of “selector”. It’s going to be a number between <span class="math inline">\(1\)</span> and <span class="math inline">\(m\)</span> telling us which entry of the vector <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> we’re computing. The index <span class="math inline">\(j\)</span> is a “dummy index” for the summation notation. It ranges from <span class="math inline">\(1\)</span> to <span class="math inline">\(n\)</span> within the sum. If it helps, you can write the formula out as follows: <span class="math display">\[
+  (\mathbf{A}\mathbf{x})_i = A_{i1}x_1 + A_{i2}x_2 + \cdots + A_{in}x_n.
+\]</span> This is exactly what the summation notation means. Notice that it says exactly the same thing as the row view, just in a different notation. Specifically, the row view says that the <span class="math inline">\(i\)</span>th entry of the product is the dot product <span class="math inline">\(\mathbf{a}_i^\top\mathbf{x}\)</span>. To compute the dot product, we should sum the products of the corresponding entries. <span class="math display">\[
+  \mathbf{a}_i^\top\mathbf{x} = (\mathbf{a}_i)_1x_1 + (\mathbf{a}_i)_2x_2 + \cdots + (\mathbf{a}_i)_nx_n.
+\]</span> But what are the entries of <span class="math inline">\(\mathbf{a}_i\)</span>? Since <span class="math inline">\(\mathbf{a}_i^\top\)</span> is the <span class="math inline">\(i\)</span>th row of <span class="math inline">\(\mathbf{A}\)</span>, the entries are <span class="math display">\[
+  \mathbf{a}_i = (A_{i1}, A_{i2}, A_{i3}, \ldots, A_{in}).
+\]</span> So, we have that <span class="math display">\[
+  \mathbf{a}_i^\top\mathbf{x} = A_{i1}x_1 + A_{i2}x_2 + \cdots + A_{in}x_n = \sum_{j=1}^nA_{ij}x_j.
+\]</span></p></li>
+</ol>
+<p>All three of these are descriptions of exactly the same vector, <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span>. The row view is the one you’re used to and is useful for calculating. The column view is useful for certain types of reasoning, for example when we treat a matrix as a linear map in <a href="#sec-linear-maps" class="quarto-xref"><span>Section 3.4</span></a>, and again in Module 4 when Jacobians appear. The entry formula is useful in certain calculus formulas and in recognizing summation as matrix–vector products.</p>
+<p><strong>The matrix–matrix product.</strong> For <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{m \times k}\)</span> and <span class="math inline">\(\mathbf{B} \in \mathbb{R}^{k \times n}\)</span>, the product <span class="math inline">\(\mathbf{C} = \mathbf{AB}\)</span> lies in <span class="math inline">\(\mathbb{R}^{m \times n}\)</span>, with entries <span class="math display">\[C_{ij} = \sum_{\ell=1}^k A_{i\ell} B_{\ell j} = A_{i1}B_{1j} + A_{i2}B_{2j} + \cdots + A_{ik}B_{kj}.\]</span> One useful way to think about this is to think of <span class="math inline">\(\mathbf{A}\)</span> as a collection of row vectors and of <span class="math inline">\(\mathbf{B}\)</span> as a collection of column vectors. Then the <span class="math inline">\(ij\)</span> entry of their product is simply the dot product of the <span class="math inline">\(i\)</span>th row vector of <span class="math inline">\(\mathbf{A}\)</span> and the <span class="math inline">\(j\)</span>th column vector of <span class="math inline">\(\mathbf{B}\)</span>.</p>
+<p>From the algebraic viewpoint, the matrix–matrix product is associative and distributive, but <em>not commutative</em>: in general <span class="math inline">\(\mathbf{AB} \neq
+\mathbf{BA}\)</span>, and often only one of the two even has compatible shapes. A few special matrices will show up repeatedly in this class: the identity <span class="math inline">\(\mathbf{I}\)</span>, which leaves any vector unchanged (<span class="math inline">\(\mathbf{I}\mathbf{x} =
+\mathbf{x}\)</span>); diagonal matrices; and symmetric matrices, which are defined by the property that <span class="math inline">\(\mathbf{A}^\top = \mathbf{A}\)</span>.</p>
+<p><strong>Example (A Product by Hand).</strong> Multiply <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{3 \times 4}\)</span> by <span class="math inline">\(\mathbf{B} \in \mathbb{R}^{4 \times 2}\)</span>:</p>
+<p><span class="math display">\[\mathbf{A} = \begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 3 &amp; 1 &amp; 2 \\ 2 &amp; 1 &amp; 0 &amp; 1
+\end{bmatrix}, \qquad
+\mathbf{B} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \\ 3 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>The inner dimensions agree (both <span class="math inline">\(4\)</span>), so the product is defined and has shape <span class="math inline">\(3 \times 2\)</span>. Each entry is a row of <span class="math inline">\(\mathbf{A}\)</span> dotted with a column of <span class="math inline">\(\mathbf{B}\)</span>. For instance <span class="math inline">\(C_{11} = (1)(1) + (0)(0) + (2)(3) + (1)(1) = 8\)</span>. Filling in all six,</p>
+<p><span class="math display">\[\mathbf{AB} = \begin{bmatrix} 8 &amp; 3 \\ 5 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}.\]</span></p>
+<p>Reversing the order to <span class="math inline">\(\mathbf{B}\mathbf{A}\)</span> would pair a <span class="math inline">\(4 \times 2\)</span> with a <span class="math inline">\(3 \times 4\)</span>; the inner dimensions (<span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>) disagree, so that product is undefined. Check shapes often.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Common Mistake (Shape Mismatch).</strong> The product <span class="math inline">\(\mathbf{AB}\)</span> only makes sense if the “inner” dimensions match; <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{m \times k}\)</span>, <span class="math inline">\(\mathbf{B} \in \mathbb{R}^{k \times n}\)</span>. It’s the <span class="math inline">\(k\)</span>’s that must agree. Shape mismatch is one of the most common errors you’ll encounter when implementing neural network layers.</p>
+</div>
+</div>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: scalar, vector, feature, feature vector, dimension, dot product, norm, Euclidean norm, distance, Euclidean distance, cosine similarity, unit ball, sparsity, matrix, design matrix (also called the dataset matrix), transpose, and the matrix–vector and matrix–matrix products.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="sec-tensors" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-tensors"><span class="header-section-number">3.3</span> Tensors</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://d2l.ai">d2l</a> §2.1 (data manipulation). MML does not cover tensors. d2l’s treatment is code-based. You should run the NumPy/PyTorch snippets as you read; that is the fastest way to build intuition for shapes.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: tensors are how real data enters a model. Beyond the book, these notes add the RGB-image example and a warning about the “rank” terminology collision.</em></p>
+<p>A <strong>tensor</strong> is a multidimensional array of numbers. You can think of tensors as a more general type of object that include scalars, vectors, and matrices as special cases. It can help to think of tensors as “things with indices”. The <strong>order</strong> of a tensor is the number of indices that you need to locate an entry. Vectors have one index (order 1), matrices have two (order 2), scalars have none (order 0). The <strong>shape</strong> of a tensor is the tuple <span class="math inline">\((d_1, d_2, \ldots, d_k)\)</span> that tells us what values the different indices can take.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Shape example</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td><span class="math inline">\(()\)</span></td>
+<td>scalar</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><span class="math inline">\((n,)\)</span></td>
+<td>vector in <span class="math inline">\(\mathbb{R}^n\)</span></td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td><span class="math inline">\((m, n)\)</span></td>
+<td>matrix in <span class="math inline">\(\mathbb{R}^{m\times n}\)</span></td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td><span class="math inline">\((H, W, C)\)</span></td>
+<td>e.g., a color image</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><span class="math inline">\((N, H, W, C)\)</span></td>
+<td>e.g., a batch of color images</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example (An RGB Image).</strong> A color image of height <span class="math inline">\(H\)</span> and width <span class="math inline">\(W\)</span> has a natural representation as an order-<span class="math inline">\(3\)</span> tensor of shape <span class="math inline">\((H, W, 3)\)</span>. We think of this tensor as a grid of pixels whose last axis indexes the three color channels (red, green, blue). Now suppose we stack <span class="math inline">\(N\)</span> such images into a “batch” of data, something very common when training neural networks. We could combine all of this data into an order-<span class="math inline">\(4\)</span> tensor of shape <span class="math inline">\((N, H, W, 3)\)</span>. The first index identifies the image, the second and third identify the pixel row and column, and the fourth index identifies the color channel.</p>
+<p>In some special instances images are instead “flattened” into a single vector of shape <span class="math inline">\((3HW,)\)</span>. This is possible, but it throws away a lot of information about how the pixels neighbor each other. Making neural networks that respect this spatial structure is a central theme later in the course: when we turn to graphs and other geometric data, exploiting structure like this is exactly what motivates moving beyond grid-based models.</p>
+<p>A few operations on tensors recur throughout the course:</p>
+<ul>
+<li><strong>Reshape and flatten</strong> rearrange the entries into a new shape without changing the values; turning an <span class="math inline">\((H, W, 3)\)</span> image into a <span class="math inline">\((3HW,)\)</span> vector, for instance.</li>
+<li><strong>Element-wise operations</strong> apply a scalar operation entry by entry to tensors of the same shape, as in <span class="math inline">\((\mathbf{A} + \mathbf{B})_{ij} = A_{ij} + B_{ij}\)</span> and likewise for multiplication.</li>
+<li><strong>Broadcasting</strong> stretches an element-wise operation across tensors whose shapes differ but are <em>compatible</em>. Compatibility is checked one axis at a time, starting from the trailing (last) axis and working backward: a pair of axes lines up when they are equal in size, when one of them is <span class="math inline">\(1\)</span>, or when one of them is absent. Wherever an axis has size <span class="math inline">\(1\)</span> (or is missing), its single value is repeated to match the other tensor. For example, a bias of shape <span class="math inline">\((3,)\)</span> added to an image of shape <span class="math inline">\((H, W, 3)\)</span> lines up on the trailing axis (both <span class="math inline">\(3\)</span>) and is copied across all <span class="math inline">\(H \times W\)</span> pixel positions, adding the same per-channel bias to every pixel; a tensor of shape <span class="math inline">\((H, W, 1)\)</span> broadcasts the other way, copying its one channel value across all three channels. By contrast, a bias of shape <span class="math inline">\((H,)\)</span> with <span class="math inline">\(H \neq 3\)</span> is <em>not</em> compatible, since its lone axis aligns with the image’s last axis of size <span class="math inline">\(3\)</span> and neither is <span class="math inline">\(1\)</span>. We’ll use broadcasting to our advantage throughout this course. (For the precise rule and worked examples, see d2l’s “Broadcasting” subsection, §2.1.4, and PyTorch’s <a href="https://pytorch.org/docs/stable/notes/broadcasting.html">broadcasting semantics</a> for the authoritative statement.)</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Terminology Collision (Rank).</strong> In tensor mathematics, <em>rank</em> means the order (number of dimensions). In linear algebra, <em>rank</em> of a matrix means the number of linearly independent rows/columns. These are different concepts sharing the same word. This course uses order for the tensor notion to avoid the collision.</p>
+</div>
+</div>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: tensor, order, shape, reshape and flatten, element-wise operations, and broadcasting.</p>
+<hr>
+</section>
+<section id="sec-linear-maps" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-linear-maps"><span class="header-section-number">3.4</span> Matrices as Linear Maps</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://mml-book.github.io">MML</a> §2.7 (linear mappings). The subsections on basis change can be skimmed. We mainly need the core idea that a matrix <em>is</em> a linear map.</p>
+<p>🎬 <strong>Watch (optional):</strong> 3Blue1Brown’s <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"><em>Essence of Linear Algebra</em></a> series is an outstanding visual companion to this section, especially the chapters on linear transformations and on matrix multiplication as composition.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: this provides a new way of thinking about a “matrix”. Instead of a grid of numbers, we think of a matrix as a function that turns vectors into vectors. This is the most important way of thinking about matrices if you want to make sense of neural-network layers. Beyond MML, these notes show why matrix multiplication is exactly function composition.</em></p>
+<p>The sections so far have treated a matrix as a grid of numbers that we compute things with. There is a second interpretation, though. And it matters more and more as the course goes on. <strong>A matrix is a function.</strong></p>
+<p>A matrix <span class="math inline">\(\mathbf{A} \in \mathbb{R}^{m \times n}\)</span> defines a function <span class="math inline">\(T_{\mathbf{A}} : \mathbb{R}^n \to \mathbb{R}^m\)</span> that sends a vector to its matrix–vector product, <span class="math display">\[T_{\mathbf{A}}(\mathbf{x}) = \mathbf{A}\mathbf{x}.\]</span> This function takes an <span class="math inline">\(n\)</span>-dimensional input and returns an <span class="math inline">\(m\)</span>-dimensional output. This function is a <strong>linear map</strong>, meaning it respects (interacts nicely with) vector addition and scalar multiplication. These two <strong>linearity properties</strong> state that</p>
+<p><span class="math display">\[T_{\mathbf{A}}(\mathbf{x} + \mathbf{y}) =
+T_{\mathbf{A}}(\mathbf{x}) + T_{\mathbf{A}}(\mathbf{y}), \qquad
+T_{\mathbf{A}}(c\mathbf{x}) = c\,T_{\mathbf{A}}(\mathbf{x}).\]</span></p>
+<p>The converse holds as well: <em>every</em> linear function from <span class="math inline">\(\mathbb{R}^n\)</span> to <span class="math inline">\(\mathbb{R}^m\)</span> is defined in this way by some matrix. “Matrix” and “linear map between coordinate spaces” are two names for the same thing. In fact, mathematicians often get sloppy and refer to <span class="math inline">\(\mathbf{A}\)</span> as the function, though what they really mean is the corresponding matrix–vector multiplication function <span class="math inline">\(T_{\mathbf{A}}\)</span>.</p>
+<p>If you’ve ever wondered about what matrix multiplication “means”, here’s the secret. Matrix multiplication is actually encoding function composition.</p>
+<p>Suppose that <span class="math inline">\(\mathbf{A}\in\mathbb{R}^{m\times k}\)</span> and <span class="math inline">\(\mathbf{B}\in\mathbb{R}^{k\times n}\)</span> have compatible shapes for the product <span class="math inline">\(\mathbf{AB}\)</span> to make sense. Associated with <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are two linear functions <span class="math inline">\(T_{\mathbf{A}}\)</span> and <span class="math inline">\(T_{\mathbf{B}}\)</span> as defined above. Notice that <span class="math inline">\(T_\mathbf{B}\)</span> takes vectors from <span class="math inline">\(\mathbb{R}^n\)</span> and outputs vectors in <span class="math inline">\(\mathbb{R}^k\)</span> and that <span class="math inline">\(T_{\mathbf{A}}\)</span> takes vectors in <span class="math inline">\(\mathbb{R}^k\)</span> and outputs vectors in <span class="math inline">\(\mathbb{R}^m\)</span>. That means we can take a vector in <span class="math inline">\(\mathbb{R}^n\)</span>, feed it into <span class="math inline">\(T_\mathbf{B}\)</span> and then feed the resulting output into <span class="math inline">\(T_\mathbf{A}\)</span> to get a final result in <span class="math inline">\(\mathbb{R}^m\)</span>. The resulting function composition is denoted <span class="math inline">\(T_\mathbf{A} \circ T_\mathbf{B}\)</span> (sometimes read as “<span class="math inline">\(T_\mathbf{A}\)</span> after <span class="math inline">\(T_\mathbf{B}\)</span>”). The connection to matrix multiplication is that</p>
+<p><span class="math display">\[
+  T_\mathbf{A} \circ T_\mathbf{B} = T_{\mathbf{AB}}.
+\]</span></p>
+<p>The product matrix <span class="math inline">\(\mathbf{AB}\)</span> corresponds to the composition of the two linear functions.</p>
+<p>This also helps explain why it’s the “inner” dimensions that have to match in matrix–matrix multiplication. <span class="math inline">\(T_\mathbf{A}\)</span> needs to take inputs that have the same shape as the outputs of <span class="math inline">\(T_\mathbf{B}\)</span>, or we couldn’t compose the two in this way.</p>
+<p><strong>Example (A <span class="math inline">\(2 \times 2\)</span> Map of the Plane).</strong> In two dimensions, it’s possible to visualize what a linear function does. It can be helpful to think about what it does to the <strong>canonical basis vectors</strong> <span class="math inline">\(\mathbf{e}_1 = (1,0)\)</span> and <span class="math inline">\(\mathbf{e}_2=(0,1)\)</span>.</p>
+<p>For example, the matrix <span class="math inline">\(\mathbf{R} = \left[\begin{smallmatrix} 0 &amp; -1 \\ 1 &amp; 0
+\end{smallmatrix}\right]\)</span> sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\(\mathbf{e}_2\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> to <span class="math inline">\(-\mathbf{e}_1\)</span>. It’s a <span class="math inline">\(90^\circ\)</span> counterclockwise rotation. The matrix <span class="math inline">\(\mathbf{S} = \left[\begin{smallmatrix} 2 &amp; 0 \\ 0 &amp; 1
+\end{smallmatrix}\right]\)</span> stretches <span class="math inline">\(\mathbf{e}_1\)</span> by a factor of two and leaves <span class="math inline">\(\mathbf{e}_2\)</span> unchanged; it’s a stretch in the horizontal direction. The matrix <span class="math inline">\(\mathbf{P} = \left[\begin{smallmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{smallmatrix}\right]\)</span> leaves <span class="math inline">\(\mathbf{e}_1\)</span> alone and squashes <span class="math inline">\(\mathbf{e}_2\)</span> to zero; it squashes (or projects) all of 2D space down to the horizontal axis.</p>
+<p>Composing two maps is equivalent to multiplying their matrices. So, for example, we can rotate and stretch using <span class="math display">\[\mathbf{S}\mathbf{R}
+= \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0
+\end{bmatrix} = \begin{bmatrix} 0 &amp; -2 \\ 1 &amp; 0 \end{bmatrix},\]</span> and applying <span class="math inline">\(\mathbf{S}\mathbf{R}\)</span> to any vector rotates it, then scales, in that order.</p>
+<p>In two or three dimensions these visualizations of rotations, stretches, projections can aid intuition. In the thousand-dimensional spaces where real models operate, the picture fails us: there is no way for us to <em>see</em> a rotation of <span class="math inline">\(\mathbb{R}^{1000}\)</span>. But the algebraic ideas are the same. To work in these spaces, we have to start trusting the algebra. The low-dimensional pictures can sometimes help by analogy, but the algebra is what tells the truth. From here on, “linear map” should make you think of a matrix and what it does when multiplied by vectors.</p>
+<section id="range-null-space-and-rank" class="level3">
+<h3 class="anchored" data-anchor-id="range-null-space-and-rank">Range, null space, and rank</h3>
+<p>Seeing a matrix as a function lets us ask what it can and cannot do.</p>
+<ul>
+<li>The <strong>range</strong> (or column space) is the set of all outputs, <span class="math inline">\(\{\mathbf{A}\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}\)</span>. By the column view in <a href="#sec-vectors-matrices" class="quarto-xref"><span>Section 3.2</span></a>, these are exactly the linear combinations of the columns of <span class="math inline">\(\mathbf{A}\)</span>. These are the directions that can be reached by the linear map.</li>
+<li>The <strong>null space</strong> is the set of inputs sent to zero, <span class="math inline">\(\{\mathbf{x} : \mathbf{A}\mathbf{x} = \mathbf{0}\}\)</span>. This is the information the map discards from its inputs.</li>
+<li>The <strong>rank</strong> is the dimension of the range. It says how many independent directions it can reach.</li>
+</ul>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: linear map, the linearity properties, matrix multiplication as composition, the canonical basis vectors, range (column space), null space, and rank.</p>
+<hr>
+</section>
+</section>
+<section id="sec-learning-problem" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-learning-problem"><span class="header-section-number">3.5</span> Parameterized Functions and the Learning Problem</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://d2l.ai">d2l</a> §3.1 (linear regression). MML Chapter 9 covers the same content more formally. You can glance at it now, but it’s probably better to come back to it once we’ve developed a few more concepts.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: this section assembles everything we’ve seen so far, vectors, matrices, linear maps, into the objects we’ll be studying in the rest of this course: parameterized functions. Beyond the books, these notes build the concept of parameterized function concretely and explain the connection to the full arc of the course.</em></p>
+<p>Everything in this module has been building toward a single object. A <strong>parameterized function</strong> is a function with two distinct kinds of input, often distinguished with the following notation.</p>
+<p><span class="math display">\[f(\mathbf{x}; \boldsymbol{\theta}).\]</span></p>
+<p>On the left side of the semicolon is the input <span class="math inline">\(\mathbf{x} \in
+\mathbb{R}^n\)</span>. This is where the data goes. Depending on the application, this could be the feature vector of a house, the pixels of an image, or whatever the data look like for the application. On the right side of the semicolon sits the collection of parameters <span class="math inline">\(\boldsymbol{\theta}\)</span>. Whereas the data is given by the application, the parameters are ours to adjust, and we’ll adjust them to make the function behave the way we want to on the data we’re given. The semicolon marks the difference in role: we evaluate <span class="math inline">\(f\)</span> on many different inputs <span class="math inline">\(\mathbf{x}\)</span>, but our goal is to find a single fixed set of parameters <span class="math inline">\(\boldsymbol{\theta}\)</span> that work well for all of our data. Depending on the model, <span class="math inline">\(\boldsymbol{\theta}\)</span> may be a single scalar, a vector, a matrix, or a whole collection of tensors.</p>
+<p>This is the notation promised at the end of <a href="#sec-what-is-learning" class="quarto-xref"><span>Section 3.1</span></a>. Now that we’ve built up all the linear algebra notation and vocabulary, we’re ready to define parameterized functions.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Parameterized Function).</strong> A parameterized function is a function <span class="math inline">\(f(\,\cdot\,; \boldsymbol{\theta}) : \mathbb{R}^n \to \mathbb{R}^k\)</span> whose rule depends on a collection of parameters <span class="math inline">\(\boldsymbol{\theta}\)</span>. Each choice of <span class="math inline">\(\boldsymbol{\theta}\)</span> specifies a different function of the input <span class="math inline">\(\mathbf{x}\)</span>, and learning is the process of choosing a <span class="math inline">\(\boldsymbol{\theta}\)</span> that makes that function behave well on data.</p>
+</div>
+</div>
+<section id="the-linear-model" class="level3">
+<h3 class="anchored" data-anchor-id="the-linear-model">The Linear Model</h3>
+<p>The simplest useful parameterized function is the <strong>linear model</strong>. Its parameters are a <strong>weight vector</strong> <span class="math inline">\(\mathbf{w} \in \mathbb{R}^n\)</span> and a scalar <strong>bias</strong> <span class="math inline">\(b \in \mathbb{R}\)</span> (also called the intercept), and it produces a single number:</p>
+<p><span class="math display">\[f(\mathbf{x}; \mathbf{w}, b) = \mathbf{w}^\top \mathbf{x} + b.\]</span></p>
+<p>Note here that it’s convenient to separate the parameters into two pieces, the weight vector and the bias. The semicolon in the function notation shows us which pieces are parameters.</p>
+<p>Each weight <span class="math inline">\(w_i\)</span> says how much feature <span class="math inline">\(x_i\)</span> pushes the prediction up or down, and the bias <span class="math inline">\(b\)</span> shifts the whole output. Geometrically, the set of inputs <span class="math inline">\(\mathbf{x}\)</span> that satisfy <span class="math inline">\(f(\mathbf{x}) = 0\)</span> is a <strong>hyperplane</strong> in <span class="math inline">\(\mathbb{R}^n\)</span>. That is, the zero set is a flat <span class="math inline">\((n-1)\)</span>-dimensional surface splitting the input space into two half-spaces, one where <span class="math inline">\(f\)</span> is positive and one where it is negative. That split is what makes the linear model a natural starting point for tasks like regression and classification.</p>
+<p><strong>Example (Predicting a House Price).</strong> Continuing to use the simple example of representing a house by four features (square footage, bedrooms, lot size, year built), suppose a trained model has <span class="math display">\[\mathbf{w} = (150,\ 10{,}000,\ 2,\ 500), \qquad b = -900{,}000,\]</span> and we evaluate it on the house <span class="math inline">\(\mathbf{x} = (2100, 3, 7200, 1998)\)</span> from before. That evaluation looks like this.</p>
+<p><span class="math display">\[f(\mathbf{x}; \mathbf{w}, b) = \mathbf{w}^\top \mathbf{x} + b = (150)(2100) +
+(10{,}000)(3) + (2)(7200) + (500)(1998) - 900{,}000.\]</span></p>
+<p>Working out the arithmetic, that’s <span class="math inline">\(315{,}000 + 30{,}000 + 14{,}400 + 999{,}000 -
+900{,}000 = 458{,}400\)</span>, giving a predicted price of about $458,400. The signs of the weights act as claims about the world. This model posits that each extra square foot adds $150 and each bedroom adds $10,000. Though it doesn’t make a lot of sense in this particular application, a <em>negative</em> weight would cause a feature to push the price down rather than up.</p>
+</section>
+<section id="the-affine-map-multiple-outputs" class="level3">
+<h3 class="anchored" data-anchor-id="the-affine-map-multiple-outputs">The Affine Map (Multiple Outputs)</h3>
+<p>When the prediction needs to be a <em>vector</em> rather than a single number, say a score for each of <span class="math inline">\(k\)</span> categories, we instead need a <strong>weight matrix</strong> <span class="math inline">\(\mathbf{W} \in \mathbb{R}^{k \times n}\)</span> and a <strong>bias vector</strong> <span class="math inline">\(\mathbf{b} \in
+\mathbb{R}^k\)</span>. The parameterized function becomes</p>
+<p><span class="math display">\[f(\mathbf{x}; \mathbf{W}, \mathbf{b}) = \mathbf{W}\mathbf{x} + \mathbf{b} \in
+\mathbb{R}^k.\]</span></p>
+<p>It can be helpful to think about the matrix–vector product in all the ways described above. For example, as a linear map, <span class="math inline">\(\mathbf{W}\)</span> maps the <span class="math inline">\(n\)</span>-dimensional input to a <span class="math inline">\(k\)</span>-dimensional output, and then <span class="math inline">\(\mathbf{b}\)</span> shifts it. Or, from the row perspective, each row of <span class="math inline">\(\mathbf{W}\)</span> is its own linear model computing one component of the output. However you view it, the <strong>affine map</strong> is the building block of every layer in a neural network, which we’ll return to in Module 3.</p>
+</section>
+<section id="the-learning-problem" class="level3">
+<h3 class="anchored" data-anchor-id="the-learning-problem">The Learning Problem</h3>
+<p>Now that we have a parameterized function, how are we going to choose <em>good</em> settings of the parameters? Suppose we are given a dataset of <span class="math inline">\(N\)</span> labeled examples, <span class="math inline">\(\{(\mathbf{x}_i, y_i)\}_{i=1}^N\)</span>, each pairing an input with its correct output. Learning is the search for parameters <span class="math inline">\(\boldsymbol{\theta}\)</span> such that</p>
+<p><span class="math display">\[f(\mathbf{x}_i; \boldsymbol{\theta}) \approx y_i \quad \text{for every } i.\]</span></p>
+<p>We write <span class="math inline">\(\hat{y}_i = f(\mathbf{x}_i; \boldsymbol{\theta})\)</span> for the model’s <strong>prediction</strong> on the <span class="math inline">\(i\)</span>-th input, with the hat distinguishing it from the true label <span class="math inline">\(y_i\)</span>; learning is then the search for parameters that make each <span class="math inline">\(\hat{y}_i\)</span> close to its <span class="math inline">\(y_i\)</span>. When the predictions across a whole dataset are gathered into a single vector, we write <span class="math inline">\(\hat{\mathbf{y}}\)</span>.</p>
+<p>This gets us pretty much there. The only missing piece is the “approximately equal” sign, <span class="math inline">\(\approx\)</span>. To make that precise, we need to define a loss function, which provides a single number measuring how far the predictions fall from the labels. That is exactly where Module 2 begins. There we define a loss function that quantifies how wrong the predictions are and build the machinery to find the parameters <span class="math inline">\(\boldsymbol{\theta}\)</span> to make the loss as small as possible; in Project 1, you will implement that machinery yourself. Module 1 has built the language. In Module 2, you’ll put it to work.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: parameterized function, weight vector, bias, linear model, hyperplane, weight matrix, bias vector, affine map, prediction, and the learning problem.</p>
+<hr>
+<!-- CHECKLIST (prose draft complete; remaining items still unchecked)
+  [x] Traditional-programming-vs-ML contrast is explicit in the opening section
+  [x] Cauchy-Schwarz: include the discriminant-of-quadratic proof
+  [x] Produce L^p (p = 1, 1.5, 2, ∞) unit ball figure; write alt text and long description at that time
+  [x] All vocabulary terms defined in the order first used
+  [x] Examples: verify all numerical computations
+  [x] Fill in formal definition callouts for Norm and Parameterized Function
+  [x] Forward references to Module 2 and Project 1 are in place
+  [x] After prose draft: cross-check vocabulary against HW 1 and Quiz 1
+  [x] Verify MML section numbers against current edition before publishing (d2l §2.1.4 confirmed)
+-->
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../setup/classroom50.html" class="pagination-link" aria-label="Accessing Assignments with Classroom 50">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accessing Assignments with Classroom 50</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../notes/m2-optimization.html" class="pagination-link" aria-label="Module 2: Learning by Optimization">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

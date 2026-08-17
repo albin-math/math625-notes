@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Module 5: The Language of Geometric Data – Mathematical Principles of Artificial Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/m6-gnn.html" rel="next">
+<link href="../notes/m4-autodiff.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-083871497264fdaee75f0d6f12be389c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m5-geometric.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathematical Principles of Artificial Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../setup/classroom50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accessing Assignments with Classroom 50</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Course Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m1-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m2-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m3-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m4-autodiff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m5-geometric.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m6-gnn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Written Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/hw1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-graphs-as-data" id="toc-sec-graphs-as-data" class="nav-link active" data-scroll-target="#sec-graphs-as-data"><span class="header-section-number">7.1</span> Graphs as Data</a>
+  <ul class="collapse">
+  <li><a href="#nodes-edges-and-the-adjacency-matrix" id="toc-nodes-edges-and-the-adjacency-matrix" class="nav-link" data-scroll-target="#nodes-edges-and-the-adjacency-matrix">Nodes, edges, and the adjacency matrix</a></li>
+  <li><a href="#node-features-the-matrix-mathbf-x" id="toc-node-features-the-matrix-mathbf-x" class="nav-link" data-scroll-target="#node-features-the-matrix-mathbf-x">Node features: the matrix <span class="math inline">\(\mathbf X\)</span></a></li>
+  <li><a href="#why-this-needs-new-machinery" id="toc-why-this-needs-new-machinery" class="nav-link" data-scroll-target="#why-this-needs-new-machinery">Why this needs new machinery</a></li>
+  </ul></li>
+  <li><a href="#sec-laplacian" id="toc-sec-laplacian" class="nav-link" data-scroll-target="#sec-laplacian"><span class="header-section-number">7.2</span> Degree and the Graph Laplacian</a>
+  <ul class="collapse">
+  <li><a href="#the-degree-matrix" id="toc-the-degree-matrix" class="nav-link" data-scroll-target="#the-degree-matrix">The degree matrix</a></li>
+  <li><a href="#the-graph-laplacian" id="toc-the-graph-laplacian" class="nav-link" data-scroll-target="#the-graph-laplacian">The graph Laplacian</a></li>
+  <li><a href="#why-mathbf-l-measures-variation-across-edges" id="toc-why-mathbf-l-measures-variation-across-edges" class="nav-link" data-scroll-target="#why-mathbf-l-measures-variation-across-edges">Why <span class="math inline">\(\mathbf L\)</span> measures variation across edges</a></li>
+  </ul></li>
+  <li><a href="#sec-normalizing" id="toc-sec-normalizing" class="nav-link" data-scroll-target="#sec-normalizing"><span class="header-section-number">7.3</span> Normalizing the Operators</a>
+  <ul class="collapse">
+  <li><a href="#why-raw-degree-causes-trouble" id="toc-why-raw-degree-causes-trouble" class="nav-link" data-scroll-target="#why-raw-degree-causes-trouble">Why raw degree causes trouble</a></li>
+  <li><a href="#the-normalized-adjacency-matrix" id="toc-the-normalized-adjacency-matrix" class="nav-link" data-scroll-target="#the-normalized-adjacency-matrix">The normalized adjacency matrix</a></li>
+  <li><a href="#the-normalized-laplacian-and-how-it-relates-to-hatmathbf-a" id="toc-the-normalized-laplacian-and-how-it-relates-to-hatmathbf-a" class="nav-link" data-scroll-target="#the-normalized-laplacian-and-how-it-relates-to-hatmathbf-a">The normalized Laplacian, and how it relates to <span class="math inline">\(\hat{\mathbf A}\)</span></a></li>
+  <li><a href="#where-were-headed" id="toc-where-were-headed" class="nav-link" data-scroll-target="#where-were-headed">Where we’re headed</a></li>
+  </ul></li>
+  <li><a href="#sec-why-not-cnn" id="toc-sec-why-not-cnn" class="nav-link" data-scroll-target="#sec-why-not-cnn"><span class="header-section-number">7.4</span> Specializing to the Domain</a>
+  <ul class="collapse">
+  <li><a href="#the-requirements-a-graph-operation-must-satisfy" id="toc-the-requirements-a-graph-operation-must-satisfy" class="nav-link" data-scroll-target="#the-requirements-a-graph-operation-must-satisfy">The requirements a graph operation must satisfy</a></li>
+  <li><a href="#many-domains-many-specialized-networks" id="toc-many-domains-many-specialized-networks" class="nav-link" data-scroll-target="#many-domains-many-specialized-networks">Many domains, many specialized networks</a></li>
+  </ul></li>
+  <li><a href="#sec-permutations" id="toc-sec-permutations" class="nav-link" data-scroll-target="#sec-permutations"><span class="header-section-number">7.5</span> Permutations and Symmetry</a>
+  <ul class="collapse">
+  <li><a href="#permutation-matrices" id="toc-permutation-matrices" class="nav-link" data-scroll-target="#permutation-matrices">Permutation matrices</a></li>
+  <li><a href="#relabeling-a-graph-mathbf-x-to-mathbfpx-mathbf-a-to-mathbfpaptop" id="toc-relabeling-a-graph-mathbf-x-to-mathbfpx-mathbf-a-to-mathbfpaptop" class="nav-link" data-scroll-target="#relabeling-a-graph-mathbf-x-to-mathbfpx-mathbf-a-to-mathbfpaptop">Relabeling a graph: <span class="math inline">\(\mathbf X \to \mathbf{PX}\)</span>, <span class="math inline">\(\mathbf A \to \mathbf{PAP}^\top\)</span></a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next">What comes next</a></li>
+  </ul></li>
+  <li><a href="#sec-invariance-equivariance" id="toc-sec-invariance-equivariance" class="nav-link" data-scroll-target="#sec-invariance-equivariance"><span class="header-section-number">7.6</span> Invariance and Equivariance</a>
+  <ul class="collapse">
+  <li><a href="#two-kinds-of-graph-task-two-properties" id="toc-two-kinds-of-graph-task-two-properties" class="nav-link" data-scroll-target="#two-kinds-of-graph-task-two-properties">Two kinds of graph task, two properties</a></li>
+  <li><a href="#confirming-hatmathbf-a-has-the-property-we-need" id="toc-confirming-hatmathbf-a-has-the-property-we-need" class="nav-link" data-scroll-target="#confirming-hatmathbf-a-has-the-property-we-need">Confirming <span class="math inline">\(\hat{\mathbf A}\)</span> has the property we need</a></li>
+  <li><a href="#module-recap" id="toc-module-recap" class="nav-link" data-scroll-target="#module-recap">Module recap</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m5-geometric.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OUTLINE STATUS: full prose draft complete for all six sections (Graphs as Data; Degree
+  and the Graph Laplacian; Normalizing the Operators; Specializing to the Domain; Permutations
+  and Symmetry; Invariance and Equivariance), as of 2026-08-14. Section 4's revisit pass
+  (requested by Nathan once Sections 5-6 existed) is done: it had committed early to naming
+  "permutation equivariance" as the one target property, when Section 6 actually needs two
+  (invariance for graph-level tasks, equivariance for node-level tasks) -- softened to defer
+  that split to Section 6; and the grids/CNN landscape bullet's rotation/translation/scale
+  tangent (a different symmetry than the permutation symmetry this module develops) was cut.
+  See design/module-5-plan.md for the full section table, running-example plan, and open items
+  (including a flagged conflict with Module 4's closing recap, now resolved, and a corrected
+  GDL chapter attribution -- Ch. 5 SS5.1.1-5.1.2, not Ch. 3, anchors Section 6's
+  invariance/equivariance formulas). -->
+<!-- PRIMARY TEXTBOOK(S) FOR THIS MODULE
+  Two sources now, split by section -- decided 2026-08-14 after Nathan flagged that GDL moves
+  too fast for a student who hasn't seen graphs before (design/module-5-plan.md §3, second
+  revision):
+
+  HAMILTON = Graph Representation Learning (William L. Hamilton) - free PDF, per-chapter,
+  at cs.mcgill.ca/~wlh/grl_book/. Anchor for §1-3 (graph basics through normalization):
+  builds up gently from a single concrete example (Zachary's Karate Club / a Florentine
+  marriage network) before any deep-learning content appears. Verified by direct fetch of the
+  actual PDF text, not just a table of contents:
+  - Ch. 1 §1.1 ("What is a graph?") defines G=(V,E), the adjacency matrix A, and (in §1.1.2,
+    "Feature Information") the node feature matrix X -- anchor for §1. Even uses the term
+    "simple graph" with the same no-self-loop / no-multi-edge / undirected definition already
+    in these notes' §1.
+  - Ch. 2 §2.1.1 ("Node-level statistics and features") defines node degree d_u, motivated by
+    a worked example -- anchor for §2's degree material.
+  - Ch. 2 §2.3.1 ("Graph Laplacians") defines L = D-A, states it's symmetric/PSD/row-sums-zero
+    via the SAME quadratic-form identity these notes derive by hand, and also defines the
+    normalized Laplacian D^{-1/2}LD^{-1/2} and random-walk Laplacian D^{-1}L -- anchor for the
+    rest of §2 and for §3 (normalizing the operators) once it's drafted. (An earlier version of
+    this file wrongly concluded no textbook covers the Laplacian at all -- that was checking
+    GDL only; Hamilton does cover it, thoroughly.)
+  Chapter 2 also covers a lot this course doesn't need (kernel methods, link-prediction
+  heuristics, spectral clustering) -- Read-first callouts point at the specific subsections,
+  not the whole chapter.
+
+  GDL = Geometric Deep Learning (Bronstein, Bruna, Cohen, Velickovic) -
+  geometricdeeplearning.com/book/. Anchor for §5-6, split across two different chapters (both
+  independently verified by direct text fetch, not title-matched):
+  - Ch. 3 "Foundations of Equivariant Deep Learning" (algebraicpriors.html) anchors §5:
+    defines the permutation matrix and builds up to the symmetric group S_n.
+  - Ch. 5 "Graphs" (graphs.html) §5.1.1 ("Sets") and §5.1.2 ("From sets to graphs") anchors
+    §6: states permutation invariance/equivariance as exact formulas (eq. 5.46, 5.49, 5.50),
+    matching backward-design's stated definitions verbatim. This corrected an earlier
+    presumption that Ch. 3 covered both §5 and §6.
+  GDL is not used for §1-3: its own Ch. 5 moves through graph basics too quickly for a first
+  exposure (confirmed directly: no degree matrix, no Laplacian, no normalization -- see
+  design/module-5-plan.md §3), and even where it does cover graph basics (§5.1.2,
+  adjacency/feature matrices) it's presented as a launching point into GNN architecture, not a
+  standalone introduction.
+
+  Running example: the 4-node path graph (nodes 1-2-3-4, edges {1,2},{2,3},{3,4}), chosen per
+  DEVELOPMENT_PLAN.md §2.2's accessibility rule for graph problems and reused across the whole
+  module (design/module-5-plan.md §3), distinct from the Karate Club graph reserved for
+  Project 3 and the Module 6 GAT challenge -- though note Hamilton's own Ch. 1 opens with the
+  Karate Club graph as its running example, so students will see that name early either way.
+-->
+<section id="sec-graphs-as-data" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-graphs-as-data"><span class="header-section-number">7.1</span> Graphs as Data</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_1-Intro.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, §1.1 (“What is a graph?”) and §1.1.2 (“Feature Information”). Don’t worry yet about what a model <em>does</em> with a graph; that’s this module’s later sections and, in full, Module 6.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: every dataset in this course so far has been a fixed-size vector: a house’s four features, an image’s pixel grid. This module introduces a new kind of data, recording relationships between the data points themselves. Beyond the book, these notes give that structure a precise mathematical representation and set up the running example for the module. One interesting thing about this is that the exact same autodiff engine you built in Module 4 will operate here as well. Essentially, the <code>Tensor</code> and <code>backward()</code> you built don’t care whether the numbers in the computations come from a house’s features or a graph’s connections. By the end of Module 6 you’ll be using your autodiff engine on graph data.</em></p>
+<section id="nodes-edges-and-the-adjacency-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="nodes-edges-and-the-adjacency-matrix">Nodes, edges, and the adjacency matrix</h3>
+<p>A <strong>graph</strong> is a set of <strong>nodes</strong> (also called vertices), together with a set of <strong>edges</strong> connecting pairs of nodes. We write <span class="math inline">\(V = \{1, \ldots, N\}\)</span> for the <span class="math inline">\(N\)</span> nodes, labeled just by number for now, and <span class="math inline">\(E\)</span> for the set of edges: unordered pairs <span class="math inline">\(\{i, j\}\)</span> with <span class="math inline">\(i, j \in V\)</span>, present in <span class="math inline">\(E\)</span> exactly when nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> are connected. That’s the whole abstract object, just a set of nodes and a list of which nodes are connected to which.</p>
+<p>One valuable skill to practice in this class is translating between different representations of the same object. For example, you can see in the Hamilton reading how a graph can be represented as a picture: nodes drawn as points or circles and edges drawn as lines connecting them. You can also represent a graph as lists of its vertices and edges, as in the definition above. But for computation, it’s often convenient to represent a graph through its <strong>adjacency matrix</strong>. For a graph with <span class="math inline">\(N\)</span> nodes, the adjacency matrix of the graph is the <span class="math inline">\(N \times N\)</span> matrix <span class="math inline">\(\mathbf A\)</span> with</p>
+<p><span class="math display">\[A_{ij} = \begin{cases} 1 &amp; \text{if } \{i,j\} \in E \\ 0 &amp; \text{otherwise.} \end{cases}\]</span></p>
+<p>For the graphs this course works with, edges have no direction (if <span class="math inline">\(i\)</span> is connected to <span class="math inline">\(j\)</span>, then <span class="math inline">\(j\)</span> is connected to <span class="math inline">\(i\)</span>), so <span class="math inline">\(\mathbf A\)</span> is symmetric: <span class="math inline">\(A_{ij} = A_{ji}\)</span>. We’ll also rule out more general types of graphs by forbidding a vertex from being connected to itself and forbidding multiple edges to connect the same pair of nodes. A graph that satisfies these two rules is called simple.</p>
+<p>As a concrete example, let’s consider the path graph, <span class="math inline">\(P_4\)</span>, with four nodes in a path: <span class="math inline">\(1\)</span> connected to <span class="math inline">\(2\)</span>, <span class="math inline">\(2\)</span> connected to <span class="math inline">\(3\)</span>, and <span class="math inline">\(3\)</span> connected to <span class="math inline">\(4\)</span> in a chain. The adjacency matrix for this graph is</p>
+<p><span class="math display">\[\mathbf A = \begin{pmatrix} 0&amp;1&amp;0&amp;0 \\ 1&amp;0&amp;1&amp;0 \\ 0&amp;1&amp;0&amp;1 \\ 0&amp;0&amp;1&amp;0 \end{pmatrix}.\]</span></p>
+<p>Read this the same way you’d read any matrix by row and column: row <span class="math inline">\(2\)</span> has <span class="math inline">\(1\)</span>s in columns <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>, saying node <span class="math inline">\(2\)</span> is connected to nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>. Row <span class="math inline">\(1\)</span> has a single <span class="math inline">\(1\)</span>, in column <span class="math inline">\(2\)</span>: node <span class="math inline">\(1\)</span> has only one neighbor, since it’s an end of the path.</p>
+</section>
+<section id="node-features-the-matrix-mathbf-x" class="level3">
+<h3 class="anchored" data-anchor-id="node-features-the-matrix-mathbf-x">Node features: the matrix <span class="math inline">\(\mathbf X\)</span></h3>
+<p>When working with graph-based data, the adjacency matrix <span class="math inline">\(\mathbf A\)</span> is only part of the data. Usually each node also carries its own feature vector. We might think, for example, of a social network where each node is a person with features like age or activity level, or a molecule where each node is an atom with features like its element type. In general, we’ll assume that each node has an associated feature vector in <span class="math inline">\(\mathbb{R}^n\)</span>.</p>
+<p>Stack these row by row, and you get a <strong>node feature matrix</strong> <span class="math inline">\(\mathbf X \in
+\mathbb R^{N \times n}\)</span>, where <span class="math inline">\(N\)</span> is the number of nodes and <span class="math inline">\(n\)</span> is the number of features per node. Row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf X\)</span>, written <span class="math inline">\(\mathbf x_i \in \mathbb
+R^n\)</span>, is node <span class="math inline">\(i\)</span>’s feature vector.</p>
+<p>So, a graph dataset is really a <em>pair</em> of matrices: <span class="math inline">\(\mathbf A\)</span>, which says how the nodes are connected, and <span class="math inline">\(\mathbf X\)</span>, which describes the features of each node. For our running example, suppose each node carries a single feature (<span class="math inline">\(n=1\)</span>), say a measure of each node’s “activity” on some scale, with values <span class="math inline">\(\mathbf x = (2,\ 5,\ 5,\ 1)^\top\)</span>. That is, node <span class="math inline">\(1\)</span> has feature value <span class="math inline">\(2\)</span>, node <span class="math inline">\(2\)</span> has feature value <span class="math inline">\(5\)</span>, and so on. Nothing about <span class="math inline">\(\mathbf x\)</span>’s <em>numbers</em> depends on how the graph is connected; <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf X\)</span> carry entirely different information, and a graph model has to use both.</p>
+</section>
+<section id="why-this-needs-new-machinery" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-needs-new-machinery">Why this needs new machinery</h3>
+<p>It may not be apparent yet, but the use of graphs as a data structure has some important differences from more rigidly structured data like sequences and grids. In those cases, the data points are arranged in a clear order. A sequence has a first element, a second element, and so on. On a grid, there is a clear sense of direction, moving up, down, left, or right from a given pixel. For graph data, by contrast, there isn’t an obvious ordering. A node might be connected to several neighbors, but there’s not a first one, or an “up” one; they’re just neighbors. This lack of ordering is a key fact about graphs, and it has consequences on how we can process them. <a href="#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a> makes the argument precise.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: graph, node (vertex), edge, adjacency matrix, and node feature matrix. Given a small graph drawn as circles and lines, you should be able to write down its adjacency matrix, and given an adjacency matrix, you should be able to read off which nodes are connected to which.</p>
+<hr>
+<!-- CHECKLIST (Section 1 prose draft)
+  [x] Graph defined as (V, E); adjacency matrix A defined with the 0/1 entrywise rule,
+      symmetric and zero-diagonal noted (author's edit also added the "simple graph" term
+      and named the running example P_4)
+  [x] Running example introduced: the 4-node path graph P_4, A written out explicitly, walked
+      row by row (node 1 vs. node 2 degree contrast previewed for Section 2)
+  [x] Node feature matrix X in R^{NxD} defined, row i = node i's feature vector, tied back to
+      Module 1's feature-vector notion; running example given a concrete 1-feature X
+  [x] "No canonical order among neighbors" flagged explicitly as the module's central fact,
+      forward-pointing to sec-why-not-cnn
+  [x] Forward reference planted: Module 4's Tensor/backward() as the engine that will
+      eventually operate on this new data shape (per module-5-plan.md's continuity decision;
+      author's edit kept this but loosened the phrasing)
+  [x] Verify a textbook anchor before publishing — GDL Ch. 5 §5.1.2 works but moves fast for a
+      first exposure (Nathan's feedback, 2026-08-14); switched to Hamilton's *Graph
+      Representation Learning* §1.1/§1.1.2, verified by direct PDF fetch, which introduces the
+      same objects (graph, adjacency matrix, node feature matrix, even the term "simple
+      graph") starting from a single concrete example (design/module-5-plan.md §3)
+-->
+</section>
+</section>
+<section id="sec-laplacian" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-laplacian"><span class="header-section-number">7.2</span> Degree and the Graph Laplacian</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_2-Background.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, §2.1.1 (“Node-level statistics and features”) through the “Node degree” paragraph, then §2.3.1 (“Graph Laplacians”). Read for the definitions and the properties. Skip the rest of Chapter 2; the topics are interesting and important, but not needed for this course.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a> gave us two matrices, <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf X\)</span>. The first describes the connections between nodes, the second describes the features of each node. But nothing yet ties the two together. This section builds an operator, the graph Laplacian, that creates that connection. Beyond the reading, we explore in more depth why the Laplacian is positive semidefinite, because understanding that fact aids in understanding the Laplacian altogether.</em></p>
+<section id="the-degree-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="the-degree-matrix">The degree matrix</h3>
+<p>The <strong>degree</strong> of a node is the number of edges touching it, i.e., the number of neighbors it has. For node <span class="math inline">\(i\)</span>, that’s just the row (or column) sum of the adjacency matrix: <span class="math inline">\(\deg(i) = \sum_j A_{ij}\)</span>. Collecting every node’s degree into a diagonal matrix gives the degree matrix <span class="math inline">\(\mathbf D\)</span>:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Degree Matrix).</strong> For a graph with adjacency matrix <span class="math inline">\(\mathbf A \in \{0,1\}^{N
+\times N}\)</span>, the degree matrix <span class="math inline">\(\mathbf D \in \mathbb R^{N \times N}\)</span> is the diagonal matrix with <span class="math inline">\(D_{ii} = \sum_{j=1}^N A_{ij}\)</span> and <span class="math inline">\(D_{ij} = 0\)</span> for <span class="math inline">\(i \neq j\)</span>.</p>
+</div>
+</div>
+<p>For our running example <span class="math inline">\(P_4\)</span> (<span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span>–<span class="math inline">\(3\)</span>–<span class="math inline">\(4\)</span>), node <span class="math inline">\(1\)</span> has one neighbor (node <span class="math inline">\(2\)</span>), node <span class="math inline">\(2\)</span> has two (nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>), node <span class="math inline">\(3\)</span> has two (nodes <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span>), and node <span class="math inline">\(4\)</span> has one (node <span class="math inline">\(3\)</span>), so</p>
+<p><span class="math display">\[\mathbf D = \begin{pmatrix} 1&amp;0&amp;0&amp;0 \\ 0&amp;2&amp;0&amp;0 \\ 0&amp;0&amp;2&amp;0 \\ 0&amp;0&amp;0&amp;1 \end{pmatrix}.\]</span></p>
+</section>
+<section id="the-graph-laplacian" class="level3">
+<h3 class="anchored" data-anchor-id="the-graph-laplacian">The graph Laplacian</h3>
+<p>Once we have defined the adjacency and degree matrices, we can define one of the most important operators in graph-based data analysis.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Graph Laplacian).</strong> For a graph with adjacency matrix <span class="math inline">\(\mathbf A\)</span> and degree matrix <span class="math inline">\(\mathbf D\)</span>, the graph Laplacian is <span class="math inline">\(\mathbf L = \mathbf D - \mathbf A\)</span>.</p>
+</div>
+</div>
+<p>For <span class="math inline">\(P_4\)</span>,</p>
+<p><span class="math display">\[\mathbf L = \mathbf D - \mathbf A = \begin{pmatrix} 1&amp;-1&amp;0&amp;0 \\ -1&amp;2&amp;-1&amp;0 \\ 0&amp;-1&amp;2&amp;-1 \\ 0&amp;0&amp;-1&amp;1 \end{pmatrix}.\]</span></p>
+<p>Notice that every row of <span class="math inline">\(\mathbf L\)</span> sums to zero. Do you see why? Row <span class="math inline">\(2\)</span>, for instance, sums to <span class="math inline">\(-1 + 2 - 1 + 0 = 0\)</span>. More generally, for any graph, row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf D\)</span> contributes <span class="math inline">\(\deg(i)\)</span> on the diagonal. Meanwhile, row <span class="math inline">\(i\)</span> of <span class="math inline">\(-\mathbf A\)</span> contributes a <span class="math inline">\(-1\)</span> for every one of node <span class="math inline">\(i\)</span>’s <span class="math inline">\(\deg(i)\)</span> neighbors, so the row always sums to <span class="math inline">\(\deg(i) - \deg(i) = 0\)</span>.</p>
+</section>
+<section id="why-mathbf-l-measures-variation-across-edges" class="level3">
+<h3 class="anchored" data-anchor-id="why-mathbf-l-measures-variation-across-edges">Why <span class="math inline">\(\mathbf L\)</span> measures variation across edges</h3>
+<p>Here’s another way to think about what <span class="math inline">\(\mathbf L\)</span> does. Suppose <span class="math inline">\(\mathbf x \in
+\mathbb R^N\)</span> is any data/signal on the graph, containing one scalar value per node (think of <span class="math inline">\(\mathbf x\)</span> as a single column of the feature matrix <span class="math inline">\(\mathbf
+X\)</span>). Consider the quadratic form <span class="math inline">\(\mathbf x^\top \mathbf L\mathbf x\)</span>. Expanding <span class="math inline">\(\mathbf L = \mathbf D - \mathbf A\)</span> and using <span class="math inline">\(D_{ii} = \sum_j A_{ij}\)</span>,</p>
+<p><span class="math display">\[\mathbf x^\top \mathbf L \mathbf x = \sum_i D_{ii} x_i^2 - \sum_{i,j} A_{ij} x_i x_j
+= \sum_{i,j} A_{ij}\, x_i^2 - \sum_{i,j} A_{ij}\, x_i x_j
+= \sum_{i,j} A_{ij}\,(x_i^2 - x_i x_j).\]</span></p>
+<p>Because <span class="math inline">\(\mathbf A\)</span> is symmetric, we can split this sum evenly between the <span class="math inline">\((i,j)\)</span> and <span class="math inline">\((j,i)\)</span> terms and recombine:</p>
+<p><span class="math display">\[\mathbf x^\top \mathbf L \mathbf x = \frac{1}{2}\sum_{i,j} A_{ij}\,(x_i - x_j)^2.\]</span></p>
+<p>First, notice that every term in this sum is <span class="math inline">\(A_{ij}\)</span> (either <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>) times a square, so the whole sum can never be negative: <span class="math inline">\(\mathbf x^\top \mathbf L
+\mathbf x \geq 0\)</span> for every <span class="math inline">\(\mathbf x\)</span>. When a matrix has this property, it’s called <strong>positive semidefinite</strong>.</p>
+<p>Next, think about how the sum works in light of the graph structure. The sum is actually a double sum over every pair of nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, but the adjacency matrix <span class="math inline">\(A_{ij}\)</span> is always either <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, with <span class="math inline">\(1\)</span>’s exactly when <span class="math inline">\(\{i,j\}\)</span> is an edge of the graph. That means every edge <span class="math inline">\(\{k,\ell\}\)</span> shows up exactly twice in the sum, once when <span class="math inline">\((i,j) = (k,\ell)\)</span> and once when <span class="math inline">\((i,j) = (\ell,k)\)</span>. (This logic relies on the fact that the graph has no self-loops, so we know that <span class="math inline">\(k\ne\ell\)</span>.) So, another way to express the sum is to sum over edges:</p>
+<p><span class="math display">\[
+\mathbf x^\top \mathbf L \mathbf x = \sum_{\{i,j\} \in E} (x_i - x_j)^2.
+\]</span></p>
+<p>When the formula is written in this way, we can see that it is measuring how differently <span class="math inline">\(\mathbf x\)</span> scores the two endpoints. If <span class="math inline">\(\mathbf x\)</span> assigns the same value to every node connected by an edge, <span class="math inline">\(\mathbf x^\top \mathbf L \mathbf
+x = 0\)</span>; the more neighboring nodes disagree, the larger it gets. That’s the precise sense in which <span class="math inline">\(\mathbf L\)</span> “measures how much a signal on the graph varies across its edges.” If you’ve experienced the Laplacian differential operator in a calculus or analysis class, you might be able to recognize this as a discrete analog of that operator.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Theorem (Properties of the Graph Laplacian).</strong> For a simple graph with Laplacian <span class="math inline">\(\mathbf L = \mathbf D - \mathbf A\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(\mathbf L\)</span> is symmetric (<span class="math inline">\(\mathbf D\)</span> and <span class="math inline">\(\mathbf A\)</span> both are).</li>
+<li>Every row (and column) of <span class="math inline">\(\mathbf L\)</span> sums to zero.</li>
+<li><span class="math inline">\(\mathbf L\)</span> is positive semidefinite: <span class="math inline">\(\mathbf x^\top \mathbf L \mathbf x \geq 0\)</span> for every <span class="math inline">\(\mathbf x \in \mathbb R^N\)</span>, with equality exactly when <span class="math inline">\(\mathbf x\)</span> is constant across every connected component of the graph.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Aside (Where the Spectrum Leads).</strong> Because <span class="math inline">\(\mathbf L\)</span> is symmetric and positive semidefinite, it has an orthonormal basis of eigenvectors with nonnegative eigenvalues, the smoothest ones (smallest eigenvalues) corresponding to signals that vary the least across edges. This is the starting point for an entire subfield, spectral graph theory, that treats those eigenvectors as a “graph Fourier basis.” Historically, the GCN formula in Module 6 can be derived from filtering in that basis. We won’t delve into it in this class, but it’s worth knowing the name “spectral graph theory” if you go looking for where the GCN formula comes from.</p>
+</div>
+</div>
+</div>
+<p>There are two important takeaways to carry forward from this section. First, <span class="math inline">\(\mathbf L\)</span> depends only on <span class="math inline">\(\mathbf A\)</span>; it’s a structural property of the graph, and knows nothing about the node features. Second, the degree matrix, and by extension <span class="math inline">\(\mathbf L\)</span> itself, treats a node with many neighbors differently from a node with few, just because of how many terms get summed, not because of anything to do with the node’s features. <a href="#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a> shows how to address this imbalance.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: degree, degree matrix, graph Laplacian, and positive semidefinite. Given a small graph’s adjacency matrix, you should be able to compute its degree matrix and Laplacian by hand, verify the row-sums-to-zero check, and explain in one sentence what the quadratic form <span class="math inline">\(\mathbf x^\top \mathbf L\mathbf x\)</span> measures.</p>
+<hr>
+<!-- CHECKLIST (Section 2 prose draft)
+  [x] Degree defined as row sum of A; degree matrix D defined via callout, computed on P_4
+      ((1,2,2,1), matching the end-node/middle-node contrast previewed in Section 1)
+  [x] Graph Laplacian L = D - A defined via callout, computed explicitly on P_4
+  [x] Row-sums-to-zero property derived (not just asserted) from D_ii = deg(i) canceling the
+      degree-many -1's in each row of A
+  [x] Quadratic form identity x^T L x = (1/2) sum A_ij (x_i-x_j)^2 derived by hand from
+      L = D - A; used to prove PSD directly rather than citing it, and to cash in
+      backward-design's "measures variation across edges" intuition concretely (author's edit
+      also added the sum-over-edges reformulation for extra clarity)
+  [x] Properties-of-the-Laplacian theorem callout: symmetric, row-sums-to-zero, PSD (with the
+      equality case -- constant on connected components -- stated but not proved)
+  [x] Spectral graph theory landing spot decided per module-5-plan.md's open item: one aside
+      callout here, explicitly flagged as not developed/not testable, per backward-design's
+      "can de-emphasize" guidance
+  [x] Forward pointer planted to sec-normalizing: L depends only on A, not X; raw degree
+      treats high- and low-degree nodes asymmetrically, motivating normalization
+  [x] Verify a textbook anchor for degree matrix + Laplacian — GDL Ch. 5 does not cover it
+      (checked directly), but Hamilton's *Graph Representation Learning* Ch. 2 §2.1.1/§2.3.1
+      does, including the same quadratic-form PSD identity derived here. Read-first callout
+      now cites Hamilton instead of flagging the section instructor-original.
+-->
+</section>
+</section>
+<section id="sec-normalizing" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-normalizing"><span class="header-section-number">7.3</span> Normalizing the Operators</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_2-Background.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, continuing §2.3.1 (“Graph Laplacians”), the “Normalized Laplacians” part, which defines the symmetric normalized Laplacian <span class="math inline">\(\mathbf L_{\text{sym}} = \mathbf D^{-1/2}\mathbf L\mathbf D^{-1/2}\)</span>. The book doesn’t name the normalized <em>adjacency</em> matrix <span class="math inline">\(\hat{\mathbf A} = \mathbf
+D^{-1/2}\mathbf A\mathbf D^{-1/2}\)</span>, which we need for Project 3, so we’ll discuss it here.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-laplacian" class="quarto-xref"><span>Section 7.2</span></a> ended with a comment that the degree matrix causes the Laplacian to treat nodes with many neighbors differently from nodes with few. That’s not necessarily good or bad in itself. However, for the purposes of building a graph convolutional network (GCN) layer, it can cause asymmetry in the way the network processes the graph data. This section fixes that, by building the normalized operators that appear in Project 3’s GCN layer. Beyond the reading, we connect the two normalized objects, <span class="math inline">\(\hat{\mathbf A}\)</span> and <span class="math inline">\(\mathbf L_{\text{sym}}\)</span>, directly to each other.</em></p>
+<section id="why-raw-degree-causes-trouble" class="level3">
+<h3 class="anchored" data-anchor-id="why-raw-degree-causes-trouble">Why raw degree causes trouble</h3>
+<p>Here’s a small example to demonstrate the issue. Suppose we wanted to combine each node’s feature value with its neighbors’ features by simply adding them up: for a node <span class="math inline">\(i\)</span>, sum <span class="math inline">\(x_j\)</span> over every neighbor <span class="math inline">\(j\)</span>. That’s just the matrix-vector product <span class="math inline">\(\mathbf A\mathbf x\)</span>. Using <span class="math inline">\(P_4\)</span>’s adjacency matrix and the feature vector <span class="math inline">\(\mathbf x = (2,\ 5,\ 5,\ 1)^\top\)</span> from <a href="#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a>,</p>
+<p><span class="math display">\[\mathbf A\mathbf x = \begin{pmatrix} 0&amp;1&amp;0&amp;0 \\ 1&amp;0&amp;1&amp;0 \\ 0&amp;1&amp;0&amp;1 \\ 0&amp;0&amp;1&amp;0 \end{pmatrix}
+\begin{pmatrix} 2\\5\\5\\1 \end{pmatrix} = \begin{pmatrix} 5\\7\\6\\5 \end{pmatrix}.\]</span></p>
+<p>Node <span class="math inline">\(2\)</span>’s value, <span class="math inline">\(7\)</span>, is the largest, but not because its neighbors’ features were especially large. It’s the largest simply because node <span class="math inline">\(2\)</span> has <em>two</em> neighbors to sum over, while nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> only have one. In a large graph with nodes of widely varying degree, the nodes with high degree will tend to dominate in a sum like this. Often, that’s not the behavior we want.</p>
+</section>
+<section id="the-normalized-adjacency-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="the-normalized-adjacency-matrix">The normalized adjacency matrix</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Normalized Adjacency Matrix).</strong> For a graph with adjacency matrix <span class="math inline">\(\mathbf A\)</span> and degree matrix <span class="math inline">\(\mathbf D\)</span>, the (symmetric) normalized adjacency matrix is <span class="math display">\[\hat{\mathbf A} = \mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2}.\]</span></p>
+</div>
+</div>
+<p><span class="math inline">\(\mathbf D^{-1/2}\)</span> is the diagonal matrix with <span class="math inline">\(1/\sqrt{\deg(i)}\)</span> in position <span class="math inline">\(i\)</span>. For <span class="math inline">\(P_4\)</span>, <span class="math inline">\(\mathbf D = \operatorname{diag}(1,2,2,1)\)</span>, so <span class="math inline">\(\mathbf D^{-1/2}
+= \operatorname{diag}\!\left(1,\ \tfrac{1}{\sqrt2},\ \tfrac{1}{\sqrt2},\
+1\right)\)</span>, and</p>
+<p><span class="math display">\[\hat{\mathbf A} = \mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2} =
+\begin{pmatrix} 0 &amp; \tfrac{1}{\sqrt2} &amp; 0 &amp; 0 \\
+\tfrac{1}{\sqrt2} &amp; 0 &amp; \tfrac12 &amp; 0 \\
+0 &amp; \tfrac12 &amp; 0 &amp; \tfrac{1}{\sqrt2} \\
+0 &amp; 0 &amp; \tfrac{1}{\sqrt2} &amp; 0 \end{pmatrix}
+\approx \begin{pmatrix} 0 &amp; 0.707 &amp; 0 &amp; 0 \\ 0.707 &amp; 0 &amp; 0.5 &amp; 0 \\
+0 &amp; 0.5 &amp; 0 &amp; 0.707 \\ 0 &amp; 0 &amp; 0.707 &amp; 0 \end{pmatrix}.\]</span></p>
+<p>Each entry <span class="math inline">\(\hat A_{ij}\)</span> is <span class="math inline">\(A_{ij}\)</span> divided by <span class="math inline">\(\sqrt{\deg(i)\deg(j)}\)</span>, causing edges touching high-degree nodes to be scaled down more than edges touching low-degree nodes. Recomputing the neighbor-sum from above with <span class="math inline">\(\hat{\mathbf A}\)</span> instead of <span class="math inline">\(\mathbf A\)</span> gives <span class="math inline">\(\hat{\mathbf A} \mathbf x \approx (3.54,\ 3.91,\
+3.21,\ 3.54)^\top\)</span>.</p>
+</section>
+<section id="the-normalized-laplacian-and-how-it-relates-to-hatmathbf-a" class="level3">
+<h3 class="anchored" data-anchor-id="the-normalized-laplacian-and-how-it-relates-to-hatmathbf-a">The normalized Laplacian, and how it relates to <span class="math inline">\(\hat{\mathbf A}\)</span></h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Symmetric Normalized Laplacian).</strong> For a graph with Laplacian <span class="math inline">\(\mathbf L\)</span> and degree matrix <span class="math inline">\(\mathbf D\)</span>, the symmetric normalized Laplacian is <span class="math display">\[\mathbf L_{\text{sym}} = \mathbf D^{-1/2}\mathbf L\mathbf D^{-1/2}.\]</span></p>
+</div>
+</div>
+<p>Substituting <span class="math inline">\(\mathbf L = \mathbf D - \mathbf A\)</span> into the definition shows that</p>
+<p><span class="math display">\[\mathbf L_{\text{sym}} = \mathbf D^{-1/2}(\mathbf D - \mathbf A)\mathbf D^{-1/2}
+= \underbrace{\mathbf D^{-1/2}\mathbf D\mathbf D^{-1/2}}_{=\ \mathbf I}
+- \mathbf D^{-1/2}\mathbf A\mathbf D^{-1/2} = \mathbf I - \hat{\mathbf A}.\]</span></p>
+<p>For <span class="math inline">\(P_4\)</span>,</p>
+<p><span class="math display">\[\mathbf L_{\text{sym}} = \mathbf I - \hat{\mathbf A} \approx
+\begin{pmatrix} 1 &amp; -0.707 &amp; 0 &amp; 0 \\ -0.707 &amp; 1 &amp; -0.5 &amp; 0 \\
+0 &amp; -0.5 &amp; 1 &amp; -0.707 \\ 0 &amp; 0 &amp; -0.707 &amp; 1 \end{pmatrix}.\]</span></p>
+<p>Like <span class="math inline">\(\mathbf L\)</span>, <span class="math inline">\(\mathbf L_{\text{sym}}\)</span> is symmetric and positive semidefinite.</p>
+</section>
+<section id="where-were-headed" class="level3">
+<h3 class="anchored" data-anchor-id="where-were-headed">Where we’re headed</h3>
+<p>The normalized adjacency matrix <span class="math inline">\(\hat{\mathbf A}\)</span> is the key operator in Project 3’s GCN layer. Module 6 refines the construction slightly, handling the possibility of self-loops before normalizing, but it’s essentially the same.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: normalized adjacency matrix, symmetric normalized Laplacian, and the identity <span class="math inline">\(\mathbf L_{\text{sym}} = \mathbf I -
+\hat{\mathbf A}\)</span>. Given a small graph’s adjacency and degree matrices, you should be able to compute <span class="math inline">\(\hat{\mathbf A}\)</span> by hand, and explain in one sentence why dividing by <span class="math inline">\(\sqrt{\deg(i)\deg(j)}\)</span> corrects the asymmetry raw degree introduces.</p>
+<hr>
+<!-- CHECKLIST (Section 3 prose draft)
+  [x] Motivating example: Ax on P_4 with X=(2,5,5,1) from Section 1, showing node 2's sum (7)
+      is inflated by degree alone, not by neighbor feature values -- concrete, not abstract,
+      callback to Section 1's own running feature vector
+  [x] Normalized adjacency matrix Abar (hat) = D^{-1/2} A D^{-1/2} defined via callout, D^{-1/2}
+      explained as entrywise reciprocal sqrt (no matrix inversion), computed explicitly on P_4
+  [x] Recomputed Ahat*x shown numerically to be less degree-dominated than A*x (3.54/3.91/
+      3.21/3.54 vs 5/7/6/5) -- author trimmed the explanatory sentence but kept the numbers
+  [x] Symmetric normalized Laplacian L_sym = D^{-1/2} L D^{-1/2} defined via callout
+  [x] Identity L_sym = I - Ahat derived algebraically (beyond-the-book contribution per the
+      Read-first callout's promise) and computed on P_4 via that identity rather than
+      re-deriving from scratch
+  [x] Explicit forward pointer to Project 3: Ahat is THE fixed preprocessing operator, computed
+      exactly this way; Module 6's self-loop refinement (Atilde = A+I) flagged as a small
+      change to A before normalizing, not a change to the normalization procedure itself --
+      keeps Module 6's "why self-loops" content from being scooped here
+  [x] Verify Hamilton §2.3.1's "Normalized Laplacians" part actually appears where cited
+      (confirmed present via direct PDF read during the citation-swap conversation; L_sym and
+      L_RW both defined there, Ahat not named directly -- matches this section's framing)
+-->
+</section>
+</section>
+<section id="sec-why-not-cnn" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-why-not-cnn"><span class="header-section-number">7.4</span> Specializing to the Domain</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> There’s not a single source that covers the core argument of this section, so the notes here are the primary resource. The second half of this section surveys other specialized architectures and points you toward where to learn about each, if you’re curious: <a href="https://d2l.ai">d2l</a> Ch. 7–8 for convolutional networks, Ch. 9–11 for recurrent networks and Transformers, and <a href="https://geometricdeeplearning.com/book/introduction.html">GDL</a>’s introduction for the “5 G’s” framework tying all of these, grids included, into one theory. None of these other architectures are required for the course, but you may find it useful and interesting to skim the relevant chapters to get a sense of how different networks are specialized to different kinds of data.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: as mentioned at the end of <a href="#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a>, the fact that general graphs don’t have a canonical way of ordering neighbors has consequences on how we can process them. This is a standard pattern in network design: the structure of the data informs the structure of the network. The right network architecture for graph-structured data differs from the right architecture for grid-structured or sequence-structured data. For an introductory course like this, one can either go very shallowly into many different architectures, or go deeper into one. This course takes the latter approach, focusing on graphs, with the philosophy that once you’ve seen how to specialize a network to one kind of data, you’ll have a template for how to specialize a network to other kinds of data.</em></p>
+<section id="the-requirements-a-graph-operation-must-satisfy" class="level3">
+<h3 class="anchored" data-anchor-id="the-requirements-a-graph-operation-must-satisfy">The requirements a graph operation must satisfy</h3>
+<p>Recall <span class="math inline">\(\hat{\mathbf A}\)</span> from <a href="#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a>. When we formed the multiplication <span class="math inline">\(\hat{\mathbf A}\mathbf x\)</span>, the result at node <span class="math inline">\(i\)</span> was a weighted sum of the values at <span class="math inline">\(i\)</span>’s neighbors. Crucially, the weights only depend on the degrees of <span class="math inline">\(i\)</span> and its neighbors, and not on the specific order in which the neighbors are listed.</p>
+<p>This is related to an important property of graphs. The nodes of a graph are not ordered in any canonical way and, in particular, the neighbors of a node are not ordered. This can be tricky to understand at first, because we often draw graphs in a way that suggests an order, or we label their nodes with numbers. But the drawing and labeling are not part of the graph’s structure. The graph itself is just a set of nodes and a set of edges connecting them. To get a better sense of this, let’s go back to the <span class="math inline">\(P_4\)</span> graph. We first drew it as a horizontal line and labeled the nodes <span class="math inline">\(1\)</span> through <span class="math inline">\(4\)</span> left to right. But that particular choice of labels wasn’t forced on us. Suppose we swapped the names of nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> instead, leaving <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> alone: every actual connection is exactly as it was; whichever node is now called <span class="math inline">\(1\)</span> still has the single neighbor it always had, just referred to by a different number. Nothing about the graph changed, only the labels did. (<a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> makes this swap precise, as a matrix, and computes exactly what it does to <span class="math inline">\(\mathbf A\)</span>.)</p>
+<p>This matters because it informs how we should design a network to operate on graph data. Suppose we get graph data from two different sources. Maybe the graphs are so big and the data are so complex that we can’t tell that the two datasets are actually the same in the sense that one is just a relabeling of the other. Ideally, we would want our network to produce the same output for both datasets. Our answer shouldn’t depend on the arbitrary labeling of the graph nodes. That means the operations we perform on a graph shouldn’t include rules like “Do X with the first node, or take Y times this node’s first neighbor.”</p>
+<p>So, what <em>can</em> we do? Whatever an operation computes has to stay consistent under relabeling: two graphs that are really the same graph with different names for the nodes have to be treated the same way. Precisely what “the same way” means turns out to depend on the type of task we’re performing on the graph. The answer is detailed in <a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> and <a href="#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a>. For now, we can say in words that any reasonable graph operation should satisfy the following two properties.</p>
+<ol type="1">
+<li><strong>Consistency under relabeling</strong>: the operation can’t single out “the first neighbor” or “node number one,” because <em>which</em> node is called what isn’t part of the graph itself.</li>
+<li><strong>Robustness to a varying number of neighbors</strong>: the operation has to make sense no matter how many neighbors a node has. In <span class="math inline">\(P_4\)</span>, node <span class="math inline">\(1\)</span> has a single neighbor while node <span class="math inline">\(2\)</span> has two (<a href="#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a>); a scheme that assigns a separate weight to “the second neighbor” has nothing to multiply it by at node <span class="math inline">\(1\)</span>.</li>
+</ol>
+</section>
+<section id="many-domains-many-specialized-networks" class="level3">
+<h3 class="anchored" data-anchor-id="many-domains-many-specialized-networks">Many domains, many specialized networks</h3>
+<p>This requirement, that the operation has to respect the structure of the data it operates on, isn’t unique to graphs. There are different kinds of structures specialized for different kinds of data.</p>
+<ul>
+<li><strong>Grids</strong> (an image’s pixels) <em>do</em> have a canonical ordering: “above,” “below,” “left,” and “right” mean the same thing everywhere in the image, and every pixel has the same fixed number of neighbors. That’s exactly the extra structure a graph lacks, and it’s exactly what <em>convolutional neural networks</em> exploit.</li>
+<li><strong>Sequences</strong> (text, time series) have an order, “before” and “after,” but not a fixed length. <em>Recurrent networks and Transformers</em> are built to handle sequences.</li>
+<li><strong>Sets</strong> have neither an order nor any structure connecting their elements at all, which makes a set, in a sense, a graph with no edges. The permutation-equivariance idea from <a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> and <a href="#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a> can be applied to sets.</li>
+<li><strong>Graphs</strong> have neighbors, an irregular, node-dependent structure, but no canonical order among them. Graph neural networks are designed for this type of data.</li>
+</ul>
+<p>None of these is “the” correct architecture; each is the right tool for data with a particular kind of structure, and an architecture built for one domain’s structure generally isn’t the right tool for another’s. GDL’s introduction calls the resulting landscape the “5 G’s of Geometric Deep Learning” and gives the unifying theory tying all of them together, if you’d like to see the bigger picture beyond what this course covers. This course commits to one branch of that landscape, an interesting one: the rest of Module 5 and all of Module 6 build the graph neural network.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: consistency under relabeling, robustness to a varying number of neighbors, constructing a relabeling of a small graph’s nodes that breaks a proposed position-based scheme, and naming at least one other domain (grids, sequences, sets) and its specialized architecture.</p>
+<hr>
+<!-- CHECKLIST (Section 4 prose draft, refactored 2026-08-14 per Nathan's request to flip the
+  framing -- see design/module-5-plan.md §5 for the reasoning and the backward-design.md
+  edit this motivated. Revisited a second time, same day, once Sections 5-6 existed: Nathan
+  flagged lingering "CNN echoes." Two fixes: (1) the section had committed early to naming
+  "permutation equivariance" as THE target property, but Section 6 reveals there are actually
+  two properties (invariance for graph-level tasks, equivariance for node-level tasks) --
+  softened to "consistency under relabeling," deferring which specific formula applies to
+  Section 6 rather than pre-committing to one; (2) the grids/CNN landscape bullet had a
+  tangent about rotation/translation/scale-equivariance, a DIFFERENT symmetry (continuous
+  geometric transformations) from the permutation symmetry this module actually develops --
+  cut entirely, bullet now matches the other three in length and scope.)
+  [x] Opens from Ahat (sec-normalizing) rather than from CNNs -- order-blindness and
+      count-robustness derived as forced properties, not asserted by analogy to a network this
+      course never builds
+  [x] Relabeling argument kept from the prior draft, now framed as deriving the general
+      requirement rather than showing why CNNs specifically fail. Realigned 2026-08-14 back
+      to the swap-nodes-1-and-4 version (an intervening edit had switched to a fuller
+      relabeling onto V={z,f,q,t}, which no longer matched Section 5's worked example) --
+      author's call: the sequential-numbering point the {z,f,q,t} version was trying to make
+      wasn't landing and isn't essential here, and swap-1-and-4 ties more directly into
+      Section 5's permutation-matrix content, which is essential. Both sections now use the
+      same example.
+  [x] Varying-neighbor-count problem grounded in P_4 (2026-08-14): bullet 2 now cites node 1's
+      single neighbor vs. node 2's two, matching bullet 1's length and "because X" shape,
+      rather than the abstract "one neighbor or ten" placeholder it had drifted to.
+  [x] Landscape survey added per Nathan's request: grids/CNN, sequences/RNN+Transformer,
+      sets (tied forward to sec-permutations/sec-invariance-equivariance), graphs/GNN --
+      each with a concrete "learn more" pointer, centralized in the Read-first callout
+  [x] d2l Ch. 7-8 (CNN) and Ch. 9-11 (RNN, Attention/Transformers) verified present via direct
+      WebFetch of d2l.ai's table of contents before citing (same discipline as GDL/Hamilton
+      verification earlier in the module); d2l confirmed to have NO graph/GNN/set content,
+      reinforcing why GDL is this course's separate anchor for that material
+  [x] GDL introduction's "5 G's of Geometric Deep Learning: Graphs, Grids, Groups, Geometric
+      Graphs, and Gauges" quote verified via direct text fetch earlier in this session; used
+      here as the "see the unifying picture" pointer, explicitly framed as beyond course scope
+  [x] Explicit "this is a deliberate branch, not the only path" framing per Nathan's request
+      ("there are many different ways to go... this is a specific, interesting one")
+  [x] Forward pointers to sec-permutations and sec-invariance-equivariance retained; both
+      sections now drafted with matching anchor IDs, confirmed resolved
+  [x] Old CNN-first version's dedicated "what makes a convolution work" subsection removed
+      entirely -- folded into one bullet of the landscape list instead, since this course
+      doesn't build CNNs and didn't need a full subsection's worth of explanation of one
+-->
+</section>
+</section>
+<section id="sec-permutations" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-permutations"><span class="header-section-number">7.5</span> Permutations and Symmetry</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://geometricdeeplearning.com/book/algebraicpriors.html">GDL</a> Ch. 3 (“Foundations of Equivariant Deep Learning”), the part that introduces permutations as a kind of symmetry and represents a permutation as a matrix with a single <span class="math inline">\(1\)</span> in each row and column. Read for that definition and the intuition behind it. The book applies this to sets and, later, graphs; the specific relabeling worked out below, applying a permutation to <span class="math inline">\(P_4\)</span>’s adjacency and feature matrices, is not in the book.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a> argued informally that a graph’s node labels aren’t part of its structure, illustrated by swapping the names of <span class="math inline">\(P_4\)</span>’s nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> and getting “the same graph.” That argument needs a precise vocabulary before <a href="#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a> can state, as a formula, exactly what a graph model is and isn’t allowed to depend on. This section supplies that vocabulary: a permutation matrix, which is the kind of matrix that relabels the nodes. We apply these matrices to <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf X\)</span> directly, and reason about the result algebraically.</em></p>
+<section id="permutation-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="permutation-matrices">Permutation matrices</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Permutation Matrix).</strong> An <span class="math inline">\(N \times N\)</span> matrix <span class="math inline">\(\mathbf P\)</span> is a permutation matrix if every row and every column has exactly one entry equal to <span class="math inline">\(1\)</span> and every other entry equal to <span class="math inline">\(0\)</span>.</p>
+</div>
+</div>
+<p>Multiplying a vector by a permutation matrix reorders its entries. Take the permutation that swaps positions <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> and leaves <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> fixed:</p>
+<p><span class="math display">\[\mathbf P = \begin{pmatrix} 0&amp;0&amp;0&amp;1 \\ 0&amp;1&amp;0&amp;0 \\ 0&amp;0&amp;1&amp;0 \\ 1&amp;0&amp;0&amp;0 \end{pmatrix}.\]</span></p>
+<p>Applied to the feature vector <span class="math inline">\(\mathbf x = (2,\ 5,\ 5,\ 1)^\top\)</span> from <a href="#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a>,</p>
+<p><span class="math display">\[\mathbf P\mathbf x = (1,\ 5,\ 5,\ 2)^\top\]</span></p>
+<p>entry <span class="math inline">\(1\)</span> and entry <span class="math inline">\(4\)</span> traded places; entries <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> stayed put. In general, every row of <span class="math inline">\(\mathbf P\)</span> picks out exactly one entry of <span class="math inline">\(\mathbf x\)</span> to place in that position, and every entry of <span class="math inline">\(\mathbf x\)</span> gets used exactly once (that’s what “one <span class="math inline">\(1\)</span> per row <em>and</em> column” guarantees), so <span class="math inline">\(\mathbf P\mathbf x\)</span> is always a reshuffling of <span class="math inline">\(\mathbf x\)</span>’s entries.</p>
+</section>
+<section id="relabeling-a-graph-mathbf-x-to-mathbfpx-mathbf-a-to-mathbfpaptop" class="level3">
+<h3 class="anchored" data-anchor-id="relabeling-a-graph-mathbf-x-to-mathbfpx-mathbf-a-to-mathbfpaptop">Relabeling a graph: <span class="math inline">\(\mathbf X \to \mathbf{PX}\)</span>, <span class="math inline">\(\mathbf A \to \mathbf{PAP}^\top\)</span></h3>
+<p>Relabeling every node can be performed by applying a permutation matrix consistently to everything that mentions a node. The feature matrix relabels the same way the vector did, <span class="math inline">\(\mathbf X \to \mathbf{PX}\)</span>: row <span class="math inline">\(i\)</span> of the new <span class="math inline">\(\mathbf{PX}\)</span> is whichever row of <span class="math inline">\(\mathbf X\)</span> the permutation sends to position <span class="math inline">\(i\)</span>. The adjacency matrix needs the permutation applied <em>twice</em>, once for each of its two indices, since an edge <span class="math inline">\((i,j)\)</span> mentions two nodes: <span class="math inline">\(\mathbf A \to \mathbf{PAP}^\top\)</span>.</p>
+<p>Let’s actually do this on <span class="math inline">\(P_4\)</span>, using the same swap-<span class="math inline">\(1\)</span>-and-<span class="math inline">\(4\)</span> permutation. Computing <span class="math inline">\(\mathbf{PAP}^\top\)</span> entry by entry (or just relabeling the edge list directly: edges <span class="math inline">\(\{1,2\},\{2,3\},\{3,4\}\)</span> become <span class="math inline">\(\{4,2\},\{2,3\},\{3,1\}\)</span> once <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> swap names) gives</p>
+<p><span class="math display">\[\mathbf{PAP}^\top = \begin{pmatrix} 0&amp;0&amp;1&amp;0 \\ 0&amp;0&amp;1&amp;1 \\ 1&amp;1&amp;0&amp;0 \\ 0&amp;1&amp;0&amp;0 \end{pmatrix}.\]</span></p>
+<p>This is <em>not</em> the same matrix as <span class="math inline">\(\mathbf A\)</span>. It’s not immediately obvious that it describes the same graph. But you can check: node <span class="math inline">\(1\)</span> connects only to node <span class="math inline">\(3\)</span>; node <span class="math inline">\(2\)</span> connects to nodes <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>; node <span class="math inline">\(4\)</span> connects only to node <span class="math inline">\(2\)</span>. That’s the path <span class="math inline">\(1 - 3 - 2 - 4\)</span>, the same shape as <span class="math inline">\(P_4\)</span>, one connection between each consecutive pair, two ends of degree <span class="math inline">\(1\)</span>, two middle nodes of degree <span class="math inline">\(2\)</span>, just with the names shuffled. <span class="math inline">\(\mathbf{PAP}^\top\)</span> and <span class="math inline">\(\mathbf A\)</span> are different matrices describing the same graph.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Note (Relabeling vs.&nbsp;Changing the Graph).</strong> Applying the <em>same</em> permutation <span class="math inline">\(\mathbf P\)</span> to both <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf X\)</span>, <span class="math inline">\(\mathbf A \to \mathbf{PAP}^\top\)</span>, <span class="math inline">\(\mathbf X \to
+\mathbf{PX}\)</span>, relabels a graph’s nodes without changing the graph itself: the same nodes are connected to the same neighbors and carry the same features, just under new names. Applying <span class="math inline">\(\mathbf P\)</span> to only one of <span class="math inline">\(\mathbf A\)</span> or <span class="math inline">\(\mathbf X\)</span>, or applying two <em>different</em> permutations to each, does not correspond to any relabeling; it actually scrambles which features belong to which node.</p>
+</div>
+</div>
+<p>That last point is worth thinking about. Relabeling only makes sense as one consistent choice, applied everywhere at once. If you renamed node <span class="math inline">\(1\)</span> to node <span class="math inline">\(4\)</span> in the edge list but forgot to also move node <span class="math inline">\(1\)</span>’s feature value to row <span class="math inline">\(4\)</span> of <span class="math inline">\(\mathbf X\)</span>, you wouldn’t have “the same graph with different names” — you’d have attached the wrong feature to the wrong node.</p>
+</section>
+<section id="what-comes-next" class="level3">
+<h3 class="anchored" data-anchor-id="what-comes-next">What comes next</h3>
+<p>We now have the algebraic tool <a href="#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a>’s informal argument was missing. We can express the idea of relabeling a graph using a permutation matrix <span class="math inline">\(\mathbf P\)</span>. Namely, relabeling corresponds to the operation <span class="math inline">\((\mathbf A,
+\mathbf X) \mapsto (\mathbf{PAP}^\top, \mathbf{PX})\)</span>. <a href="#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a> argued that a graph model’s output shouldn’t depend on which relabeling we happened to use. <a href="#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a> expresses that requirement in mathematical notation.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: permutation matrix, computing <span class="math inline">\(\mathbf{PX}\)</span> and <span class="math inline">\(\mathbf{PAP}^\top\)</span> by hand for a given permutation, and why relabeling a graph requires applying the same <span class="math inline">\(\mathbf P\)</span> to both <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf X\)</span>.</p>
+<hr>
+<!-- CHECKLIST (Section 5 prose draft)
+  [x] Permutation matrix defined via callout (one 1 per row and column); intuition given via
+      Px reordering a vector's entries, computed on the running feature vector X=(2,5,5,1)
+      with the swap-1-and-4 permutation, now realigned (2026-08-14) with Section 4's own
+      relabeling example, which had drifted to a different one ({z,f,q,t}) and was switched
+      back to swap-1-and-4 to match this section
+  [x] X -> PX and A -> PAP^T both introduced, with the "two indices, apply P twice" reasoning
+      for why A needs conjugation and X only needs a left-multiply
+  [x] PAP^T actually computed on P_4 with the swap-1-and-4 permutation, now genuinely the same
+      relabeling Section 4 introduces informally, not just a claimed match
+  [x] Note callout: relabeling requires the SAME P applied to both A and X; applying to only
+      one or applying different permutations scrambles feature-to-node correspondence --
+      flagged as a common source of bugs, not just a technicality
+  [x] Explicit bridge: forward pointer to sec-invariance-equivariance for the formal statement
+      is in place, and now that both sections use the same swap-1-and-4 example, "Section 4's
+      claim now backed by computation" is literally true rather than approximate
+  [x] Verify GDL Ch. 3 quote/claims against source: permutation matrix definition and the
+      permutation-equivariant-linear-maps/Zaheer-et-al. connection both confirmed via direct
+      clean-text extraction and grep during this section's drafting (not just chapter title)
+-->
+</section>
+</section>
+<section id="sec-invariance-equivariance" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-invariance-equivariance"><span class="header-section-number">7.6</span> Invariance and Equivariance</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://geometricdeeplearning.com/book/graphs.html">GDL</a> Ch. 5 (“Graphs”) §5.1.1 (“Sets”) and §5.1.2 (“From sets to graphs”), where the book states permutation invariance and equivariance as precise formulas, first for sets, then extends them to graphs. Read for the two definitions and the graph-level vs.&nbsp;node-level distinction between them.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: <a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> allows us to express relabeling as <span class="math inline">\((\mathbf A, \mathbf X) \mapsto (\mathbf{PAP}^\top, \mathbf{PX})\)</span>, and <a href="#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a> stated the requirement we’re after in words: a graph model’s output shouldn’t depend on which relabeling we happened to use. This section turns that sentence into two formulas, one for each of the two shapes a graph task can take, giving us a mathematical framework for defining the properties of graph neural networks. This will be used to construct the graph convolutional network.</em></p>
+<section id="two-kinds-of-graph-task-two-properties" class="level3">
+<h3 class="anchored" data-anchor-id="two-kinds-of-graph-task-two-properties">Two kinds of graph task, two properties</h3>
+<p>There are a couple of different kinds of tasks you might want to perform on a graph. The distinction can be seen in the following examples. Consider the following questions you might ask about graph data.</p>
+<ul>
+<li><em>“Is this molecule toxic?”</em> In this case, the graph data represents a single molecule, and we’re looking for one answer for the whole graph. Relabeling the graph shouldn’t change the answer. The molecule is toxic or not, no matter what ordering we give to the atoms in it.</li>
+<li><em>“Which of these accounts, in this social network, are bots?”</em> In this case, the graph represents accounts and connections in a social network. Instead of asking a question about the whole graph, we’re asking a question about each node in the graph. Relabeling the nodes <em>should</em> change the answer, but in a very specific way. If a node is identified as a bot, and we relabel the nodes, the same node should still be identified as a bot, just under its new label.</li>
+</ul>
+<p>In the theory of graph learning, these two different kinds of tasks are called <em>graph-level</em> and <em>node-level</em> tasks, respectively. The associated requirements are defined precisely as follows.</p>
+<p>For a graph-level task, the output is a single value that applies to the graph as a whole. Generically, the network will produce an output <span class="math inline">\(f(\mathbf X,
+\mathbf A)\)</span>. This output should be the same no matter how the graph is relabeled.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Permutation Invariance).</strong> A function <span class="math inline">\(f(\mathbf X, \mathbf A)\)</span> is permutation invariant if <span class="math display">\[f(\mathbf{PX}, \mathbf{PAP}^\top) = f(\mathbf X, \mathbf A)\]</span> for every permutation matrix <span class="math inline">\(\mathbf P\)</span>.</p>
+</div>
+</div>
+<p>For node-level tasks, the output is a vector of values, one for each node. We might express this as a vector-valued function <span class="math inline">\(F(\mathbf X, \mathbf A)\)</span>, where the <span class="math inline">\(i\)</span>-th entry of the output corresponds to the <span class="math inline">\(i\)</span>-th node. In this case, if we shuffle the node labels, the output should shuffle in exactly the same way.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Permutation Equivariance).</strong> A function <span class="math inline">\(F(\mathbf X, \mathbf A)\)</span> is permutation equivariant if <span class="math display">\[F(\mathbf{PX}, \mathbf{PAP}^\top) = \mathbf{P}\,F(\mathbf X, \mathbf A)\]</span> for every permutation matrix <span class="math inline">\(\mathbf P\)</span>.</p>
+</div>
+</div>
+<p>Read the two formulas side by side; the difference is exactly one <span class="math inline">\(\mathbf P\)</span>. An invariant <span class="math inline">\(f\)</span> gives back the <em>same</em> output no matter how you relabel the input. An equivariant <span class="math inline">\(F\)</span> gives back a <em>permuted</em> output, relabeled by the same <span class="math inline">\(\mathbf P\)</span> that shuffled the nodes: the answer moves along with the input instead of staying fixed. Invariance applies to the molecule question (one shared answer); equivariance applies to the bot question (an answer that has to track which node it belongs to).</p>
+</section>
+<section id="confirming-hatmathbf-a-has-the-property-we-need" class="level3">
+<h3 class="anchored" data-anchor-id="confirming-hatmathbf-a-has-the-property-we-need">Confirming <span class="math inline">\(\hat{\mathbf A}\)</span> has the property we need</h3>
+<p>In <a href="#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a>, we suggested that the application of <span class="math inline">\(\hat{\mathbf A}\)</span> behaves appropriately for graph data. Now we can make the statement precise. What we really mean is that <span class="math inline">\(\mathbf x \mapsto \hat{\mathbf A}\mathbf x\)</span> is permutation equivariant. Let’s check.</p>
+<p>We already know that the new adjacency matrix is <span class="math inline">\(\mathbf A' =
+\mathbf{PAP}^\top\)</span>. Now, think about the degree matrix <span class="math inline">\(\mathbf D\)</span>. If we relabel the nodes, the individual node degrees don’t change; they just move to different positions in the degree matrix. Specifically, the new degree matrix is <span class="math inline">\(\mathbf D' = \mathbf{PDP}^\top\)</span>, and by a similar argument, <span class="math inline">\(\mathbf D'^{-1/2}
+= \mathbf{PD}^{-1/2}\mathbf P^\top\)</span>. Now we’re ready to check the behavior of the normalized adjacency matrix. We’ll be using the fact that for any permutation matrix <span class="math inline">\(\mathbf P\)</span>, <span class="math inline">\(\mathbf P^{-1} = \mathbf P^\top\)</span>. Let’s directly compute the new normalized adjacency matrix:</p>
+<p><span class="math display">\[
+    \begin{aligned}
+    \hat{\mathbf A}' &amp;= \mathbf D'^{-1/2}\mathbf A'\mathbf D'^{-1/2} =
+    (\mathbf{PD}^{-1/2}\mathbf P^\top)(\mathbf{PAP}^\top)(\mathbf{PD}^{-1/2}\mathbf P^\top)\\
+    &amp; = \mathbf{PD}^{-1/2}(\mathbf P^\top\mathbf P)\mathbf A(\mathbf P^\top\mathbf P)\mathbf D^{-1/2}\mathbf P^\top\\
+    &amp;= \mathbf{PD}^{-1/2}\mathbf A\mathbf D^{-1/2}\mathbf P^\top = \mathbf P\hat{\mathbf A}\mathbf P^\top.
+    \end{aligned}
+\]</span></p>
+<p>This is what we need for permutation equivariance: under relabeling, the normalized adjacency matrix transforms in exactly the same way as the adjacency matrix itself. In particular, if <span class="math inline">\(\mathbf x\)</span> is a vector of node features, then</p>
+<p><span class="math display">\[ \hat{\mathbf A}'\mathbf{Px} = (\mathbf P\hat{\mathbf A}\mathbf
+    P^\top)(\mathbf{Px}) = \mathbf P(\hat{\mathbf A}\mathbf x). \]</span></p>
+<p>This is the fact that will allow us to show that a GCN layer is permutation equivariant.</p>
+</section>
+<section id="module-recap" class="level3">
+<h3 class="anchored" data-anchor-id="module-recap">Module recap</h3>
+<p><a href="#sec-graphs-as-data" class="quarto-xref"><span>Section 7.1</span></a> gave a graph dataset a precise representation, <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf X\)</span>. <a href="#sec-laplacian" class="quarto-xref"><span>Section 7.2</span></a> built an operator, <span class="math inline">\(\mathbf L\)</span>, that measures how a signal varies across the graph’s edges. <a href="#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a> corrected that operator for degree, producing the normalized adjacency matrix <span class="math inline">\(\hat{\mathbf A}\)</span>, along the way. <a href="#sec-why-not-cnn" class="quarto-xref"><span>Section 7.4</span></a> argued that any operation on graph data should be insensitive to the order of the nodes. <a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> made this idea mathematically precise. This section turned that into two formulas, invariance and equivariance, and confirmed <span class="math inline">\(\hat{\mathbf A}\)</span> has permutation equivariance. Module 6 assembles all of this, <span class="math inline">\(\hat{\mathbf A}\)</span>, equivariance, and the <code>Tensor</code> engine from Module 4, into a trained graph neural network, adding one more step, pooling the equivariant node outputs into a single answer, whenever a task calls for an invariant, graph-level prediction instead of a node-level one.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: permutation invariance, permutation equivariance, why node-level tasks need equivariance while graph-level tasks need invariance, why <span class="math inline">\(\hat{\mathbf A}\)</span> is permutation equivariant, and how pooling turns an equivariant function into an invariant one.</p>
+<hr>
+<!-- CHECKLIST (Section 6 prose draft)
+  [x] Two task shapes motivated concretely (molecule toxicity = graph-level/invariant; bot
+      classification = node-level/equivariant) before the formal definitions, so the formulas
+      land on already-motivated intuition rather than arriving cold
+  [x] Permutation invariance and permutation equivariance both defined via callout, matching
+      GDL eq. 5.49/5.50 exactly (verified via direct clean-text extraction: "f is permutation
+      invariant if f(PX,PAP^T)=f(X,A)" and "F is permutation equivariant if
+      F(PX,PAP^T)=PF(X,A)", GDL Ch. 5 SS5.1.2 -- corrects an earlier presumption in
+      module-5-plan.md that Ch. 3 was the anchor for this section; Ch. 3 anchors Section 5's
+      permutation-matrix content instead, Ch. 5 SS5.1.1-5.1.2 anchors this section's formulas)
+  [x] Side-by-side reading of the two formulas emphasizing the single-P difference, not just
+      definitions dropped independently
+  [x] Ahat proven (not just asserted) to be permutation equivariant: D' = PDP^T justified from
+      "degree just relocates under relabeling"; D'^{-1/2} = PD^{-1/2}P^T justified from P being
+      orthogonal (P^T = P^{-1}); full derivation to Ahat' = P Ahat P^T; then Ahat'(Px) = P(Ahat
+      x) confirming the equivariance formula on the actual operator this module built --
+      closes the loop Section 3 opened
+  [x] Resolved 2026-08-14: the full subsection (pooling as the bridge from equivariance to
+      invariance, linked back to sec-why-not-cnn's set example) stays cut, by author's
+      decision -- Module 5's job is only to define the two properties (per backward-design's
+      own division of labor, Module 6 owns "why the GCN has this property"), and Project 3
+      never exercises the invariant/pooling side anyway (node classification only, per the
+      syllabus). The two task-shape examples earlier in this section carry the needed
+      intuition on their own.
+  [x] Forward pointer to Module 6 kept minimal: one added clause in the Module recap ("adding
+      one more step, pooling the equivariant node outputs into a single answer, whenever a
+      task calls for an invariant, graph-level prediction instead of a node-level one")
+      instead of a dedicated subsection -- gives closure without the complexity the author cut.
+  [x] Module recap added (matches M4's closing-section convention): full arc sec-graphs-as-data
+      through this section synthesized in one paragraph, forward pointer to Module 6 naming
+      Ahat + equivariance + the Module 4 Tensor engine as the three ingredients it assembles
+  [x] This is Module 5's last planned section (design/module-5-plan.md's 6-section table) --
+      confirmed; all six sections now have a full prose draft
+-->
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/m4-autodiff.html" class="pagination-link" aria-label="Module 4: Automatic Differentiation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../notes/m6-gnn.html" class="pagination-link" aria-label="Module 6: Graph Neural Networks">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

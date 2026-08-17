@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Module 3: Neural Network Architecture and Representation – Mathematical Principles of Artificial Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/m4-autodiff.html" rel="next">
+<link href="../notes/m2-optimization.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-083871497264fdaee75f0d6f12be389c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m3-networks.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathematical Principles of Artificial Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Welcome</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../setup/classroom50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Accessing Assignments with Classroom 50</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Course Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m1-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Module 1: The Language of Data and Learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m2-optimization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m3-networks.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m4-autodiff.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m5-geometric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Module 5: The Language of Geometric Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/m6-gnn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Module 6: Graph Neural Networks</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Written Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homework/hw1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Written Homework 1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-forward" id="toc-sec-forward" class="nav-link active" data-scroll-target="#sec-forward"><span class="header-section-number">5.1</span> From One Layer to Many</a>
+  <ul class="collapse">
+  <li><a href="#from-one-output-to-several" id="toc-from-one-output-to-several" class="nav-link" data-scroll-target="#from-one-output-to-several">From one output to several</a></li>
+  <li><a href="#stacking-layers-into-a-network" id="toc-stacking-layers-into-a-network" class="nav-link" data-scroll-target="#stacking-layers-into-a-network">Stacking layers into a network</a></li>
+  <li><a href="#the-parameters-are-just-a-list-of-arrays" id="toc-the-parameters-are-just-a-list-of-arrays" class="nav-link" data-scroll-target="#the-parameters-are-just-a-list-of-arrays">The parameters are just a list of arrays</a></li>
+  <li><a href="#the-forward-pass-is-a-computational-graph" id="toc-the-forward-pass-is-a-computational-graph" class="nav-link" data-scroll-target="#the-forward-pass-is-a-computational-graph">The forward pass is a computational graph</a></li>
+  <li><a href="#a-concrete-network" id="toc-a-concrete-network" class="nav-link" data-scroll-target="#a-concrete-network">A concrete network</a></li>
+  </ul></li>
+  <li><a href="#sec-activations" id="toc-sec-activations" class="nav-link" data-scroll-target="#sec-activations"><span class="header-section-number">5.2</span> Why We Need a Bend</a>
+  <ul class="collapse">
+  <li><a href="#without-a-bend-depth-is-an-illusion" id="toc-without-a-bend-depth-is-an-illusion" class="nav-link" data-scroll-target="#without-a-bend-depth-is-an-illusion">Without a bend, depth is an illusion</a></li>
+  <li><a href="#the-relu-activation" id="toc-the-relu-activation" class="nav-link" data-scroll-target="#the-relu-activation">The ReLU activation</a></li>
+  <li><a href="#finishing-the-hidden-layer" id="toc-finishing-the-hidden-layer" class="nav-link" data-scroll-target="#finishing-the-hidden-layer">Finishing the hidden layer</a></li>
+  </ul></li>
+  <li><a href="#sec-softmax" id="toc-sec-softmax" class="nav-link" data-scroll-target="#sec-softmax"><span class="header-section-number">5.3</span> From Scores to Probabilities</a>
+  <ul class="collapse">
+  <li><a href="#turning-scores-into-probabilities" id="toc-turning-scores-into-probabilities" class="nav-link" data-scroll-target="#turning-scores-into-probabilities">Turning scores into probabilities</a></li>
+  <li><a href="#the-numerical-stability-trick" id="toc-the-numerical-stability-trick" class="nav-link" data-scroll-target="#the-numerical-stability-trick">The numerical-stability trick</a></li>
+  <li><a href="#measuring-the-error-cross-entropy" id="toc-measuring-the-error-cross-entropy" class="nav-link" data-scroll-target="#measuring-the-error-cross-entropy">Measuring the error: cross-entropy</a></li>
+  <li><a href="#fusing-softmax-and-log-for-stability" id="toc-fusing-softmax-and-log-for-stability" class="nav-link" data-scroll-target="#fusing-softmax-and-log-for-stability">Fusing softmax and log for stability</a></li>
+  </ul></li>
+  <li><a href="#sec-uat" id="toc-sec-uat" class="nav-link" data-scroll-target="#sec-uat"><span class="header-section-number">5.4</span> Why Networks Work</a>
+  <ul class="collapse">
+  <li><a href="#the-universal-approximation-theorem" id="toc-the-universal-approximation-theorem" class="nav-link" data-scroll-target="#the-universal-approximation-theorem">The Universal Approximation Theorem</a></li>
+  <li><a href="#why-it-is-true-for-relu" id="toc-why-it-is-true-for-relu" class="nav-link" data-scroll-target="#why-it-is-true-for-relu">Why it is true, for ReLU</a></li>
+  <li><a href="#what-the-theorem-does-not-say" id="toc-what-the-theorem-does-not-say" class="nav-link" data-scroll-target="#what-the-theorem-does-not-say">What the theorem does <em>not</em> say</a></li>
+  <li><a href="#where-next" id="toc-where-next" class="nav-link" data-scroll-target="#where-next">Where next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/m1-data.html">Course Notes</a></li><li class="breadcrumb-item"><a href="../notes/m3-networks.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Module 3: Neural Network Architecture and Representation</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- OUTLINE STATUS: full prose draft complete (Sections 1-4: From One Layer to
+  Many; Why We Need a Bend; From Scores to Probabilities; Why Networks Work). A
+  single 2-feature house->tier network is threaded through Sections 1-3 as the
+  running worked example. Remaining before publishing: verify d2l section numbers
+  (see per-section Read-first callouts and the checklists at the end of each
+  section); cross-check vocabulary against the Quiz 4 bank once those items are
+  written. -->
+<!-- PRIMARY TEXTBOOK FOR THIS MODULE
+  d2l = Dive into Deep Learning (Zhang, Lipton, Li, Smola) - d2l.ai
+  MML has little on feedforward networks; d2l is the primary reader for Module 3.
+  These notes are a reading guide, continuing the format of Modules 1-2. Each
+  section names what to read first, then adds the instructor's layer: emphasis,
+  intuition, worked examples, and the connections to the course arc the textbook
+  does not make. Module 3 keeps the house dataset of Modules 1-2 but recasts it as
+  a *classification* task (predict a price tier), so that softmax and cross-entropy
+  have a concrete home continuous with what came before.
+-->
+<section id="sec-forward" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-forward"><span class="header-section-number">5.1</span> From One Layer to Many</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://d2l.ai">d2l</a> §5.1 (multilayer perceptrons), through the subsection that introduces the hidden layer. Read it for the picture of a network as linear layers stacked with a nonlinearity between them. These notes add the connection the book leaves implicit: that this stack is a <em>composition of functions</em>, the exact object Module 4 will teach a computer to differentiate.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: Modules 1 and 2 gave you a single linear model and a way to train it. But a linear model can only capture straight-line relationships, and most of the functions you care about are not straight lines. This section shows how to build a far richer function out of simple, familiar pieces (linear maps and one small nonlinear function) by stacking them. The result is a neural network. Beyond the book, the key idea to carry forward is that a network is a function composition <span class="math inline">\(f = f_2 \circ f_1\)</span> (“<span class="math inline">\(f_2\)</span> after <span class="math inline">\(f_1\)</span>”); that ordered evaluation is the “forward pass” of the network, and it’s exactly what you’ll need to code an autodiff engine to differentiate in Module 4.</em></p>
+<section id="from-one-output-to-several" class="level3">
+<h3 class="anchored" data-anchor-id="from-one-output-to-several">From one output to several</h3>
+<p>Our model so far, carried from Module 1 and trained in Module 2, is the linear predictor</p>
+<p><span class="math display">\[f(\mathbf{x}; \mathbf{w}, b) = \mathbf{w}^\top \mathbf{x} + b,\]</span></p>
+<p>which takes a feature vector <span class="math inline">\(\mathbf{x} \in \mathbb{R}^{n}\)</span> and returns a single number. That was the right shape for predicting a house’s <em>price</em>, which is just a single number. In this module, we ask a different question. Suppose, instead of a price, we want to predict a tier. Is a house <em>cheap</em>, <em>mid</em>, or <em>expensive</em>? This is a classification task (see Module 1), and it changes what the model needs to output. We no longer want a single number; instead, we want a <strong>numerical score for each of the three tiers</strong>, so that we can pick the highest-scoring one.</p>
+<p>Producing several numbers from one input vector is exactly what a matrix does. If we stack three weight vectors as the rows of a matrix <span class="math inline">\(\mathbf{W}\)</span> and collect three biases into a vector <span class="math inline">\(\mathbf{b}\)</span>, then the map</p>
+<p><span class="math display">\[\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}\]</span></p>
+<p>sends <span class="math inline">\(\mathbf{x} \in \mathbb{R}^{n}\)</span> to <span class="math inline">\(\mathbf{z} \in \mathbb{R}^{3}\)</span>, giving us one score per tier. This is called a <strong>linear layer</strong> (or <em>fully connected</em> layer): a matrix multiply followed by adding a bias. It is the single-output model of Module 1, generalized to multiple outputs.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Linear Layer).</strong> A linear layer with input dimension <span class="math inline">\(d_{\text{in}}\)</span> and output dimension <span class="math inline">\(d_{\text{out}}\)</span> is a map <span class="math display">\[\mathbf{x}
+\longmapsto \mathbf{W}\mathbf{x} + \mathbf{b}, \qquad \mathbf{W} \in
+\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}, \quad \mathbf{b} \in
+\mathbb{R}^{d_{\text{out}}}.\]</span> Each row of <span class="math inline">\(\mathbf{W}\)</span> (together with its entry of <span class="math inline">\(\mathbf{b}\)</span>) is one output unit: it computes a weighted sum of all inputs plus a bias. Strictly speaking, the bias means that this is an <em>affine</em> map. A true linear map can only involve the matrix-vector product. But “linear layer” is the commonly used term in the field, so that’s the convention we’ll follow.</p>
+</div>
+</div>
+</section>
+<section id="stacking-layers-into-a-network" class="level3">
+<h3 class="anchored" data-anchor-id="stacking-layers-into-a-network">Stacking layers into a network</h3>
+<p>A single linear layer, no matter how wide, still draws only straight-line relationships between inputs and outputs. We’ll return to that observation in <a href="#sec-activations" class="quarto-xref"><span>Section 5.2</span></a>. To get something more expressive, we compose layers: we feed the output of one layer through a simple nonlinear function, then into another layer. With two linear layers and a nonlinearity <span class="math inline">\(\sigma\)</span> applied in between, the model is</p>
+<p><span class="math display">\[f(\mathbf{x}) = \mathbf{W}_2\,\sigma\!\left(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1\right) + \mathbf{b}_2.\]</span></p>
+<p>This is a <strong>two-layer feedforward network</strong> (also called a multilayer perceptron). It is built entirely from operations you already know: two linear layers and a function <span class="math inline">\(\sigma\)</span>, which we’ll look at in <a href="#sec-activations" class="quarto-xref"><span>Section 5.2</span></a>. You can read this formula from the inside out:</p>
+<ol type="1">
+<li>the first linear layer produces the <strong>pre-activations</strong> <span class="math inline">\(\mathbf{z}_1 = \mathbf{W}_1\mathbf{x} + \mathbf{b}_1\)</span>;</li>
+<li>the activation <span class="math inline">\(\sigma\)</span> is applied to give the <strong>hidden activations</strong> <span class="math inline">\(\mathbf{h} = \sigma(\mathbf{z}_1)\)</span>;</li>
+<li>the second linear layer produces the output <span class="math inline">\(\mathbf{z}_2 = \mathbf{W}_2\mathbf{h} + \mathbf{b}_2\)</span>.</li>
+</ol>
+<p>The middle vector <span class="math inline">\(\mathbf{h}\)</span> lives in the <strong>hidden layer</strong>: its entries are not inputs and not final outputs. These are intermediate quantities the network computes for itself. The number of hidden units (the dimension of <span class="math inline">\(\mathbf{h}\)</span>) is the layer’s <strong>width</strong>. This chaining can be iterated by adding more layers and activations; the number of layers is the network’s <strong>depth</strong>. Evaluating the computational steps in order, from input to output, is called a <strong>forward pass</strong> of the network.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>A note on names.</strong> The phrase “neural network” derives from “neuron,” due to a historical analogy to biology that served as an inspiration for the first neural network models. The analogy is imprecise, and you don’t need to know anything about biology or neuroscience to understand the mathematics of neural networks. We won’t use the term “neuron” in this course. Instead, we’ll use the word <em>unit</em>, to keep the focus on mathematics. A unit is a row of a weight matrix: a weighted sum, a bias, and (in a hidden layer) an activation. It’s essentially the piece of the layer responsible for producing one output component from all the inputs.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-parameters-are-just-a-list-of-arrays" class="level3">
+<h3 class="anchored" data-anchor-id="the-parameters-are-just-a-list-of-arrays">The parameters are just a list of arrays</h3>
+<p>A network’s <strong>parameters</strong> are everything the optimizer is allowed to change: here, the two weight matrices and the two bias vectors,</p>
+<p><span class="math display">\[\boldsymbol{\theta} = \{\mathbf{W}_1,\ \mathbf{b}_1,\ \mathbf{W}_2,\ \mathbf{b}_2\}.\]</span></p>
+<p>This is worth pausing to think about, because it connects directly back to Project 1. The gradient descent optimizer you built there only needs to know the data and gradients attached to these parameters. It doesn’t know or care that these arrays have anything to do with a neural network or that they are arranged into “layers.” It sees a flat list of parameter arrays, each with a value and a gradient, and it applies the same update to every one:</p>
+<p><span class="math display">\[\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \alpha\,\nabla_{\boldsymbol{\theta}} L.\]</span></p>
+<p>That separation of interests is why the optimizer interface from Project 1 can be reused, unchanged, for every model in this course. A network is just an elaborate <em>function</em>; from the optimizer’s point of view it’s still “a list of parameters, each with a gradient.” What changes from Module 2 is how we compute that gradient part, which is the subject of Module 4.</p>
+</section>
+<section id="the-forward-pass-is-a-computational-graph" class="level3">
+<h3 class="anchored" data-anchor-id="the-forward-pass-is-a-computational-graph">The forward pass is a computational graph</h3>
+<p>Look again at the three-step evaluation above. Each step takes some values and produces a new value from them; each intermediate quantity (<span class="math inline">\(\mathbf{z}_1\)</span>, <span class="math inline">\(\mathbf{h}\)</span>, <span class="math inline">\(\mathbf{z}_2\)</span>) is used by the next step. If we draw the inputs and parameters as sources and each operation as a node, the forward pass becomes a directed graph of computations flowing from inputs to output, shown in <a href="#fig-comp-graph" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>. This picture is the <strong>computational graph</strong> of the forward pass, and it’s the object you’ll need to pay attention to in Module 4 when you compute gradients automatically.</p>
+<div id="cell-fig-comp-graph" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-comp-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A left-to-right directed graph. A circle labeled x points into a rounded rectangle labeled W1 x plus b1, which points into a circle labeled z1, then into a rectangle labeled ReLU, then a circle labeled h, then a rectangle labeled W2 h plus b2, and finally a circle labeled z2. Below each of the two linear-layer rectangles, two shaded circles labeled with that layer's weight matrix and bias vector point up into the rectangle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-comp-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="m3-networks_files/figure-html/fig-comp-graph-output-1.png" alt="A left-to-right directed graph. A circle labeled x points into a rounded rectangle labeled W1 x plus b1, which points into a circle labeled z1, then into a rectangle labeled ReLU, then a circle labeled h, then a rectangle labeled W2 h plus b2, and finally a circle labeled z2. Below each of the two linear-layer rectangles, two shaded circles labeled with that layer's weight matrix and bias vector point up into the rectangle." width="710" height="261" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comp-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: The forward pass of the two-layer network as a computational graph. Circles hold values and rounded rectangles are operations; each arrow feeds a value into an operation or carries an operation’s result out. The shaded circles are the parameters <span class="math inline">\(\boldsymbol{\theta} = \{\mathbf{W}_1, \mathbf{b}_1, \mathbf{W}_2, \mathbf{b}_2\}\)</span>, which enter the graph as sources alongside the input <span class="math inline">\(\mathbf{x}\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Compare the figure with the three-step evaluation above; they say the same thing. Each circle holds a value: the input <span class="math inline">\(\mathbf{x}\)</span> and the parameters enter on the left and bottom as <em>sources</em> (nodes with no incoming arrows), and the intermediates <span class="math inline">\(\mathbf{z}_1\)</span>, <span class="math inline">\(\mathbf{h}\)</span>, <span class="math inline">\(\mathbf{z}_2\)</span> appear in the order the steps produce them. Each rounded rectangle is one operation, consuming the values that point into it and producing the value it points to. A forward pass is nothing more than visiting these operations left to right. Notice also where the parameters sit: the shaded sources along the bottom are exactly the list <span class="math inline">\(\boldsymbol{\theta}\)</span> of the previous subsection, attached to the graph at the two linear layers. When Module 4 walks this graph <em>backward</em>, those are the nodes whose gradients you’ll be producing.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Forward reference (Module 4).</strong> The forward pass you are about to trace by hand is exactly what an automatic differentiation engine executes. In Module 4 you will build that engine (Project 2): it records the computational graph as the forward pass runs, then walks the graph <em>backward</em> to compute the gradient of the loss with respect to every parameter at once. Keep the graph picture in mind; it is the object the whole next module is about.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="a-concrete-network" class="level3">
+<h3 class="anchored" data-anchor-id="a-concrete-network">A concrete network</h3>
+<p>As a concrete example, we’ll perform a forward pass on one house, and carry this same example through the next two sections. The five houses of Modules 1–2, with their sale prices, split into three tiers if we call a house <em>cheap</em> below $400k, <em>mid</em> from $400k to $500k, and <em>expensive</em> above $500k:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>House <span class="math inline">\(\mathbf{x}_i\)</span></th>
+<th style="text-align: right;">True price</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((2100, 3, 7{,}200, 1998)\)</span></td>
+<td style="text-align: right;">$450,000</td>
+<td>mid</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\((1800, 2, 6{,}000, 1995)\)</span></td>
+<td style="text-align: right;">$412,000</td>
+<td>mid</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\((2500, 4, 9{,}000, 2005)\)</span></td>
+<td style="text-align: right;">$528,000</td>
+<td>expensive</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\((1500, 2, 5{,}000, 1970)\)</span></td>
+<td style="text-align: right;">$365,000</td>
+<td>cheap</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\((3200, 5, 12{,}000, 2015)\)</span></td>
+<td style="text-align: right;">$648,000</td>
+<td>expensive</td>
+</tr>
+</tbody>
+</table>
+<p>When we try to do this by hand, we’ll immediately run into a problem: the numbers we come up with are going to be large and unwieldy. So we’re going to need to make a little simplification to keep the arithmetic from getting in the way of understanding. Before simplifying anything, it’s worth seeing why simplification is needed. Take the first house’s real feature vector, <span class="math inline">\(\mathbf{x} = (2100, 3, 7200,
+1998)\)</span>, and try a hidden unit with small, easy-to-track integer weights, say <span class="math inline">\(\mathbf{w} = (1, -1, -2, 1)\)</span> and no bias:</p>
+<p><span class="math display">\[\mathbf{w}^\top \mathbf{x} = (1)(2100) + (-1)(3) + (-2)(7200) + (1)(1998)
+= 2100 - 3 - 14{,}400 + 1998 = -10{,}305.\]</span></p>
+<p>The bedroom count barely affects the outcome. Change it from 3 to 30 and the result shifts by only 27, buried in a five-digit answer dominated by lot size. This is the same scale problem you met in <a href="m1-data.html#sec-vectors-matrices" class="quarto-xref"><span>Section 3.2</span></a>: raw feature values span wildly different magnitudes (a few bedrooms next to thousands of square feet), so any hand-picked set of “simple” weights ends up dominated by whichever feature carries the largest raw numbers, regardless of how predictive it actually is. Tracing a forward pass through <em>two</em> layers of that would mean either carrying five- and six-digit intermediate values by hand, or choosing the second layer’s weights tiny enough to undo the first layer’s scale, just to keep the logits legible. Neither helps you see the mechanics of the forward pass.</p>
+<p>So, exactly as a real pipeline would rescale its input features before training, let’s pretend the two most informative features have already been rescaled to comparable, small-integer units. Instead of four features, we’ll work with two:</p>
+<p><span class="math display">\[\mathbf{x} = (2,\ 1),\]</span></p>
+<p>where the first entry is the square footage in thousands and the second number is the year the house was built relative to 1990. So this house is 2000 square feet and was built in 1991. We’ll also choose small integer weights, to keep things simple. The mechanism works exactly the same way for the full four-feature house vectors; only the arithmetic changes. Let’s take a hidden layer of width two:</p>
+<p><span class="math display">\[\mathbf{W}_1 = \begin{pmatrix} 1 &amp; -1 \\ -2 &amp; 1 \end{pmatrix}, \qquad
+\mathbf{b}_1 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.\]</span></p>
+<p>The first linear layer produces the pre-activations</p>
+<p><span class="math display">\[\mathbf{z}_1 = \mathbf{W}_1 \mathbf{x} + \mathbf{b}_1
+= \begin{pmatrix} 1\cdot 2 + (-1)\cdot 1 \\ -2\cdot 2 + 1\cdot 1 \end{pmatrix} +
+\begin{pmatrix} 0 \\ 1 \end{pmatrix}
+= \begin{pmatrix} 1 \\ -3 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+= \begin{pmatrix} 1 \\ -2 \end{pmatrix}.\]</span></p>
+<p>One pre-activation came out positive and one negative. The ReLU activation is going to change that negative value. In <a href="#sec-activations" class="quarto-xref"><span>Section 5.2</span></a>, we’ll see exactly what it does and why we need a nonlinear activation at all.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: linear (fully connected) layer, input/output dimension of a layer, pre-activations, hidden layer, hidden activations, width, depth, forward pass, parameters (the flat list <span class="math inline">\(\boldsymbol{\theta}\)</span>), computational graph, and two-layer feedforward network (multilayer perceptron). You should be able to write down the formula for a two-layer network and compute the first linear layer’s output on a small numeric example by hand.</p>
+<hr>
+<!-- CHECKLIST (Section 1 prose draft)
+  [x] Motivate several outputs (classification into tiers) from the M1 single-output model
+  [x] Linear layer defined (matrix + bias), affine caveat noted
+  [x] Two-layer network formula f(x) = W2 sigma(W1 x + b1) + b2 with named parts
+  [x] Parameters-as-flat-list; explicit tie to Project 1 optimizer reuse
+  [x] Forward pass = computational graph; Module 4 forward reference planted
+  [x] Computational graph figure (fig-comp-graph) with fig-alt; walkthrough paragraph ties it to the 3-step evaluation and to theta-as-sources
+  [x] House data recast as tiers (thresholds: <400 cheap, 400-500 mid, >500 exp); verify tier labels
+  [x] Concrete 2-feature network set up; z1 = (1, -2) computed (carried into Sections 2-3)
+  [x] Verify d2l section number: MLP / hidden layer intro (currently cited as 5.1)
+-->
+</section>
+</section>
+<section id="sec-activations" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-activations"><span class="header-section-number">5.2</span> Why We Need a Bend</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://d2l.ai">d2l</a> §5.1, the subsection on activation functions, for the definitions and graphs of ReLU and its relatives. These notes add the argument the book states quickly: <em>why</em> an activation is not optional. Without a nonlinearity, stacking layers buys you nothing at all.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: the two-layer network of <a href="#sec-forward" class="quarto-xref"><span>Section 5.1</span></a> has a placeholder <span class="math inline">\(\sigma\)</span> sitting between its linear layers. This section explains why that placeholder is essential and fills it in. The one-line argument is this: a composition of linear maps is again a linear map, so a network with no nonlinearity, no matter how many layers you add, is always equivalent to a single linear layer. Without nonlinear activation, networks are very boring objects. For now, we’ll adopt a simple, common activation, the ReLU, which is also the exact activation you will implement in Project 2 and use in Project 3’s graph network.</em></p>
+<section id="without-a-bend-depth-is-an-illusion" class="level3">
+<h3 class="anchored" data-anchor-id="without-a-bend-depth-is-an-illusion">Without a bend, depth is an illusion</h3>
+<p>Suppose we ignore the <strong>activation function</strong> from the two-layer network. (This is equivalent to using the <em>identity activation</em> <span class="math inline">\(\sigma(\mathbf{z}) = \mathbf{z}\)</span>.) Then the network is</p>
+<p><span class="math display">\[f(\mathbf{x}) = \mathbf{W}_2(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1) + \mathbf{b}_2
+= (\mathbf{W}_2 \mathbf{W}_1)\,\mathbf{x} + (\mathbf{W}_2 \mathbf{b}_1 + \mathbf{b}_2).\]</span></p>
+<p>The product <span class="math inline">\(\mathbf{W}_2 \mathbf{W}_1\)</span> is just some matrix, and <span class="math inline">\(\mathbf{W}_2 \mathbf{b}_1 + \mathbf{b}_2\)</span> is just some vector. Writing <span class="math inline">\(\mathbf{W}' = \mathbf{W}_2 \mathbf{W}_1\)</span> and <span class="math inline">\(\mathbf{b}' = \mathbf{W}_2 \mathbf{b}_1 + \mathbf{b}_2\)</span>, the “two-layer” network is</p>
+<p><span class="math display">\[f(\mathbf{x}) = \mathbf{W}'\mathbf{x} + \mathbf{b}',\]</span></p>
+<p>a <em>single</em> linear layer. The same collapse happens for any depth: a stack of <span class="math inline">\(L\)</span> linear layers multiplies out to one matrix and one bias. All the extra parameters are wasted, because the set of functions they can express is exactly the set a single layer already expressed. To get truly new functions by adding layers, <em>something between the layers must not be linear</em>.</p>
+</section>
+<section id="the-relu-activation" class="level3">
+<h3 class="anchored" data-anchor-id="the-relu-activation">The ReLU activation</h3>
+<p>If a nonlinearity is what we need, then an activation that does this while remaining incredibly simple is the <strong>rectified linear unit</strong>, or ReLU. It keeps positive inputs unchanged and clamps negative inputs to zero.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (ReLU).</strong> The rectified linear unit is the function <span class="math display">\[\operatorname{ReLU}(z) = \max(0,\ z) = \begin{cases} z &amp; z &gt; 0, \\ 0 &amp; z \le 0. \end{cases}\]</span> Applied to a vector, it acts <strong>elementwise</strong>: <span class="math inline">\(\operatorname{ReLU}(\mathbf{z})\)</span> replaces each entry <span class="math inline">\(z_j\)</span> by <span class="math inline">\(\max(0, z_j)\)</span>, independently of the others.</p>
+</div>
+</div>
+<p>The graph of ReLU is two straight pieces meeting at the origin: flat along the negative axis, then rising at 45 degrees (<a href="#fig-relu" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>). That single “kink” at zero is the source of the nonlinearity; it’s what keeps our network from collapsing to a single linear layer.</p>
+<div id="cell-fig-relu" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-relu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two curves on axes with input z from negative three to three. The solid ReLU curve is flat at height zero for all negative z, then turns sharply at the origin and rises as a straight line at forty-five degrees for positive z. The dashed derivative curve is a step: it sits at height zero for negative z and jumps to height one for positive z.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-relu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="m3-networks_files/figure-html/fig-relu-output-1.png" alt="Two curves on axes with input z from negative three to three. The solid ReLU curve is flat at height zero for all negative z, then turns sharply at the origin and rises as a straight line at forty-five degrees for positive z. The dashed derivative curve is a step: it sits at height zero for negative z and jumps to height one for positive z." width="568" height="355" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: The ReLU activation <span class="math inline">\(\operatorname{ReLU}(z) = \max(0, z)\)</span>. It is zero for negative inputs and equal to the input for positive inputs, with a single kink at the origin. Its derivative (shown dashed) is <span class="math inline">\(0\)</span> for <span class="math inline">\(z &lt; 0\)</span> and <span class="math inline">\(1\)</span> for <span class="math inline">\(z &gt; 0\)</span>, and is conventionally taken to be <span class="math inline">\(0\)</span> at <span class="math inline">\(z = 0\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Its derivative is as simple as the function: on the flat part the slope is <span class="math inline">\(0\)</span>, on the rising part the slope is <span class="math inline">\(1\)</span>, so</p>
+<p><span class="math display">\[\operatorname{ReLU}'(z) = \begin{cases} 0 &amp; z &lt; 0, \\ 1 &amp; z &gt; 0, \end{cases}\]</span></p>
+<p>which can be expressed as an indicator function, <span class="math inline">\(\mathbf{1}_{[z &gt; 0]}\)</span>. At <span class="math inline">\(z =
+0\)</span> the function has a corner and is not, strictly, differentiable; by convention we set <span class="math inline">\(\operatorname{ReLU}'(0) = 0\)</span> and move on. This will matter in Module 4, where implementing the ReLU means storing this step function as the local gradient to pass backward. Two properties make ReLU the default choice in practice: it is cheap (a comparison, no exponentials), and its derivative is either <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, which avoids the “shrinking gradient” problem that shows up with activations that asymptote to a flat line in both directions. It does have its own special quirk, though: a unit can get stuck in the flat region where the gradient is <span class="math inline">\(0\)</span>, so gradient descent never moves it. That’s a fact worth knowing, but you’ll see that it’s not a problem in practice for the networks we build in this course.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Callback to Module 2.</strong> You have already met one other nonlinear activation: the <strong>sigmoid</strong> <span class="math inline">\(\sigma(z) = 1/(1 + e^{-z})\)</span> appeared in Module 2 as the squashing function that turned a score into a probability for two-class problems. ReLU plays a different role; it breaks the linearity within hidden layers of the network, thereby supplying expressive power. The sigmoid can still be used to produce probabilities at the output layer. For classification problems with more than two classes, we’ll instead use the softmax of <a href="#sec-softmax" class="quarto-xref"><span>Section 5.3</span></a>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="finishing-the-hidden-layer" class="level3">
+<h3 class="anchored" data-anchor-id="finishing-the-hidden-layer">Finishing the hidden layer</h3>
+<p>Return to the running example. In <a href="#sec-forward" class="quarto-xref"><span>Section 5.1</span></a> we computed the pre-activations <span class="math inline">\(\mathbf{z}_1 = (1, -2)\)</span>. Applying ReLU elementwise clamps the negative entry to zero and leaves the positive one alone:</p>
+<p><span class="math display">\[\mathbf{h} = \operatorname{ReLU}(\mathbf{z}_1)
+= \bigl(\max(0, 1),\ \max(0, -2)\bigr) = (1,\ 0).\]</span></p>
+<p>The second hidden unit (whose pre-activation is negative) has effectively been switched off for this input; only the first passes its signal forward. This is the hidden activation <span class="math inline">\(\mathbf{h}\)</span> that feeds the output layer. All that remains is to turn the output layer’s scores into tier probabilities and measure the error; that’s what <a href="#sec-softmax" class="quarto-xref"><span>Section 5.3</span></a> will show us.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: activation function, the collapse of composed linear maps into a single linear map, rectified linear unit (ReLU), the elementwise action of an activation on a vector, and the ReLU derivative (the step function, with the convention at <span class="math inline">\(0\)</span>). You should be able to explain in one sentence why a network with no nonlinearity gains nothing from depth, and apply ReLU to a small vector by hand.</p>
+<hr>
+<!-- CHECKLIST (Section 2 prose draft)
+  [x] Collapse argument: composition of linear maps is linear (general + 2x2 numeric)
+  [x] ReLU defined; elementwise action stated
+  [x] ReLU graph figure with fig-alt and long caption; derivative shown
+  [x] ReLU derivative = 1[z>0]; convention at 0 = 0; forward ref to Module 4 storage
+  [x] Sigmoid callback to Module 2; role distinction (hidden nonlinearity vs probability)
+  [x] Running example advanced: h = ReLU(z1) = (1, 0)
+  [x] Verify d2l section number: activation-functions subsection (currently cited as 5.1)
+-->
+</section>
+</section>
+<section id="sec-softmax" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-softmax"><span class="header-section-number">5.3</span> From Scores to Probabilities</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://d2l.ai">d2l</a> §4.1 (softmax regression), for the softmax operation and the cross-entropy loss in the classification setting. These notes add the numerical-stability details (the subtract-the-max trick and the combined log-softmax form) that the projects actually rely on, and connect them back to the cross-entropy you already met in Module 2.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: the output layer of our network produces three raw scores, one per tier. But scores are hard to compare and impossible to plug into a loss without a little more work. This section turns the scores into a probability distribution over the tiers using the softmax. Once we have a probability distribution, we can compare it with the true tier information using cross-entropy. These are exactly the tools you’ll use in Project 3’s graph network, and the numerical-stability tricks you learn here (subtracting the max, and fusing softmax with the log for the loss) are the specific implementation details Project 2’s autodiff engine needs to get right.</em></p>
+<section id="turning-scores-into-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="turning-scores-into-probabilities">Turning scores into probabilities</h3>
+<p>Let’s finish the forward pass of the example we started. With hidden activation <span class="math inline">\(\mathbf{h} = (1, 0)\)</span> from <a href="#sec-activations" class="quarto-xref"><span>Section 5.2</span></a>, take the output layer</p>
+<p><span class="math display">\[\mathbf{W}_2 = \begin{pmatrix} 2 &amp; 1 \\ 0 &amp; 1 \\ 1 &amp; 3 \end{pmatrix}, \qquad
+\mathbf{b}_2 = \begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix},\]</span></p>
+<p>whose three rows correspond to the three tiers (cheap, mid, expensive). The output scores are</p>
+<p><span class="math display">\[\mathbf{z}_2 = \mathbf{W}_2 \mathbf{h} + \mathbf{b}_2
+= \begin{pmatrix} 2\cdot 1 + 1\cdot 0 \\ 0\cdot 1 + 1\cdot 0 \\ 1\cdot 1 + 3\cdot 0 \end{pmatrix} +
+\begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}
+= \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}.\]</span></p>
+<p>These three numbers are called <strong>logits</strong>: unbounded real-valued scores, one per class. The cheap tier scored highest, but “<span class="math inline">\(2\)</span> versus <span class="math inline">\(1\)</span> versus <span class="math inline">\(0\)</span>” is not yet a statement about <em>how confident</em> the model is. We want to convert the logits into probabilities. That is, we want to assign a nonnegative number to each tier such that the three numbers sum to <span class="math inline">\(1\)</span>. That will allow us to assign a confidence to each tier and to measure the error of the model’s prediction. The <strong>softmax</strong> does exactly what we need.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Softmax).</strong> For a vector of logits <span class="math inline">\(\mathbf{z} = (z_1, \ldots, z_k)\)</span>, the softmax returns the vector <span class="math inline">\(\mathbf{p}\)</span> with entries <span class="math display">\[p_i = \frac{e^{z_i}}{\sum\limits_{j=1}^{k} e^{z_j}}, \qquad i = 1, \ldots, k.\]</span> Each <span class="math inline">\(p_i\)</span> is positive (an exponential is always positive) and the entries sum to <span class="math inline">\(1\)</span> (they share the denominator <span class="math inline">\(\sum_j e^{z_j}\)</span>), so <span class="math inline">\(\mathbf{p}\)</span> is a probability distribution over the <span class="math inline">\(k\)</span> classes. Exponentiation makes larger logits dominate while keeping every probability strictly positive.</p>
+</div>
+</div>
+<p>Softmax is the many-class generalization of Module 2’s sigmoid: with <span class="math inline">\(k = 2\)</span> classes it reduces to the sigmoid applied to the difference of the two logits. It converts “the model prefers class <span class="math inline">\(i\)</span>” (a larger logit) into “the model assigns probability <span class="math inline">\(p_i\)</span> to class <span class="math inline">\(i\)</span>.”</p>
+</section>
+<section id="the-numerical-stability-trick" class="level3">
+<h3 class="anchored" data-anchor-id="the-numerical-stability-trick">The numerical-stability trick</h3>
+<p>If you try to compute softmax directly from the formula, converting the math literally into code, you’ll run into some annoying computational problems. If a logit is even moderately large, say <span class="math inline">\(z_i = 1000\)</span>, then <span class="math inline">\(e^{z_i}\)</span> overflows to infinity in floating-point arithmetic, and the whole vector becomes <code>nan</code>. On the other hand, if all of your logits are very negative, say all the <span class="math inline">\(z_i\)</span> are less than <span class="math inline">\(-1000\)</span>, then all the exponentials underflow to zero, and the denominator in the softmax becomes zero, again producing <code>nan</code>. The way to fix this is to observe an identity: <strong>shifting every logit by the same constant <span class="math inline">\(c\)</span> leaves the softmax unchanged</strong>, because the factor <span class="math inline">\(e^{-c}\)</span> cancels between numerator and denominator,</p>
+<p><span class="math display">\[\frac{e^{z_i - c}}{\sum_j e^{z_j - c}}
+= \frac{e^{-c} e^{z_i}}{e^{-c}\sum_j e^{z_j}}
+= \frac{e^{z_i}}{\sum_j e^{z_j}}.\]</span></p>
+<p>Choosing <span class="math inline">\(c = \max_j z_j\)</span> makes the largest shifted logit exactly <span class="math inline">\(0\)</span>, so every exponential is <span class="math inline">\(e^{\text{(something} \le 0)} \in (0, 1]\)</span>. This guarantees that none of the exponentials overflow and that at least one of them doesn’t underflow, so you can avoid <code>nan</code>s cropping up. This subtract-the-max step is important; it is how softmax is <em>always</em> implemented, and Project 2 must include it.</p>
+<p>Here’s how to apply softmax to our example correctly. The logits are <span class="math inline">\(\mathbf{z}_2 = (2, 1, 0)\)</span>, so <span class="math inline">\(c = 2\)</span> and the shifted logits are <span class="math inline">\((0, -1, -2)\)</span>. Then</p>
+<p><span class="math display">\[e^{0} = 1, \quad e^{-1} \approx 0.3679, \quad e^{-2} \approx 0.1353,
+\qquad \text{sum} \approx 1.5032,\]</span></p>
+<p>and dividing through,</p>
+<p><span class="math display">\[\mathbf{p} = \operatorname{softmax}(\mathbf{z}_2)
+\approx (0.665,\ 0.245,\ 0.090).\]</span></p>
+<p>The model assigns about a <span class="math inline">\(66.5\%\)</span> probability to <em>cheap</em>, <span class="math inline">\(24.5\%\)</span> to <em>mid</em>, and <span class="math inline">\(9.0\%\)</span> to <em>expensive</em>. Note the probabilities sum to <span class="math inline">\(1\)</span> (which is what makes them probabilities).</p>
+</section>
+<section id="measuring-the-error-cross-entropy" class="level3">
+<h3 class="anchored" data-anchor-id="measuring-the-error-cross-entropy">Measuring the error: cross-entropy</h3>
+<p>We now have a predicted distribution <span class="math inline">\(\mathbf{p}\)</span> over tiers. The true tier is a single label, which we write as a <strong>one-hot label</strong> <span class="math inline">\(\mathbf{y}\)</span>. One-hot just means that the vector has a <span class="math inline">\(1\)</span> in the position of the correct class and a <span class="math inline">\(0\)</span> elsewhere. For example, if the true tier is <em>mid</em>, then <span class="math inline">\(\mathbf{y} = (0, 1,
+0)\)</span>. The loss must be small when <span class="math inline">\(\mathbf{p}\)</span> places most of its probability mass on the correct tier and large when it does not. This is what <strong>cross-entropy loss</strong> does.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Definition (Cross-Entropy Loss).</strong> For a predicted distribution <span class="math inline">\(\mathbf{p} = (p_1, \ldots, p_k)\)</span> and a one-hot label <span class="math inline">\(\mathbf{y}\)</span>, the cross-entropy loss is <span class="math display">\[L = -\sum_{i=1}^{k} y_i \log p_i.\]</span> Because <span class="math inline">\(\mathbf{y}\)</span> is one-hot, all terms vanish except the one for the correct class <span class="math inline">\(i^\star\)</span>, leaving <span class="math inline">\(L = -\log p_{i^\star}\)</span>: the negative log-probability the model assigned to the <em>true</em> tier. It is <span class="math inline">\(0\)</span> when the model is perfectly confident and correct (<span class="math inline">\(p_{i^\star} = 1\)</span>), and grows without bound as <span class="math inline">\(p_{i^\star} \to 0\)</span>.</p>
+</div>
+</div>
+<p>Suppose the true tier of our house is <em>cheap</em>, so <span class="math inline">\(\mathbf{y} = (1, 0, 0)\)</span>. Then only the first term survives and</p>
+<p><span class="math display">\[L = -\log p_{\text{cheap}} = -\log(0.665) \approx 0.408.\]</span></p>
+<p>Had the true tier instead been <em>expensive</em>, the loss would have been <span class="math inline">\(-\log(0.090) \approx 2.41\)</span>, which is much larger, correctly penalizing the model for putting a small probability on the right answer.</p>
+</section>
+<section id="fusing-softmax-and-log-for-stability" class="level3">
+<h3 class="anchored" data-anchor-id="fusing-softmax-and-log-for-stability">Fusing softmax and log for stability</h3>
+<p>One more implementation detail, because it is the form the projects use. The loss needs <span class="math inline">\(\log p_{i^\star}\)</span>, and <span class="math inline">\(p_{i^\star}\)</span> came from a softmax. Computing the softmax first and then taking its log is numerically wasteful and can lose precision when a probability is tiny. But putting the formula for softmax into the log, we get a nice simplification:</p>
+<p><span class="math display">\[\log p_i = \log \frac{e^{z_i}}{\sum_j e^{z_j}}
+= z_i - \log \sum_{j} e^{z_j}.\]</span></p>
+<p>This is the <strong>log-softmax</strong>. Starting from the logits, we can apply the max-subtraction trick and then use this formula to compute the log-probabilities directly, without ever needing to compute the intermediate probabilities. Cross-entropy is then just <span class="math inline">\(L = -\log p_{i^\star} = -\bigl(z_{i^\star} -
+\log\sum_j e^{z_j}\bigr)\)</span>. We’ll use this fused form in Project 2.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: logits, softmax, probability distribution over classes, the subtract-the-max stability trick, one-hot label, cross-entropy loss, its reduction to <span class="math inline">\(-\log p_{i^\star}\)</span> for a one-hot label, and log-softmax. You should be able to compute a softmax (with the max subtracted) and the resulting cross-entropy on a small vector of logits by hand.</p>
+<hr>
+<!-- CHECKLIST (Section 3 prose draft)
+  [x] Output layer computed: z2 = (2, 1, 0); "logits" named
+  [x] Softmax defined; positivity and sum-to-1 argued; noted as many-class sigmoid
+  [x] Subtract-max identity derived and applied; p ~ (0.665, 0.245, 0.090) verified
+  [x] Cross-entropy defined; one-hot reduction to -log p*; L ~ 0.408 (cheap) vs 2.41 (exp)
+  [x] Log-softmax fused form derived; flagged as the Project 2 implementation form
+  [x] Continuity: cross-entropy carried from Module 2, now over softmax outputs
+  [x] Verify d2l section number: softmax regression (currently cited as 4.1)
+-->
+</section>
+</section>
+<section id="sec-uat" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-uat"><span class="header-section-number">5.4</span> Why Networks Work</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>📖 <strong>Read first:</strong> <a href="https://d2l.ai">d2l</a> §5.1, the remark on universal approximation. Read it for the statement of the result. These notes add the piecewise-linear intuition for <em>why</em> it is true for ReLU networks, and (equally important) a clear account of what the theorem does and does not promise.</p>
+</div>
+</div>
+</div>
+<p><em>Why this matters: we have built a function by stacking linear layers and ReLUs, but we have not said why that particular construction should be able to represent the complicated input–output relationships real problems demand. The Universal Approximation Theorem is the reassurance that we’re not asking for something ridiculous: a network with a single hidden layer can approximate essentially any continuous function. This is the theoretical rationale for using networks at all. Its implication is also frequently overstated, so this section is careful to interpret it correctly.</em></p>
+<section id="the-universal-approximation-theorem" class="level3">
+<h3 class="anchored" data-anchor-id="the-universal-approximation-theorem">The Universal Approximation Theorem</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Theorem (Universal Approximation, Informal).</strong> Let <span class="math inline">\(g\)</span> be a continuous function on a closed, bounded region of <span class="math inline">\(\mathbb{R}^{n}\)</span>. For any desired accuracy <span class="math inline">\(\varepsilon &gt; 0\)</span>, there is a feedforward network with a single hidden layer and a nonlinear activation, of some finite width, whose output stays within <span class="math inline">\(\varepsilon\)</span> of <span class="math inline">\(g\)</span> everywhere on that region.</p>
+</div>
+</div>
+<p>In words, this is <strong>universal approximation</strong>: with enough hidden units, a shallow network can approximate any reasonable function as closely as you like. In a sense, expressive power is not the bottleneck. Theoretically, a network with a single hidden layer (maybe with very many units) can represent any continuous function on a closed, bounded region as accurately as you like. (Note that the theorem doesn’t say how to find the weights to achieve the approximation. That’s going to be important soon.)</p>
+</section>
+<section id="why-it-is-true-for-relu" class="level3">
+<h3 class="anchored" data-anchor-id="why-it-is-true-for-relu">Why it is true, for ReLU</h3>
+<p>Here’s a way to think about why the universal approximation theorem is true for ReLU networks. We’ll think in 1D, but the idea generalizes. A single ReLU unit, <span class="math inline">\(\operatorname{ReLU}(wx + b)\)</span>, is a “hinge” with its kink at <span class="math inline">\(x = -b/w\)</span>: for <span class="math inline">\(w &gt; 0\)</span> it is flat up to that point and then rises with slope <span class="math inline">\(w\)</span>; for <span class="math inline">\(w &lt; 0\)</span> it falls with slope <span class="math inline">\(w\)</span> up to that point and is flat afterward. Adding several such hinges together, with different placements, slopes, and signs, builds an arbitrary <strong>piecewise-linear function</strong> (a curve made of straight segments, with a corner wherever some hinge switches on). It’s a fact from analysis that any continuous function on a closed, bounded region can be approximated as closely as you wish by a piecewise-linear one: just use a bunch of short segments to trace its shape. A one-hidden-layer ReLU network is precisely a weighted sum of hinges (the hidden units), so it can build that approximating piecewise-linear curve. More hidden units means more hinges means a finer fit. That’s the basic idea.</p>
+</section>
+<section id="what-the-theorem-does-not-say" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-theorem-does-not-say">What the theorem does <em>not</em> say</h3>
+<p>The theorem is an <em>existence</em> result, and it is easy to read more into it than it states. Three notes of caution:</p>
+<ul>
+<li><p><strong>It promises existence, not a construction.</strong> It guarantees that <em>some</em> setting of the weights approximates <span class="math inline">\(g\)</span>; it gives no recipe for finding those weights. Finding good weights is the job of training, and training is not guaranteed to reach the approximating network the theorem promises exists.</p></li>
+<li><p><strong>“Enough units” can be enormous.</strong> The required width may be too large to actually implement. In practice, <em>deeper</em> networks often represent the same functions far more compactly, which is a large part of why depth is used at all. The theorem says you only <em>need</em> one hidden layer. For practical purposes, you’ll often <em>want</em> more.</p></li>
+<li><p><strong>Approximation on the training region is not generalization.</strong> Matching <span class="math inline">\(g\)</span> on the data you have says nothing on its own about behavior on new inputs. We saw this in Module 1, described as generalization.</p></li>
+</ul>
+<p>So the theorem is best read as a <em>license</em>, not a <em>guarantee</em>. It tells us what a network can represent. It doesn’t tell us how to get there. Finding a network to do what we want is what this course is about.</p>
+</section>
+<section id="where-next" class="level3">
+<h3 class="anchored" data-anchor-id="where-next">Where next</h3>
+<p>Let’s take a step back and recall what we’ve assembled so far. A network is a composition of linear layers and ReLUs (<a href="#sec-forward" class="quarto-xref"><span>Section 5.1</span></a>, <a href="#sec-activations" class="quarto-xref"><span>Section 5.2</span></a>); its output becomes a probability distribution through softmax, and its error is measured by cross-entropy (<a href="#sec-softmax" class="quarto-xref"><span>Section 5.3</span></a>); its parameters are a flat list that a gradient descent optimizer (Module 2, Project 1) can update; and the Universal Approximation Theorem tells us the class is expressive enough to be worth the trouble of trying to train at all. We’re only missing one thing. To run gradient descent we need to compute <span class="math inline">\(\nabla_{\boldsymbol{\theta}} L\)</span>, the gradient of the loss with respect to <em>every</em> parameter in the network. We can compute that by hand for a single linear layer. But as soon as we start stacking the layers, the by-hand approach starts to look pretty hopeless.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Forward reference (Module 4 and Project 2).</strong> The forward pass you traced in this module (linear layer, ReLU, linear layer, softmax, cross-entropy) is exactly the kind of computation an automatic differentiation engine records and then differentiates. In Module 4 you will see how walking the computational graph <em>backward</em> produces the gradient with respect to every parameter in a single sweep, and in <strong>Project 2</strong> you will build that engine. Every operation in this module, the matrix multiply, ReLU, softmax, and cross-entropy, is one your engine will need to support, and <strong>Project 3</strong> reuses all of these operations to train a network on graphs.</p>
+</div>
+</div>
+</div>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: universal approximation and piecewise-linear function. You should be able to state the Universal Approximation Theorem informally, explain the piecewise-linear (hinge) intuition for why a ReLU network can approximate a continuous function, and name at least two things the theorem does <em>not</em> guarantee (a construction, a small width, or generalization). You should be able to explain in one sentence why we cannot keep computing gradients by hand as networks grow; this is the motivation for Module 4.</p>
+<hr>
+<!-- CHECKLIST (Section 4 prose draft)
+  [x] UAT stated informally (single hidden layer, nonlinear activation, bounded domain)
+  [x] Piecewise-linear / hinge intuition for ReLU networks
+  [x] Explicit limits: existence not construction; width can be huge; approx != generalization
+  [x] Synthesis of the whole module (forward pass + softmax/CE + optimizer + UAT)
+  [x] Forward reference to Module 4 / Project 2 (backward sweep) and Project 3 reuse
+  [x] "Do not prove the UAT" respected; stated + intuition only
+  [x] Verify d2l section number: universal-approximation remark (currently cited as 5.1)
+-->
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/m2-optimization.html" class="pagination-link" aria-label="Module 2: Learning by Optimization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Module 2: Learning by Optimization</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../notes/m4-autodiff.html" class="pagination-link" aria-label="Module 4: Automatic Differentiation">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Module 4: Automatic Differentiation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
