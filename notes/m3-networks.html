@@ -352,6 +352,17 @@ Note
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>A first look at embeddings.</strong> Here’s one useful way to picture what a hidden layer is doing. Think of <span class="math inline">\(\mathbf{h} \in \mathbb{R}^{d}\)</span> as a new set of coordinates for <span class="math inline">\(\mathbf{x}\)</span>: the linear layer and activation together move the input into a <span class="math inline">\(d\)</span>-dimensional space, a <strong>learned embedding</strong> of <span class="math inline">\(\mathbf{x}\)</span>. It’s “learned” because training chooses <span class="math inline">\(\mathbf{W}_1\)</span> and <span class="math inline">\(\mathbf{b}_1\)</span> to make this new space useful for the task. In our tier-classification example, a good embedding would place mid-tier houses near each other and away from cheap or expensive ones, so that the output layer only has to draw simple boundaries between them. With this view, a forward pass through several hidden layers is a sequence of embeddings, <span class="math inline">\(\mathbf{x} \to \mathbf{h}^{(1)} \to \mathbf{h}^{(2)}
+\to \cdots\)</span>, each one a non-linear reshaping of the space that came before it. The idea is that the network can learn to use this sequence of fairly simple transformations to move the original data into an orientation where the learning task is easy.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="the-parameters-are-just-a-list-of-arrays" class="level3">
 <h3 class="anchored" data-anchor-id="the-parameters-are-just-a-list-of-arrays">The parameters are just a list of arrays</h3>
@@ -446,7 +457,7 @@ Figure&nbsp;5.1: The forward pass of the two-layer network as a computational gr
 = \begin{pmatrix} 1 \\ -3 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}.\]</span></p>
 <p>One pre-activation came out positive and one negative. The ReLU activation is going to change that negative value. In <a href="#sec-activations" class="quarto-xref"><span>Section 5.2</span></a>, we’ll see exactly what it does and why we need a nonlinear activation at all.</p>
-<p><strong>Self-check:</strong> you should be able to define and use each of these: linear (fully connected) layer, input/output dimension of a layer, pre-activations, hidden layer, hidden activations, width, depth, forward pass, parameters (the flat list <span class="math inline">\(\boldsymbol{\theta}\)</span>), computational graph, and two-layer feedforward network (multilayer perceptron). You should be able to write down the formula for a two-layer network and compute the first linear layer’s output on a small numeric example by hand.</p>
+<p><strong>Self-check:</strong> you should be able to define and use each of these: linear (fully connected) layer, input/output dimension of a layer, pre-activations, hidden layer, hidden activations, width, depth, forward pass, parameters (the flat list <span class="math inline">\(\boldsymbol{\theta}\)</span>), computational graph, two-layer feedforward network (multilayer perceptron), and (informally) the hidden layer as a learned embedding. You should be able to write down the formula for a two-layer network and compute the first linear layer’s output on a small numeric example by hand.</p>
 <hr>
 <!-- CHECKLIST (Section 1 prose draft)
   [x] Motivate several outputs (classification into tiers) from the M1 single-output model
@@ -458,6 +469,7 @@ Figure&nbsp;5.1: The forward pass of the two-layer network as a computational gr
   [x] House data recast as tiers (thresholds: <400 cheap, 400-500 mid, >500 exp); verify tier labels
   [x] Concrete 2-feature network set up; z1 = (1, -2) computed (carried into Sections 2-3)
   [x] Verify d2l section number: MLP / hidden layer intro (currently cited as 5.1)
+  [x] Embeddings framing planted (hidden layer as learned coordinates), forward ref to Module 6
 -->
 </section>
 </section>
@@ -505,7 +517,7 @@ Note
 <div id="fig-relu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two curves on axes with input z from negative three to three. The solid ReLU curve is flat at height zero for all negative z, then turns sharply at the origin and rises as a straight line at forty-five degrees for positive z. The dashed derivative curve is a step: it sits at height zero for negative z and jumps to height one for positive z.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-relu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="m3-networks_files/figure-html/fig-relu-output-1.png" alt="Two curves on axes with input z from negative three to three. The solid ReLU curve is flat at height zero for all negative z, then turns sharply at the origin and rises as a straight line at forty-five degrees for positive z. The dashed derivative curve is a step: it sits at height zero for negative z and jumps to height one for positive z." width="566" height="353" class="figure-img">
+<img src="m3-networks_files/figure-html/fig-relu-output-1.png" alt="Two curves on axes with input z from negative three to three. The solid ReLU curve is flat at height zero for all negative z, then turns sharply at the origin and rises as a straight line at forty-five degrees for positive z. The dashed derivative curve is a step: it sits at height zero for negative z and jumps to height one for positive z." width="568" height="355" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.2: The ReLU activation <span class="math inline">\(\operatorname{ReLU}(z) = \max(0, z)\)</span>. It is zero for negative inputs and equal to the input for positive inputs, with a single kink at the origin. Its derivative (shown dashed) is <span class="math inline">\(0\)</span> for <span class="math inline">\(z &lt; 0\)</span> and <span class="math inline">\(1\)</span> for <span class="math inline">\(z &gt; 0\)</span>, and is conventionally taken to be <span class="math inline">\(0\)</span> at <span class="math inline">\(z = 0\)</span>.
