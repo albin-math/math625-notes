@@ -54,7 +54,7 @@
     "href": "setup/classroom50.html#step-2-accept-the-assignment",
     "title": "2  Accessing Assignments with Classroom 50",
     "section": "2.3 Step 2: Accept the Assignment",
-    "text": "2.3 Step 2: Accept the Assignment\nRun the accept command posted on Canvas, in the launcher’s terminal. It has the form gh student accept &lt;org&gt; &lt;classroom&gt; &lt;assignment&gt; — for example, Project 0 is:\ngh student accept albin-math m625-f26 project0-git-onboarding\nWhen it succeeds, it prints a link to your new private assignment repository, followed by a git clone command.\n\n\n\n\n\n\nNote\n\n\n\nDo not run that git clone in the launcher Codespace. The launcher is only for accepting — once you see the link to your new repository, you are done there and can close the Codespace. Your actual work happens in a separate Codespace on the assignment repository itself (next step).",
+    "text": "2.3 Step 2: Accept the Assignment\nRun the accept command posted on Canvas, in the launcher’s terminal. It has the form gh student accept &lt;org&gt; &lt;classroom&gt; &lt;assignment&gt; — for example, Project 0 is:\ngh student accept albin-math m625-f26 project0-getting-started\nWhen it succeeds, it prints a link to your new private assignment repository, followed by a git clone command.\n\n\n\n\n\n\nNote\n\n\n\nDo not run that git clone in the launcher Codespace. The launcher is only for accepting — once you see the link to your new repository, you are done there and can close the Codespace. Your actual work happens in a separate Codespace on the assignment repository itself (next step).",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
     ]
