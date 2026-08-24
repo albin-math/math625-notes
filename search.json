@@ -40,11 +40,21 @@
     ]
   },
   {
+    "objectID": "setup/classroom50.html#step-0-email-your-github-username-to-your-instructor",
+    "href": "setup/classroom50.html#step-0-email-your-github-username-to-your-instructor",
+    "title": "2  Accessing Assignments with Classroom 50",
+    "section": "2.2 Step 0: Email your GitHub Username to Your Instructor",
+    "text": "2.2 Step 0: Email your GitHub Username to Your Instructor\nBefore you can accept assignments, you’ll need to be added to the course’s GitHub organization. Send your instructor your GitHub username (the part after github.com/ in your GitHub profile URL). Once you’ve been added, you’ll receive instructions on how to accept the course invitation. You must accept the invitation before you can accept any assignments.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
+    ]
+  },
+  {
     "objectID": "setup/classroom50.html#step-1-open-the-assignment-launcher",
     "href": "setup/classroom50.html#step-1-open-the-assignment-launcher",
     "title": "2  Accessing Assignments with Classroom 50",
-    "section": "2.2 Step 1: Open the Assignment Launcher",
-    "text": "2.2 Step 1: Open the Assignment Launcher\nEvery assignment is accepted the same way, from a small launcher repository: github.com/albin-math/accept-assignment. Open it in Codespaces:\n\nClick the green Code button near the top right of the page.\nSelect the Codespaces tab.\nClick Create codespace on main.\n\nThe first launch takes about a minute while the environment builds. When it finishes, a VS Code editor opens in your browser with a terminal, and the Classroom 50 student tool is already installed. Sign in from that terminal — Codespaces sets an environment token that would block the sign-in, so clear it first, then start the login:\nunset GITHUB_TOKEN GH_TOKEN\ngh student login\nAt the prompts, choose HTTPS for the protocol and Login with a web browser for authentication. It then shows a one-time code and a link — open the link, enter the code, and approve the permissions it asks for. You sign in once per Codespace.\nThe launcher’s own README covers each of these prompts in more detail, including troubleshooting, so keep it open if anything looks unfamiliar.",
+    "section": "2.3 Step 1: Open the Assignment Launcher",
+    "text": "2.3 Step 1: Open the Assignment Launcher\nEvery assignment is accepted the same way, from a small launcher repository: github.com/albin-math/accept-assignment. Open it in Codespaces:\n\nClick the green Code button near the top right of the page.\nSelect the Codespaces tab.\nClick Create codespace on main.\n\nThe first launch takes about a minute while the environment builds. When it finishes, a VS Code editor opens in your browser with a terminal, and the Classroom 50 student tool is already installed. Sign in from that terminal — Codespaces sets an environment token that would block the sign-in, so clear it first, then start the login:\nunset GITHUB_TOKEN GH_TOKEN\ngh student login\nAt the prompts, choose HTTPS for the protocol and Login with a web browser for authentication. It then shows a one-time code and a link — open the link, enter the code, and approve the permissions it asks for. You sign in once per Codespace.\nThe launcher’s own README covers each of these prompts in more detail, including troubleshooting, so keep it open if anything looks unfamiliar.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
     ]
@@ -53,8 +63,8 @@
     "objectID": "setup/classroom50.html#step-2-accept-the-assignment",
     "href": "setup/classroom50.html#step-2-accept-the-assignment",
     "title": "2  Accessing Assignments with Classroom 50",
-    "section": "2.3 Step 2: Accept the Assignment",
-    "text": "2.3 Step 2: Accept the Assignment\nRun the accept command posted on Canvas, in the launcher’s terminal. It has the form gh student accept &lt;org&gt; &lt;classroom&gt; &lt;assignment&gt; — for example, Project 0 is:\ngh student accept albin-math m625-f26 project0-getting-started\nWhen it succeeds, it prints a link to your new private assignment repository, followed by a git clone command.\n\n\n\n\n\n\nNote\n\n\n\nDo not run that git clone in the launcher Codespace. The launcher is only for accepting — once you see the link to your new repository, you are done there and can close the Codespace. Your actual work happens in a separate Codespace on the assignment repository itself (next step).",
+    "section": "2.4 Step 2: Accept the Assignment",
+    "text": "2.4 Step 2: Accept the Assignment\nRun the accept command posted on Canvas, in the launcher’s terminal. It has the form gh student accept &lt;org&gt; &lt;classroom&gt; &lt;assignment&gt; — for example, Project 0 is:\ngh student accept albin-math m625-f26 project0-getting-started\nWhen it succeeds, it prints a link to your new private assignment repository, followed by a git clone command.\n\n\n\n\n\n\nNote\n\n\n\nDo not run that git clone in the launcher Codespace. The launcher is only for accepting — once you see the link to your new repository, you are done there and can close the Codespace. Your actual work happens in a separate Codespace on the assignment repository itself (next step).",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
     ]
@@ -63,8 +73,8 @@
     "objectID": "setup/classroom50.html#step-3-read-the-readme",
     "href": "setup/classroom50.html#step-3-read-the-readme",
     "title": "2  Accessing Assignments with Classroom 50",
-    "section": "2.4 Step 3: Read the README",
-    "text": "2.4 Step 3: Read the README\nOpen your new assignment repository — the accept command printed a direct link, or you can find it under github.com/albin-math, named m625-f26-&lt;assignment&gt;-&lt;your-username&gt;. Below the file list, GitHub automatically displays a file called README.md. This is the assignment specification. Read it before doing anything else. It describes what you need to create or change, what the automated tests check for, and how to submit your work.",
+    "section": "2.5 Step 3: Read the README",
+    "text": "2.5 Step 3: Read the README\nOpen your new assignment repository — the accept command printed a direct link, or you can find it under github.com/albin-math, named m625-f26-&lt;assignment&gt;-&lt;your-username&gt;. Below the file list, GitHub automatically displays a file called README.md. This is the assignment specification. Read it before doing anything else. It describes what you need to create or change, what the automated tests check for, and how to submit your work.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
     ]
@@ -73,8 +83,8 @@
     "objectID": "setup/classroom50.html#step-4-open-in-codespaces",
     "href": "setup/classroom50.html#step-4-open-in-codespaces",
     "title": "2  Accessing Assignments with Classroom 50",
-    "section": "2.5 Step 4: Open in Codespaces",
-    "text": "2.5 Step 4: Open in Codespaces\nJust as with the launcher, open your assignment repository in Codespaces: click the green Code button, select the Codespaces tab, and click Create codespace on main. This gives you a code editor, a file explorer, and a terminal with Python already installed — no local setup required. All assignments in this course are designed to work in Codespaces.\n\n\n\n\n\n\nNote\n\n\n\nIf you have a local Python environment you prefer, you are welcome to clone the repository and work there instead. No local setup instructions are provided — Codespaces is the supported path for this course.",
+    "section": "2.6 Step 4: Open in Codespaces",
+    "text": "2.6 Step 4: Open in Codespaces\nJust as with the launcher, open your assignment repository in Codespaces: click the green Code button, select the Codespaces tab, and click Create codespace on main. This gives you a code editor, a file explorer, and a terminal with Python already installed — no local setup required. All assignments in this course are designed to work in Codespaces.\n\n\n\n\n\n\nNote\n\n\n\nIf you have a local Python environment you prefer, you are welcome to clone the repository and work there instead. No local setup instructions are provided — Codespaces is the supported path for this course.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
     ]
@@ -83,8 +93,8 @@
     "objectID": "setup/classroom50.html#step-5-submit-your-work",
     "href": "setup/classroom50.html#step-5-submit-your-work",
     "title": "2  Accessing Assignments with Classroom 50",
-    "section": "2.6 Step 5: Submit Your Work",
-    "text": "2.6 Step 5: Submit Your Work\nWhen you are ready to submit, save your changes to GitHub using Git. The Project 0 README explains the specific steps using VS Code’s built-in Source Control panel. All three graded projects follow the same process.\nAfter you push, GitHub automatically runs the assignment’s test suite. Go to the Actions tab in your repository to see the results. A green checkmark means all tests passed; a red X means at least one failed. Click into the run to read the error output.\nA status indicator (checkmark or X) also appears next to your latest commit on the repository’s main page. This is the same indicator your instructor sees in the course grading dashboard.",
+    "section": "2.7 Step 5: Submit Your Work",
+    "text": "2.7 Step 5: Submit Your Work\nWhen you are ready to submit, save your changes to GitHub using Git. The Project 0 README explains the specific steps using VS Code’s built-in Source Control panel. All three graded projects follow the same process.\nAfter you push, GitHub automatically runs the assignment’s test suite. Go to the Actions tab in your repository to see the results. A green checkmark means all tests passed; a red X means at least one failed. Click into the run to read the error output.\nA status indicator (checkmark or X) also appears next to your latest commit on the repository’s main page. This is the same indicator your instructor sees in the course grading dashboard.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Accessing Assignments with Classroom 50</span>"
     ]
