@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>8&nbsp; Module 6: Graph Neural Networks – Mathematical Principles of Artificial Intelligence</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,15 +40,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../notes/m5-geometric.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-083871497264fdaee75f0d6f12be389c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-81dce849c25865aa69203cbf510b76f1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -72,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -287,16 +292,13 @@ window.Quarto = {
 <!-- OUTLINE STATUS: full prose draft complete for all six sections (Message Passing: The
   General Pattern; Self-Loops and Degree Normalization, Revisited; The GCN Layer; Permutation
   Equivariance of the GCN; Training a Graph Neural Network; Where GNNs Go Next: Attention), as
-  of 2026-08-16. See design/module-6-plan.md for the full section table, running-example plan,
-  textbook-anchor verification, and the Project 3 scaffold design. Section 6 introduces the
-  course's first Ungraded Challenge callout (DEVELOPMENT_PLAN.md §2.4) -- uses
+  of 2026-08-16. Section 6 introduces the course's first Ungraded Challenge callout -- uses
   .callout-tip .callout-challenge since no custom Challenge CSS/SCSS exists in the project yet.
 -->
 <!-- PRIMARY TEXTBOOK FOR THIS MODULE
   HAMILTON = Graph Representation Learning (William L. Hamilton) - free PDF, per-chapter, at
   cs.mcgill.ca/~wlh/grl_book/. Chapter 5 ("The Graph Neural Network Model") is the anchor for
-  nearly this entire module -- verified 2026-08-15 by direct PDF fetch, not title-matching
-  (see design/module-6-plan.md §3 for the full verification record):
+  nearly this entire module -- verified 2026-08-15 by direct PDF fetch, not title-matching:
   - §5.1.1-5.1.3 ("Neural Message Passing" / "The Basic GNN") -- the UPDATE/AGGREGATE
     framework; anchor for §1. States message-passing layers are "permutation equivariant by
     design" without deriving it -- §4 of these notes supplies that derivation.
@@ -375,9 +377,9 @@ h_u^{(0)}\)</span> and the feature vectors of <span class="math inline">\(u\)</s
       forbidden is dependence on an arbitrary label or list position. This is the same
       structure-vs-labels distinction sec-why-not-cnn already draws -- the fix strengthens the
       callback rather than complicating it.
-  [x] Verify Hamilton citation: §5.1.1/§5.1.3 confirmed via direct PDF fetch 2026-08-15 (see
-      design/module-6-plan.md §3) -- UPDATE/AGGREGATE formula and "permutation equivariant by
-      design" claim both directly verified, not title-matched
+  [x] Verify Hamilton citation: §5.1.1/§5.1.3 confirmed via direct PDF fetch 2026-08-15 --
+      UPDATE/AGGREGATE formula and "permutation equivariant by design" claim both directly
+      verified, not title-matched
 -->
 </section>
 </section>
@@ -484,8 +486,8 @@ Note
       "why" in one sentence
   [x] Verify Hamilton citation: §5.1.4 ("Message Passing with Self-loops") and the opening of
       §5.2.1 through the Kipf-and-Welling symmetric-normalization formula, confirmed via direct
-      PDF fetch 2026-08-15 (see design/module-6-plan.md §3); explicitly scoped to stop before
-      the "Graph convolutional networks (GCNs)" subsection, reserved for sec-gcn-layer
+      PDF fetch 2026-08-15; explicitly scoped to stop before the "Graph convolutional networks
+      (GCNs)" subsection, reserved for sec-gcn-layer
 -->
 </section>
 </section>
@@ -573,8 +575,8 @@ H^{(l)}\mathbf W^{(l)}\big)\)</span> give the same result, because matrix multip
       new, LEARNED layer preserve the equivariance sec-message-passing argued informally for
       plain message-passing?) rather than just "next section covers equivariance"
   [x] Verify Hamilton citation: the "Graph convolutional networks (GCNs)" subsection at the end
-      of §5.2.1, confirmed via direct PDF fetch 2026-08-15 (see design/module-6-plan.md §3);
-      this course presents the formula in matrix form (matching backward-design and this
+      of §5.2.1, confirmed via direct PDF fetch 2026-08-15; this course presents the formula
+      in matrix form (matching backward-design and this
       module's own established Ahat notation) rather than Hamilton's per-node sum form, so no
       further reconciliation with Hamilton's exact indexing needed
 -->
@@ -826,8 +828,8 @@ Tip
       the project (_quarto.yml still has the theme:cosmo placeholder comment "replace with
       custom WCAG-AA SCSS before publishing") -- renders correctly today as a tip callout, and
       picks up custom styling automatically once/if that SCSS is written. First actual use of
-      the Ungraded Challenge format described in DEVELOPMENT_PLAN.md §2.4; matches its design
-      rules (one paragraph of context + a precise task, no solution given, pose as a
+      the Ungraded Challenge format; matches its design rules (one paragraph of context + a
+      precise task, no solution given, pose as a
       construction task not a reading task, completable with tools already in hand -- Project
       2's Tensor class, no new prerequisites)
   [x] Module recap covers all six sections by name, one clause each, ending on the challenge as
@@ -839,7 +841,7 @@ Tip
   [x] Self-check covers the attention formula, the AGGREGATE-validity point, and the
       Transformer connection
   [x] Verify Hamilton citation: §5.2.3 ("Neighborhood Attention"), Veličković et al.'s GAT cited
-      by name, confirmed via direct PDF fetch 2026-08-15 (see design/module-6-plan.md §3)
+      by name, confirmed via direct PDF fetch 2026-08-15
 -->
 
 
