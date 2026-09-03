@@ -579,7 +579,7 @@ L\)</span> in a single pass, including the <span class="math inline">\(-1.160\)<
 <h3 class="anchored" data-anchor-id="the-fields-a-differentiable-value-needs">The fields a differentiable value needs</h3>
 <p>A <code>Tensor</code> wraps a NumPy array and everything the graph needs to remember about how that array was produced. Following the <code>.data</code>/<code>.grad</code> convention from <a href="m2-optimization.html#sec-training-loop" class="quarto-xref"><span>Section 4.4</span></a>, every <code>Tensor</code> carries:</p>
 <ul>
-<li><strong><code>.data</code></strong>, the array of actual numbers;</li>
+<li><strong><code>.data</code></strong>, the array of numbers;</li>
 <li><strong><code>.grad</code></strong>, a same-shaped array that will hold <span class="math inline">\(\partial L/\partial(\text{this
 tensor})\)</span>, initialized to zero and filled in later by <code>backward()</code>;</li>
 <li><strong><code>._prev</code></strong>, references to the parent <code>Tensor</code>s that produced this one (empty for a source node: an input or a parameter);</li>
@@ -784,7 +784,7 @@ n\)</span>) into a <span class="math inline">\(k\times n\)</span> matrix is <spa
   [ ] Entrywise-rule failure motivated (C_ij depends on a row of A and a column of B, not matching indices)
   [ ] Index derivation of dL/dA_il and dL/dB_lj via chain rule, matching M1's A(m x k), B(k x n) notation exactly (index l)
   [ ] Theorem callout: Abar = Cbar B^T, Bbar = A^T Cbar, with shapes stated
-  [ ] Shape-matching mnemonic explained as a practical recall trick, distinguished from the actual derivation
+  [ ] Shape-matching mnemonic explained as a practical recall trick, distinguished from the derivation
   [ ] 2x2 worked example (A,B,C, given Cbar) computed and shape-checked; explicitly flagged as reused by Written HW 3
   [ ] Numerical-differentiation sanity-check callback to sec-why-autodiff (one entry only, not a full re-derivation)
   [ ] __matmul__ _backward shown as code, matching sec-tensor's established rhythm

@@ -308,7 +308,7 @@ window.Quarto = {
   at cs.mcgill.ca/~wlh/grl_book/. Anchor for §1-3 (graph basics through normalization):
   builds up gently from a single concrete example (Zachary's Karate Club / a Florentine
   marriage network) before any deep-learning content appears. Verified by direct fetch of the
-  actual PDF text, not just a table of contents:
+  PDF text, not just a table of contents:
   - Ch. 1 §1.1 ("What is a graph?") defines G=(V,E), the adjacency matrix A, and (in §1.1.2,
     "Feature Information") the node feature matrix X -- anchor for §1. Even uses the term
     "simple graph" with the same no-self-loop / no-multi-edge / undirected definition already
@@ -647,7 +647,7 @@ Note
 <section id="the-requirements-a-graph-operation-must-satisfy" class="level3">
 <h3 class="anchored" data-anchor-id="the-requirements-a-graph-operation-must-satisfy">The requirements a graph operation must satisfy</h3>
 <p>Recall <span class="math inline">\(\hat{\mathbf A}\)</span> from <a href="#sec-normalizing" class="quarto-xref"><span>Section 7.3</span></a>. When we formed the multiplication <span class="math inline">\(\hat{\mathbf A}\mathbf x\)</span>, the result at node <span class="math inline">\(i\)</span> was a weighted sum of the values at <span class="math inline">\(i\)</span>’s neighbors. Crucially, the weights only depend on the degrees of <span class="math inline">\(i\)</span> and its neighbors, and not on the specific order in which the neighbors are listed.</p>
-<p>This is related to an important property of graphs. The nodes of a graph are not ordered in any canonical way and, in particular, the neighbors of a node are not ordered. This can be tricky to understand at first, because we often draw graphs in a way that suggests an order, or we label their nodes with numbers. But the drawing and labeling are not part of the graph’s structure. The graph itself is just a set of nodes and a set of edges connecting them. To get a better sense of this, let’s go back to the <span class="math inline">\(P_4\)</span> graph. We first drew it as a horizontal line and labeled the nodes <span class="math inline">\(1\)</span> through <span class="math inline">\(4\)</span> left to right. But that particular choice of labels wasn’t forced on us. Suppose we swapped the names of nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> instead, leaving <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> alone: every actual connection is exactly as it was; whichever node is now called <span class="math inline">\(1\)</span> still has the single neighbor it always had, just referred to by a different number. Nothing about the graph changed, only the labels did. (<a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> makes this swap precise, as a matrix, and computes exactly what it does to <span class="math inline">\(\mathbf A\)</span>.)</p>
+<p>This is related to an important property of graphs. The nodes of a graph are not ordered in any canonical way and, in particular, the neighbors of a node are not ordered. This can be tricky to understand at first, because we often draw graphs in a way that suggests an order, or we label their nodes with numbers. But the drawing and labeling are not part of the graph’s structure. The graph itself is just a set of nodes and a set of edges connecting them. To get a better sense of this, let’s go back to the <span class="math inline">\(P_4\)</span> graph. We first drew it as a horizontal line and labeled the nodes <span class="math inline">\(1\)</span> through <span class="math inline">\(4\)</span> left to right. But that particular choice of labels wasn’t forced on us. Suppose we swapped the names of nodes <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span> instead, leaving <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span> alone: every connection is exactly as it was; whichever node is now called <span class="math inline">\(1\)</span> still has the single neighbor it always had, just referred to by a different number. Nothing about the graph changed, only the labels did. (<a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> makes this swap precise, as a matrix, and computes exactly what it does to <span class="math inline">\(\mathbf A\)</span>.)</p>
 <p>This matters because it informs how we should design a network to operate on graph data. Suppose we get graph data from two different sources. Maybe the graphs are so big and the data are so complex that we can’t tell that the two datasets are actually the same in the sense that one is just a relabeling of the other. Ideally, we would want our network to produce the same output for both datasets. Our answer shouldn’t depend on the arbitrary labeling of the graph nodes. That means the operations we perform on a graph shouldn’t include rules like “Do X with the first node, or take Y times this node’s first neighbor.”</p>
 <p>So, what <em>can</em> we do? Whatever an operation computes has to stay consistent under relabeling: two graphs that are really the same graph with different names for the nodes have to be treated the same way. Precisely what “the same way” means turns out to depend on the type of task we’re performing on the graph. The answer is detailed in <a href="#sec-permutations" class="quarto-xref"><span>Section 7.5</span></a> and <a href="#sec-invariance-equivariance" class="quarto-xref"><span>Section 7.6</span></a>. For now, we can say in words that any reasonable graph operation should satisfy the following two properties.</p>
 <ol type="1">
@@ -781,7 +781,7 @@ Note
       back to swap-1-and-4 to match this section
   [x] X -> PX and A -> PAP^T both introduced, with the "two indices, apply P twice" reasoning
       for why A needs conjugation and X only needs a left-multiply
-  [x] PAP^T actually computed on P_4 with the swap-1-and-4 permutation, now genuinely the same
+  [x] PAP^T actually computed on P_4 with the swap-1-and-4 permutation, now the same
       relabeling Section 4 introduces informally, not just a claimed match
   [x] Note callout: relabeling requires the SAME P applied to both A and X; applying to only
       one or applying different permutations scrambles feature-to-node correspondence --
@@ -886,7 +886,7 @@ Note
   [x] Ahat proven (not just asserted) to be permutation equivariant: D' = PDP^T justified from
       "degree just relocates under relabeling"; D'^{-1/2} = PD^{-1/2}P^T justified from P being
       orthogonal (P^T = P^{-1}); full derivation to Ahat' = P Ahat P^T; then Ahat'(Px) = P(Ahat
-      x) confirming the equivariance formula on the actual operator this module built --
+      x) confirming the equivariance formula on the operator this module built --
       closes the loop Section 3 opened
   [x] Resolved 2026-08-14: the full subsection (pooling as the bridge from equivariance to
       invariance, linked back to sec-why-not-cnn's set example) stays cut, by author's

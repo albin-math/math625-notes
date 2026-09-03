@@ -317,7 +317,7 @@ window.Quarto = {
 
   Running example: continue the 4-node path graph P_4 from Module 5, now with self-loops
   added (Atilde = A + I, Dtilde = diag(2,3,3,2)), verified hand-computable. Reserve the
-  Karate Club graph exclusively for Project 3's actual training run and the GAT challenge,
+  Karate Club graph exclusively for Project 3's training run and the GAT challenge,
   matching Hamilton's own Ch. 1 choice of Karate Club as *his* book's running example.
 -->
 <section id="sec-message-passing" class="level2" data-number="8.1">
@@ -479,7 +479,7 @@ Note
       Module 5's numeric-presentation convention)
   [x] Payoff computation: Ahat x with self-loops ~ (3.04,4.15,3.74,2.54), verified by hand
       against the self-loop-free (3.54,3.91,3.21,3.54) from sec-message-passing; the
-      node-by-node comparison (which entries move up/down, and why) is a genuine numeric
+      node-by-node comparison (which entries move up/down, and why) is a numeric
       confirmation of the section's motivating claim, not just an assertion
   [x] Forward pointer to sec-gcn-layer (learned W + nonlinearity, the remaining pieces)
   [x] Self-check covers Atilde/Dtilde/Ahat definitions, hand computation, and the motivating
@@ -499,7 +499,7 @@ Note
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, the “Graph convolutional networks (GCNs)” subsection at the end of §5.2.1. Read for how self-loops and normalization combine into the GCN’s actual update rule.</p>
+<p>📖 <strong>Read first:</strong> <a href="https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf">Hamilton</a>, <em>Graph Representation Learning</em>, the “Graph convolutional networks (GCNs)” subsection at the end of §5.2.1. Read for how self-loops and normalization combine into the GCN’s update rule.</p>
 </div>
 </div>
 </div>
@@ -541,7 +541,7 @@ W^{(0)}\)</span> separately, we obtain</p>
 <section id="where-this-is-headed" class="level3">
 <h3 class="anchored" data-anchor-id="where-this-is-headed">Where this is headed</h3>
 <p><span class="math inline">\(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)}\)</span> and <span class="math inline">\(\hat{\mathbf A}\big(\mathbf
-H^{(l)}\mathbf W^{(l)}\big)\)</span> give the same result, because matrix multiplication is associative, so Project 3’s actual implementation is free to pick whichever order costs less to compute. The project implements a small GCN and trains it, with the Karate Club graph in place of <span class="math inline">\(P_4\)</span>, using the <code>Tensor</code> and <code>backward()</code> you built in Project 2.</p>
+H^{(l)}\mathbf W^{(l)}\big)\)</span> give the same result, because matrix multiplication is associative, so Project 3’s implementation is free to pick whichever order costs less to compute. The project implements a small GCN and trains it, with the Karate Club graph in place of <span class="math inline">\(P_4\)</span>, using the <code>Tensor</code> and <code>backward()</code> you built in Project 2.</p>
 <p>There is one detail we’ve been treating intuitively without proof. Does the architecture we’ve built here, with a learned weight matrix and a nonlinearity, still satisfy the permutation-equivariance property that <a href="#sec-message-passing" class="quarto-xref"><span>Section 8.1</span></a> asked for? <a href="#sec-gcn-equivariance" class="quarto-xref"><span>Section 8.4</span></a> answers that question.</p>
 <p><strong>Self-check:</strong> you should be able to define and use each of these: the GCN layer. You should be able to state the GCN layer formula <span class="math inline">\(\mathbf H^{(l+1)} =
 \sigma(\hat{\mathbf A}\mathbf H^{(l)}\mathbf W^{(l)})\)</span>, identify which part is <span class="math inline">\(\operatorname{AGGREGATE}\)</span> and which is <span class="math inline">\(\operatorname{UPDATE}\)</span>, check the shapes of each factor given <span class="math inline">\(N\)</span>, <span class="math inline">\(d_l\)</span>, and <span class="math inline">\(d_{l+1}\)</span>, and, given a small graph, a feature matrix, and a weight matrix, compute one full forward pass by hand.</p>
@@ -629,7 +629,7 @@ H'^{(l)} = \mathbf P\mathbf H^{(l)}\)</span>. Then</p>
 <!-- CHECKLIST (Section 4 prose draft)
   [x] Preliminary lemma: Atilde relabels correctly (Atilde' = P Atilde P^T), proved via
       PIP^T=I rather than asserted -- earns the "self-loops don't break equivariance" claim
-      instead of hand-waving it, closing the one genuine gap between sec-invariance-
+      instead of hand-waving it, closing the one gap between sec-invariance-
       equivariance's proof (plain A, D) and this module's self-loop A/D
   [x] Explicitly states this reduces to reapplying sec-invariance-equivariance's own argument
       verbatim to Atilde/Dtilde rather than re-deriving Ahat'=P Ahat P^T from scratch --
@@ -827,7 +827,7 @@ Tip
       explicit "Challenge (ungraded)" title, since no custom Challenge CSS/SCSS exists yet in
       the project (_quarto.yml still has the theme:cosmo placeholder comment "replace with
       custom WCAG-AA SCSS before publishing") -- renders correctly today as a tip callout, and
-      picks up custom styling automatically once/if that SCSS is written. First actual use of
+      picks up custom styling automatically once/if that SCSS is written. First use of
       the Ungraded Challenge format; matches its design rules (one paragraph of context + a
       precise task, no solution given, pose as a
       construction task not a reading task, completable with tools already in hand -- Project
@@ -835,8 +835,8 @@ Tip
   [x] Module recap covers all six sections by name, one clause each, ending on the challenge as
       a forward-looking close rather than a flat summary
   [x] Course recap (this is the last section of the last module): one sentence per module,
-      1 through 6, tying the whole course's arc together -- calibrated as a genuine capstone
-      given this is the actual end of the course's content, not just this module's end,
+      1 through 6, tying the whole course's arc together -- calibrated as a capstone
+      given this is the end of the course's content, not just this module's end,
       matching the weight (without extra length) that seemed warranted
   [x] Self-check covers the attention formula, the AGGREGATE-validity point, and the
       Transformer connection
