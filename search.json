@@ -593,5 +593,302 @@
       "Written Homework",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Written Homework 1</span>"
     ]
+  },
+  {
+    "objectID": "homework/hw2.html",
+    "href": "homework/hw2.html",
+    "title": "10  Written Homework 2",
+    "section": "",
+    "text": "10.1 Problem 1 (9 points): The MSE gradient and one step downhill\nWhat this assignment practices: Modules 2 and 3 together. From Module 2: the mean squared error gradient and a hand-computed gradient descent step, and the chain rule extended one link further than the notes, through a ReLU-activated unit, as a first taste of what Module 4 will automate. From Module 3: the two-layer feedforward forward pass (linear \\(\\to\\) ReLU \\(\\to\\) linear); softmax with the subtract-the-max stability trick and cross-entropy; the fact that a network with no activation collapses to a single affine map; and the Universal Approximation Theorem. Every problem can be done by hand, and every answer is a specific number, vector, matrix, or short written justification.\nHow your answers should look. Show your steps, not just final answers. For the computational problems, a grader should be able to follow each line. For the algebraic argument in Problem 5(a), aim for the level of detail modeled by the “collapse” argument in the Module 3 notes: state each step and why it’s valid (e.g. which algebraic property lets you regroup terms), not just a chain of symbols. Unless a problem says otherwise, round decimals to three significant figures and use \\(e \\approx 2.71828\\).\nThree data points (in some convenient rescaled units): \\[(x_1, y_1) = (1, 3), \\qquad (x_2, y_2) = (2, 5), \\qquad (x_3, y_3) = (3, 4).\\] The model is the one-feature linear predictor \\(\\hat{y} = wx + b\\), with mean squared error \\[L(w, b) = \\frac{1}{3}\\sum_{i=1}^3 (w x_i + b - y_i)^2.\\]",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw2.html#problem-1-9-points-the-mse-gradient-and-one-step-downhill",
+    "href": "homework/hw2.html#problem-1-9-points-the-mse-gradient-and-one-step-downhill",
+    "title": "10  Written Homework 2",
+    "section": "",
+    "text": "At \\((w, b) = (1, 1)\\), compute the three predictions \\(\\hat{y}_i\\), the three residuals \\(r_i = \\hat{y}_i - y_i\\), and the gradient \\(\\nabla L = \\left(\\dfrac{\\partial\nL}{\\partial w}, \\dfrac{\\partial L}{\\partial b}\\right)\\).\nUsing a learning rate \\(\\alpha = 0.3\\), take one gradient descent step from \\((w, b) = (1, 1)\\) to find \\((w_1, b_1)\\).\nIn one sentence, using the residuals from part (a), explain why both components of \\(\\nabla L\\) came out negative.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw2.html#problem-2-10-points-a-composed-gradient-chaining-through-a-relu",
+    "href": "homework/hw2.html#problem-2-10-points-a-composed-gradient-chaining-through-a-relu",
+    "title": "10  Written Homework 2",
+    "section": "10.2 Problem 2 (10 points): A composed gradient — chaining through a ReLU",
+    "text": "10.2 Problem 2 (10 points): A composed gradient — chaining through a ReLU\nConsider a tiny one-hidden-unit network taking a scalar input \\(x\\): a linear layer, a ReLU, a second linear layer, a sigmoid, and binary cross-entropy, \\[z_1 = w_1 x + b_1, \\quad h = \\operatorname{ReLU}(z_1), \\quad z_2 = w_2 h + b_2,\n\\quad p = \\sigma(z_2), \\quad L = -\\bigl[y\\log p + (1-y)\\log(1-p)\\bigr].\\] This is the same shape of computation as the two-layer network in the Module 3 notes, just with a single hidden unit and a scalar input so it stays tractable by hand, and it is exactly the kind of chain Module 4’s autodiff engine will walk automatically. Take \\[x = 2, \\quad w_1 = 1, \\quad b_1 = -1, \\quad w_2 = 2, \\quad b_2 = -3, \\quad y = 1.\\]\n\nCompute \\(z_1\\), \\(h\\), \\(z_2\\), and \\(p\\).\nCompute \\(L\\).\nThe Module 2 notes show that for the sigmoid/cross-entropy pair, \\(\\dfrac{\\partial L}{\\partial z_2} = p - y\\). Use this to evaluate \\(\\partial L /\n\\partial z_2\\) numerically — you do not need to re-derive it.\nChain \\(\\partial L/\\partial z_2\\) backward through the second linear layer and the ReLU to find \\(\\partial L/\\partial h\\), then \\(\\partial L/\\partial z_1\\), and finally \\(\\partial L/\\partial w_1 = \\dfrac{\\partial L}{\\partial z_1}\\cdot\n\\dfrac{\\partial z_1}{\\partial w_1}\\). State each local derivative you use (\\(\\partial z_2/\\partial h\\), \\(\\partial h/\\partial z_1\\), \\(\\partial z_1/\\partial\nw_1\\)) explicitly before multiplying.\nSuppose instead \\(b_1\\) had been \\(-5\\) (so \\(z_1 &lt; 0\\)). In one sentence, explain what happens to \\(\\partial L/\\partial w_1\\) in that case, and name the Module 3 phenomenon this illustrates.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw2.html#problem-3-8-points-a-forward-pass-by-hand",
+    "href": "homework/hw2.html#problem-3-8-points-a-forward-pass-by-hand",
+    "title": "10  Written Homework 2",
+    "section": "10.3 Problem 3 (8 points): A forward pass by hand",
+    "text": "10.3 Problem 3 (8 points): A forward pass by hand\nTake the two-layer network \\(f(\\mathbf{x}) = \\mathbf{W}_2\\,\n\\operatorname{ReLU}(\\mathbf{W}_1 \\mathbf{x} + \\mathbf{b}_1) + \\mathbf{b}_2\\) with \\[\\mathbf{x} = \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}, \\qquad\n\\mathbf{W}_1 = \\begin{pmatrix} 1 & 2 \\\\ 2 & -1 \\end{pmatrix}, \\qquad\n\\mathbf{b}_1 = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}, \\qquad\n\\mathbf{W}_2 = \\begin{pmatrix} 1 & -1 \\\\ 2 & 1 \\end{pmatrix}, \\qquad\n\\mathbf{b}_2 = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}.\\]\n\nCompute the pre-activations \\(\\mathbf{z}_1 = \\mathbf{W}_1\\mathbf{x} + \\mathbf{b}_1\\).\nCompute the hidden activations \\(\\mathbf{h} = \\operatorname{ReLU}(\\mathbf{z}_1)\\).\nCompute the output \\(\\mathbf{z}_2 = \\mathbf{W}_2\\mathbf{h} + \\mathbf{b}_2\\).\nState the network’s width (the dimension of \\(\\mathbf{h}\\)) and depth (the number of linear layers), and the shape of the output.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw2.html#problem-4-8-points-softmax-and-cross-entropy",
+    "href": "homework/hw2.html#problem-4-8-points-softmax-and-cross-entropy",
+    "title": "10  Written Homework 2",
+    "section": "10.4 Problem 4 (8 points): Softmax and cross-entropy",
+    "text": "10.4 Problem 4 (8 points): Softmax and cross-entropy\nA three-tier classifier (cheap / mid / expensive) produces the logits \\[\\mathbf{z} = (1,\\ 3,\\ 0).\\]\n\nApply the subtract-the-max stability trick: state the constant \\(c\\) you subtract and the resulting shifted logits.\nCompute the softmax probabilities \\(\\mathbf{p} = \\operatorname{softmax}(\\mathbf{z})\\). Check that they sum to (approximately) \\(1\\).\nSuppose the true tier is mid. Compute the cross-entropy loss.\nSuppose instead the true tier were expensive. Compute the new loss, and in one sentence explain why it is larger.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw2.html#problem-5-10-points-without-an-activation-depth-collapses",
+    "href": "homework/hw2.html#problem-5-10-points-without-an-activation-depth-collapses",
+    "title": "10  Written Homework 2",
+    "section": "10.5 Problem 5 (10 points): Without an activation, depth collapses",
+    "text": "10.5 Problem 5 (10 points): Without an activation, depth collapses\n\nLet \\(\\sigma\\) be the identity function, \\(\\sigma(\\mathbf{z}) = \\mathbf{z}\\). Starting from \\(f(\\mathbf{x}) = \\mathbf{W}_2\\,\\sigma(\\mathbf{W}_1\\mathbf{x} +\n\\mathbf{b}_1) + \\mathbf{b}_2\\), show that \\(f\\) reduces to a single affine map \\(f(\\mathbf{x}) = \\mathbf{W}'\\mathbf{x} + \\mathbf{b}'\\), and give \\(\\mathbf{W}'\\) and \\(\\mathbf{b}'\\) in terms of \\(\\mathbf{W}_1, \\mathbf{b}_1, \\mathbf{W}_2, \\mathbf{b}_2\\).\nUsing the specific matrices \\(\\mathbf{W}_1, \\mathbf{b}_1, \\mathbf{W}_2,\n\\mathbf{b}_2\\) from Problem 3, compute the collapsed \\(\\mathbf{W}'\\) and \\(\\mathbf{b}'\\).\nEvaluate the collapsed model \\(\\mathbf{W}'\\mathbf{x} + \\mathbf{b}'\\) at \\(\\mathbf{x} = (1, -1)\\) from Problem 3. Then compute what the no-activation output \\(\\mathbf{W}_2 \\mathbf{z}_1 + \\mathbf{b}_2\\) would be directly, using the \\(\\mathbf{z}_1\\) you already found in Problem 3(a), and confirm the two agree. Finally, in one sentence, explain why this differs from the \\(\\mathbf{z}_2\\) you computed in Problem 3(c).",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw2.html#problem-6-5-points-why-bother-and-what-changes",
+    "href": "homework/hw2.html#problem-6-5-points-why-bother-and-what-changes",
+    "title": "10  Written Homework 2",
+    "section": "10.6 Problem 6 (5 points): Why bother, and what changes",
+    "text": "10.6 Problem 6 (5 points): Why bother, and what changes\n\nState the Universal Approximation Theorem informally, in one or two sentences.\nName one thing the theorem does not guarantee.\nIn one or two sentences, explain why the gradient descent optimizer you built in Project 1 can be reused, unchanged, to train the two-layer network of Problem 3, even though it has far more parameters than the single linear model of Module 1.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Written Homework 2</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html",
+    "href": "homework/hw3.html",
+    "title": "11  Written Homework 3",
+    "section": "",
+    "text": "11.1 Problem 1 (7 points): Why we can’t just differentiate by hand\nWhat this assignment practices: the full arc of Module 4: why symbolic and numerical differentiation don’t scale to networks with many parameters; the computational graph (value nodes, operation nodes, source/sink nodes, topological order); the cost trade-off between forward-mode and reverse-mode automatic differentiation; the Tensor fields and closures behind _backward, including the local-gradient recipes for +, elementwise *, and ReLU, and why a reused value accumulates its gradient; the matrix-multiplication gradient theorem; and the pieces backward() assembles — sum reduction, the fused log-softmax/cross-entropy gradient, and the reverse-topological-order traversal. Every problem can be done by hand, and every answer is a specific number, vector, matrix, or short written justification.\nHow your answers should look. Show your steps, not just final answers. For the computational problems, a grader should be able to follow each line. For the short-answer parts, aim for the level of detail modeled by the notes’ self-check prompts: a precise sentence or two that states the key idea and why it’s true, not just a restated definition.\nConsider a two-layer network with \\(\\mathbf W_1 \\in \\mathbb R^{4\\times3}\\), \\(\\mathbf b_1 \\in \\mathbb R^4\\), \\(\\mathbf W_2 \\in \\mathbb R^{2\\times4}\\), \\(\\mathbf\nb_2 \\in \\mathbb R^2\\).",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html#problem-1-7-points-why-we-cant-just-differentiate-by-hand",
+    "href": "homework/hw3.html#problem-1-7-points-why-we-cant-just-differentiate-by-hand",
+    "title": "11  Written Homework 3",
+    "section": "",
+    "text": "State the total number of scalar parameters \\(N\\) in this network.\nUsing numerical differentiation with the forward-difference formula (one perturbation per parameter), how many extra evaluations of the loss are needed to estimate the full gradient, beyond the one evaluation you’d run anyway?\nThe more accurate central-difference version uses two evaluations per parameter instead of one. How many extra evaluations does that require here?\nSymbolic differentiation produces an exact derivative formula, unlike numerical differentiation. In one or two sentences, explain why it still doesn’t scale to a network like this one (or a much larger one) — what specifically goes wrong as you compose more operations?",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html#problem-2-8-points-reading-a-computational-graph",
+    "href": "homework/hw3.html#problem-2-8-points-reading-a-computational-graph",
+    "title": "11  Written Homework 3",
+    "section": "11.2 Problem 2 (8 points): Reading a computational graph",
+    "text": "11.2 Problem 2 (8 points): Reading a computational graph\nConsider the function \\(y = \\operatorname{ReLU}(x_1 x_2 + x_3)\\), built from three inputs \\(x_1, x_2, x_3\\) as \\(u = x_1 x_2\\) (multiply), \\(v = u + x_3\\) (add), \\(y = \\operatorname{ReLU}(v)\\).\n\nList every value node and every operation node in this computational graph.\nIdentify the source nodes and the sink node.\nGive one valid topological order for the value nodes.\nIn one sentence, explain why a computational graph having a cycle would make it impossible to find a topological order, and why that would break the idea of a “forward pass.”",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html#problem-3-8-points-forward-mode-and-why-it-doesnt-scale-either",
+    "href": "homework/hw3.html#problem-3-8-points-forward-mode-and-why-it-doesnt-scale-either",
+    "title": "11  Written Homework 3",
+    "section": "11.3 Problem 3 (8 points): Forward-mode, and why it doesn’t scale either",
+    "text": "11.3 Problem 3 (8 points): Forward-mode, and why it doesn’t scale either\nUsing the graph from Problem 2 (\\(u = x_1x_2\\), \\(v = u+x_3\\), \\(y =\n\\operatorname{ReLU}(v)\\)), take \\(x_1 = 3\\), \\(x_2 = -1\\), \\(x_3 = 5\\).\n\nCompute the forward values \\(u\\), \\(v\\), and \\(y\\).\nUsing forward-mode automatic differentiation in the direction \\(\\dot x_1 =\n1\\), \\(\\dot x_2 = 0\\), \\(\\dot x_3 = 0\\) (perturbing only \\(x_1\\)), compute \\(\\dot u\\), \\(\\dot v\\), and \\(\\dot y\\) in order, stating the local derivative you use at each step. What is \\(\\partial y/\\partial x_1\\)?\nHow many total forward-mode sweeps (with different chosen directions) would you need to assemble the full gradient \\((\\partial y/\\partial x_1,\\\n\\partial y/\\partial x_2,\\ \\partial y/\\partial x_3)\\)?\nIn one or two sentences, explain why reverse-mode gets all three of those partial derivatives from a single backward sweep, and state the general rule for which mode is cheaper (in terms of the number of inputs versus outputs) — this is exactly why Project 2’s Tensor.backward() implements reverse-mode only.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html#problem-4-9-points-a-tensor-chain-by-hand",
+    "href": "homework/hw3.html#problem-4-9-points-a-tensor-chain-by-hand",
+    "title": "11  Written Homework 3",
+    "section": "11.4 Problem 4 (9 points): A Tensor chain, by hand",
+    "text": "11.4 Problem 4 (9 points): A Tensor chain, by hand\nLet \\(p = 2\\) and \\(q = 3\\). Build the chain \\(r = p \\cdot q\\) (multiply), \\(s = r +\np\\) (add — notice \\(p\\) is reused here), \\(\\text{out} = \\operatorname{ReLU}(s)\\).\n\nCompute the forward values \\(r\\), \\(s\\), and \\(\\text{out}\\).\nRun backward() by hand, seeding \\(\\overline{\\text{out}} = 1\\). State the local derivative used at each step, and report \\(\\bar s\\), then \\(\\bar r\\), then both contributions to \\(\\bar p\\) (one from each operation that uses it) and \\(\\bar q\\).\n\\(p\\) appears in two different operations. In one or two sentences, explain why its final gradient is the sum of two separate contributions, rather than just the contribution from one of the two operations, and connect this to why _backward closures use += rather than =.\nConfirm your answer to (b) directly: write \\(\\text{out}\\) as a single formula in \\(p\\) and \\(q\\) (using the fact that \\(s&gt;0\\) here, so ReLU is just the identity), and differentiate it directly with respect to \\(p\\) and \\(q\\).",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html#problem-5-10-points-the-matrix-multiplication-gradient",
+    "href": "homework/hw3.html#problem-5-10-points-the-matrix-multiplication-gradient",
+    "title": "11  Written Homework 3",
+    "section": "11.5 Problem 5 (10 points): The matrix-multiplication gradient",
+    "text": "11.5 Problem 5 (10 points): The matrix-multiplication gradient\nLet \\[\\mathbf A = \\begin{pmatrix} 1&2\\\\0&1 \\end{pmatrix}, \\qquad\n\\mathbf B = \\begin{pmatrix} 2&0\\\\1&3 \\end{pmatrix},\\] the same matrices from the notes’ worked example, and suppose the rest of the graph hands back \\(\\bar{\\mathbf C} = \\begin{pmatrix} 1&-1\\\\2&0 \\end{pmatrix}\\).\n\nCompute \\(\\mathbf C = \\mathbf{AB}\\).\nUsing the theorem \\(\\bar{\\mathbf A} = \\bar{\\mathbf C}\\mathbf B^\\top\\), \\(\\bar{\\mathbf B} = \\mathbf A^\\top\\bar{\\mathbf C}\\), compute \\(\\bar{\\mathbf A}\\) and \\(\\bar{\\mathbf B}\\), showing your work.\nNow consider the general (rectangular) case: \\(\\mathbf A \\in \\mathbb\nR^{5\\times3}\\), \\(\\mathbf B \\in \\mathbb R^{3\\times7}\\), so \\(\\mathbf C =\n\\mathbf{AB} \\in \\mathbb R^{5\\times7}\\) and \\(\\bar{\\mathbf C}\\) has that same shape. Using only shape-matching (no formula recall), state the shape \\(\\bar{\\mathbf A}\\) must have, and show that \\(\\bar{\\mathbf C}\\mathbf B^\\top\\) is the only order that produces a matrix of that shape — specifically, check that the alternative \\(\\mathbf B^\\top\\bar{\\mathbf C}\\) isn’t even a valid matrix product for these shapes.\nA linear layer computes \\(\\mathbf z = \\mathbf W\\mathbf x + \\mathbf b\\) with \\(\\mathbf W \\in \\mathbb R^{3\\times2}\\) and \\(\\mathbf x = (2,\\ 1)^\\top \\in \\mathbb\nR^2\\). Suppose \\(\\bar{\\mathbf z} = (1,\\ -2,\\ 0)^\\top\\). Treating \\(\\mathbf x\\) as a \\(2\\times1\\) matrix, compute \\(\\bar{\\mathbf W} = \\bar{\\mathbf z}\\mathbf x^\\top\\) (an outer product), and state its shape.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw3.html#problem-6-8-points-sum-reduction-the-fused-loss-gradient-and-traversal-order",
+    "href": "homework/hw3.html#problem-6-8-points-sum-reduction-the-fused-loss-gradient-and-traversal-order",
+    "title": "11  Written Homework 3",
+    "section": "11.6 Problem 6 (8 points): Sum reduction, the fused loss gradient, and traversal order",
+    "text": "11.6 Problem 6 (8 points): Sum reduction, the fused loss gradient, and traversal order\n\nState, in words or a formula, the backward rule for a sum reduction \\(c =\n\\sum_i a_i\\): if the upstream gradient is \\(\\bar c\\), what is \\(\\bar a_i\\) for each entry \\(a_i\\)?\nA three-class model has softmax output \\(\\mathbf p = (0.1,\\ 0.7,\\ 0.2)\\) and true one-hot label \\(\\mathbf y = (0,\\ 0,\\ 1)\\). Using the fused log-softmax/ cross-entropy gradient \\(\\nabla_{\\mathbf z} L = \\mathbf p - \\mathbf y\\), compute \\(\\bar{\\mathbf z}\\).\nbackward() must call every node’s _backward in the reverse of a topological order, not just any order. In one or two sentences, state the precise invariant this guarantees (about what a node’s .grad holds by the time its own _backward runs), and explain why that invariant is what makes the computed gradients correct.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Written Homework 3</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html",
+    "href": "homework/hw4.html",
+    "title": "12  Written Homework 4",
+    "section": "",
+    "text": "12.1 Problem 1 (6 points): Graphs as data\nWhat this assignment practices: the full arc of Module 5: the adjacency matrix \\(\\mathbf A\\) and node feature matrix \\(\\mathbf X\\); the degree matrix \\(\\mathbf D\\) and graph Laplacian \\(\\mathbf L = \\mathbf D - \\mathbf A\\), including the quadratic-form argument for positive semidefiniteness; the normalized adjacency matrix \\(\\hat{\\mathbf A} = \\mathbf D^{-1/2}\\mathbf A\\mathbf D^{-1/2}\\), the exact preprocessing step Project 3 implements; the two requirements a graph operation must satisfy (consistency under relabeling, robustness to a varying number of neighbors); permutation matrices and relabeling, \\(\\mathbf A \\to \\mathbf{PAP}^\\top\\), \\(\\mathbf X \\to \\mathbf{PX}\\); and permutation invariance and equivariance. Every problem can be done by hand, and every answer is a specific number, vector, matrix, or short written justification.\nHow your answers should look. Show your steps, not just final answers. For the computational problems, a grader should be able to follow each line. Most problems build on the 4-node path graph \\(P_4\\) (nodes \\(1\\)–\\(2\\)–\\(3\\)–\\(4\\), edges \\(\\{1,2\\}, \\{2,3\\}, \\{3,4\\}\\)) from the notes, sometimes with a small modification stated explicitly in the problem — this lets you check your intermediate work against the notes as you go. For \\(1/\\sqrt2\\)-type entries, either the exact radical form or a three-significant-figure decimal (\\(\\approx 0.707\\)) is fine unless a part says otherwise.\nSuppose each node of \\(P_4\\) carries two features instead of one: an activity score (as in the notes) and a recency score.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html#problem-1-6-points-graphs-as-data",
+    "href": "homework/hw4.html#problem-1-6-points-graphs-as-data",
+    "title": "12  Written Homework 4",
+    "section": "",
+    "text": "node\nactivity\nrecency\n\n\n\n\n1\n2\n1\n\n\n2\n5\n4\n\n\n3\n5\n2\n\n\n4\n1\n3\n\n\n\n\nWrite down the adjacency matrix \\(\\mathbf A\\) for \\(P_4\\).\nWrite down the node feature matrix \\(\\mathbf X\\) for the table above, and state its shape (the values of \\(N\\) and \\(d\\)).\nNodes \\(1\\) and \\(4\\) have the same degree in \\(P_4\\) (both are endpoints of the path), but their feature rows in \\(\\mathbf X\\) are different. In one or two sentences, explain why this is possible — that is, why doesn’t \\(\\mathbf A\\) place any constraint on the values in \\(\\mathbf X\\)?",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html#problem-2-9-points-degree-and-the-graph-laplacian-on-a-cycle",
+    "href": "homework/hw4.html#problem-2-9-points-degree-and-the-graph-laplacian-on-a-cycle",
+    "title": "12  Written Homework 4",
+    "section": "12.2 Problem 2 (9 points): Degree and the graph Laplacian, on a cycle",
+    "text": "12.2 Problem 2 (9 points): Degree and the graph Laplacian, on a cycle\nAdd one edge to \\(P_4\\): connect node \\(4\\) back to node \\(1\\). This turns the path into the 4-node cycle \\(C_4\\), with edge set \\(\\{1,2\\},\\{2,3\\},\\{3,4\\},\\{4,1\\}\\).\n\nWrite down the adjacency matrix \\(\\mathbf A'\\) for \\(C_4\\).\nCompute the degree matrix \\(\\mathbf D'\\). (You should find every node has the same degree — unlike \\(P_4\\).)\nCompute the Laplacian \\(\\mathbf L' = \\mathbf D' - \\mathbf A'\\), and check that every row sums to zero.\nLet \\(\\mathbf x = (3,\\ 1,\\ 4,\\ 1)\\). Compute the quadratic form \\(\\mathbf\nx^\\top \\mathbf L' \\mathbf x\\), using both of these methods, and check they agree: (i) the sum-over-edges formula \\(\\sum_{\\{i,j\\}\\in E}(x_i - x_j)^2\\), and\n\n\ndirect matrix multiplication, \\(\\mathbf x^\\top(\\mathbf L'\\mathbf x)\\).",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html#problem-3-9-points-normalizing-the-operators-path-vs.-cycle",
+    "href": "homework/hw4.html#problem-3-9-points-normalizing-the-operators-path-vs.-cycle",
+    "title": "12  Written Homework 4",
+    "section": "12.3 Problem 3 (9 points): Normalizing the operators — path vs. cycle",
+    "text": "12.3 Problem 3 (9 points): Normalizing the operators — path vs. cycle\n\nFor \\(P_4\\) itself (\\(\\mathbf D = \\operatorname{diag}(1,2,2,1)\\), from the notes), compute \\(\\mathbf D^{-1/2}\\) and the normalized adjacency matrix \\(\\hat{\\mathbf A} =\n\\mathbf D^{-1/2}\\mathbf A\\mathbf D^{-1/2}\\).\nFor the cycle \\(C_4\\) from Problem 2 (\\(\\mathbf D' = \\operatorname{diag}(2,2,2,2)\\)), compute \\(\\mathbf D'^{-1/2}\\) and the normalized adjacency matrix \\(\\hat{\\mathbf A}' =\n\\mathbf D'^{-1/2}\\mathbf A'\\mathbf D'^{-1/2}\\).\nIn part (b), \\(\\hat{\\mathbf A}'\\) turns out to be a single constant times \\(\\mathbf A'\\) itself, but in part (a), \\(\\hat{\\mathbf A}\\) is not a constant multiple of \\(\\mathbf A\\) (different entries get scaled by different amounts, \\(1/\\sqrt2\\) vs. \\(1/2\\)). Referencing the degree matrices \\(\\mathbf D\\) and \\(\\mathbf\nD'\\), explain in one or two sentences why a graph where every node has the same degree makes normalization reduce to uniform scaling, and why \\(P_4\\) doesn’t have that property.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html#problem-4-7-points-why-a-position-based-rule-fails",
+    "href": "homework/hw4.html#problem-4-7-points-why-a-position-based-rule-fails",
+    "title": "12  Written Homework 4",
+    "section": "12.4 Problem 4 (7 points): Why a position-based rule fails",
+    "text": "12.4 Problem 4 (7 points): Why a position-based rule fails\n\nState, in your own words, the two properties any operation on graph data must satisfy (Section “Specializing to the Domain” of the notes).\nConsider \\(P_4\\) with the activity feature vector \\(\\mathbf x = (2,\\ 5,\\ 5,\\\n1)^\\top\\) from the notes. Someone proposes the following rule for updating node \\(2\\)’s value: take node \\(2\\)’s own feature and add twice the feature of node \\(2\\)’s lowest-numbered neighbor.\nNode \\(2\\)’s neighbors are nodes \\(1\\) and \\(3\\). Applying the rule as stated (lowest-numbered neighbor is node \\(1\\)), compute the updated value for node \\(2\\).\n\n\nNow relabel the graph using the swap-\\(1\\)-and-\\(4\\) permutation from Section “Permutations and Symmetry” of the notes (node \\(1 \\leftrightarrow\\) node \\(4\\); nodes \\(2\\) and \\(3\\) keep their names). This changes no connections and no feature values, only the numbers used to refer to the nodes. Under the new labels, what are node \\(2\\)’s neighbors now called, and which one is now lowest-numbered?\nApplying the same rule under the new labeling, compute the updated value for (the node still called) \\(2\\).\nNode \\(2\\)’s neighbors, and their feature values, haven’t changed between (i) and (iii) — only the names have. In one or two sentences, explain why the rule nonetheless gave two different answers, and what this tells you about whether the rule is well-defined on the graph itself.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html#problem-5-9-points-a-different-permutation-reversing-p_4",
+    "href": "homework/hw4.html#problem-5-9-points-a-different-permutation-reversing-p_4",
+    "title": "12  Written Homework 4",
+    "section": "12.5 Problem 5 (9 points): A different permutation — reversing \\(P_4\\)",
+    "text": "12.5 Problem 5 (9 points): A different permutation — reversing \\(P_4\\)\nLet \\(\\mathbf P\\) be the permutation that reverses the order of all four positions: \\(1 \\leftrightarrow 4\\) and \\(2 \\leftrightarrow 3\\), simultaneously.\n\nWrite down \\(\\mathbf P\\) as a matrix, and confirm it satisfies the definition of a permutation matrix.\nCompute \\(\\mathbf{Px}\\) for the activity feature vector \\(\\mathbf x = (2,\\ 5,\\\n5,\\ 1)^\\top\\).\nCompute \\(\\mathbf{PAP}^\\top\\) for \\(P_4\\)’s adjacency matrix \\(\\mathbf A\\), showing your work. (Unlike the swap-\\(1\\)-and-\\(4\\) example in the notes, you should find this equals \\(\\mathbf A\\) exactly, not just a relabeled-looking version of it.)\nSection “Permutations and Symmetry” of the notes found \\(\\mathbf{PAP}^\\top \\ne\n\\mathbf A\\) for the swap-\\(1\\)-and-\\(4\\) permutation, but part (c) found \\(\\mathbf{PAP}^\\top = \\mathbf A\\) exactly for this reversal permutation. In one or two sentences, explain what it is about \\(P_4\\)’s shape that lets this particular relabeling leave \\(\\mathbf A\\) completely unchanged.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw4.html#problem-6-10-points-checking-invariance-and-equivariance-directly",
+    "href": "homework/hw4.html#problem-6-10-points-checking-invariance-and-equivariance-directly",
+    "title": "12  Written Homework 4",
+    "section": "12.6 Problem 6 (10 points): Checking invariance and equivariance directly",
+    "text": "12.6 Problem 6 (10 points): Checking invariance and equivariance directly\nUse \\(P_4\\), the activity feature vector \\(\\mathbf x = (2,\\ 5,\\ 5,\\ 1)^\\top\\), and the reversal permutation \\(\\mathbf P\\) from Problem 5.\n\nWrite down the precise definitions of permutation invariance and permutation equivariance (as formulas).\nLet \\(f(\\mathbf X, \\mathbf A) = \\mathbf 1^\\top\\mathbf X\\) (the sum of all the node features — a graph-level statistic). Compute \\(f(\\mathbf X, \\mathbf A)\\) and \\(f(\\mathbf{PX}, \\mathbf{PAP}^\\top)\\), and confirm \\(f\\) is permutation invariant on this example.\nLet \\(F(\\mathbf X, \\mathbf A) = \\mathbf{Ax}\\) (the raw, un-normalized neighbor sum from Section “Normalizing the Operators” — the notes already compute \\(\\mathbf{Ax} = (5,\\ 7,\\ 6,\\ 5)^\\top\\) for this \\(\\mathbf x\\)). Using \\(\\mathbf{PAP}^\\top = \\mathbf A\\) from Problem 5(c), compute \\(F(\\mathbf{PX},\n\\mathbf{PAP}^\\top) = \\mathbf A(\\mathbf{Px})\\) and \\(\\mathbf P\\,F(\\mathbf X,\n\\mathbf A) = \\mathbf P(\\mathbf{Ax})\\) separately, and confirm they’re equal — i.e., that \\(F\\) is permutation equivariant on this example.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Written Homework 4</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw5.html",
+    "href": "homework/hw5.html",
+    "title": "13  Written Homework 5",
+    "section": "",
+    "text": "13.1 Problem 1 (8 points): Message passing — the general pattern\nWhat this assignment practices: the full arc of Module 6: the UPDATE/AGGREGATE decomposition of a message-passing layer and precisely which facts \\(\\operatorname{AGGREGATE}\\) is and isn’t allowed to depend on; self-loops and the self-loop normalized adjacency matrix \\(\\hat{\\mathbf A}\\); a full GCN layer forward pass; permutation equivariance, verified concretely on a relabeled graph; and the semi-supervised training loss, including how far gradient actually reaches through a stack of GCN layers. Every problem can be done by hand, and every answer is a specific number, vector, matrix, or short written justification.\nHow your answers should look. Show your steps, not just final answers. For the computational problems, a grader should be able to follow each line. Every problem builds on the 4-node path graph \\(P_4\\) (nodes \\(1\\)–\\(2\\)–\\(3\\)–\\(4\\), edges \\(\\{1,2\\}, \\{2,3\\}, \\{3,4\\}\\)) from the notes, so you can check your intermediate work against the notes as you go. For \\(1/\\sqrt2\\)-type entries, either the exact radical form or a three-significant-figure decimal is fine unless a part says otherwise.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Written Homework 5</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw5.html#problem-1-8-points-message-passing-the-general-pattern",
+    "href": "homework/hw5.html#problem-1-8-points-message-passing-the-general-pattern",
+    "title": "13  Written Homework 5",
+    "section": "",
+    "text": "State the general \\(\\operatorname{UPDATE}\\)/\\(\\operatorname{AGGREGATE}\\) decomposition of a message-passing layer (the formula for \\(\\mathbf\nh_u^{(k)}\\) in terms of \\(\\mathbf h_u^{(k-1)}\\) and the neighborhood \\(N(u)\\)).\nTwo students propose rules for combining node \\(u\\)’s neighbors’ features. For each rule, state whether it’s a legal \\(\\operatorname{AGGREGATE}\\) step, and justify your answer in one or two sentences.\n\n\nRule A: weight each neighbor \\(v\\)’s contribution by \\(1/\\deg(v)\\) (a plain average, instead of \\(\\hat{\\mathbf A}\\)’s \\(1/\\sqrt{\\deg(u)\\deg(v)}\\) weighting).\nRule B: weight each neighbor by \\(1/j\\), where \\(j\\) is how many neighbors have a smaller node number than \\(v\\) (so the neighbor with the smallest number gets weight \\(1\\), the next-smallest gets weight \\(1/2\\), and so on).",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Written Homework 5</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw5.html#problem-2-10-points-self-loops-and-degree-normalization",
+    "href": "homework/hw5.html#problem-2-10-points-self-loops-and-degree-normalization",
+    "title": "13  Written Homework 5",
+    "section": "13.2 Problem 2 (10 points): Self-loops and degree normalization",
+    "text": "13.2 Problem 2 (10 points): Self-loops and degree normalization\n\nFor \\(P_4\\), compute \\(\\tilde{\\mathbf A} = \\mathbf A + \\mathbf I\\) and \\(\\tilde{\\mathbf D}\\).\nCompute the self-loop normalized adjacency matrix \\(\\hat{\\mathbf A} =\n\\tilde{\\mathbf D}^{-1/2}\\tilde{\\mathbf A}\\tilde{\\mathbf D}^{-1/2}\\).\nLet \\(\\mathbf x = (4,\\ 1,\\ 3,\\ 6)^\\top\\). Compute \\(\\hat{\\mathbf A}\\mathbf\nx\\), showing the computation for entry \\(1\\) explicitly before giving the full vector.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Written Homework 5</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw5.html#problem-3-11-points-a-full-gcn-forward-pass",
+    "href": "homework/hw5.html#problem-3-11-points-a-full-gcn-forward-pass",
+    "title": "13  Written Homework 5",
+    "section": "13.3 Problem 3 (11 points): A full GCN forward pass",
+    "text": "13.3 Problem 3 (11 points): A full GCN forward pass\nTake \\(P_4\\)’s self-loop \\(\\hat{\\mathbf A}\\) from Problem 2. Let \\[\\mathbf H^{(0)} = \\begin{pmatrix} 1&0 \\\\ 2&1 \\\\ 0&3 \\\\ 1&1 \\end{pmatrix} \\in \\mathbb R^{4\\times2}, \\qquad\n\\mathbf W^{(0)} = \\begin{pmatrix} 1&-1 \\\\ 0&2 \\end{pmatrix} \\in \\mathbb R^{2\\times2}.\\]\n\nState \\(N\\), \\(d_0\\), and \\(d_1\\) (the number of nodes, input features, and output features).\nCompute \\(\\mathbf H^{(0)}\\mathbf W^{(0)}\\).\nCompute \\(\\hat{\\mathbf A}\\mathbf H^{(0)}\\mathbf W^{(0)}\\).\nCompute \\(\\mathbf H^{(1)} = \\operatorname{ReLU}\\big(\\hat{\\mathbf A}\\mathbf H^{(0)}\\mathbf W^{(0)}\\big)\\).",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Written Homework 5</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw5.html#problem-4-11-points-permutation-equivariance-verified-concretely",
+    "href": "homework/hw5.html#problem-4-11-points-permutation-equivariance-verified-concretely",
+    "title": "13  Written Homework 5",
+    "section": "13.4 Problem 4 (11 points): Permutation equivariance, verified concretely",
+    "text": "13.4 Problem 4 (11 points): Permutation equivariance, verified concretely\nLet \\(\\mathbf P\\) be the permutation that swaps nodes \\(2\\) and \\(3\\) (nodes \\(1\\) and \\(4\\) keep their names).\n\nWrite \\(\\mathbf P\\) as a matrix.\nCompute \\(\\mathbf A' = \\mathbf{PAP}^\\top\\) for \\(P_4\\)’s adjacency matrix \\(\\mathbf A\\). (You may relabel the edge list directly, as in the notes, or multiply the matrices out — either way, show your work.)\nCompute the self-loop normalized adjacency matrix \\(\\hat{\\mathbf A}'\\) for the relabeled graph directly (build \\(\\tilde{\\mathbf A}'\\), \\(\\tilde{\\mathbf D}'\\), and \\(\\hat{\\mathbf A}'\\) from \\(\\mathbf A'\\), the same way you did in Problem 2).\nSeparately, compute \\(\\mathbf{P}\\hat{\\mathbf A}\\mathbf P^\\top\\) using \\(\\hat{\\mathbf A}\\) from Problem 2(b) and confirm it matches your answer to part (c), the numeric confirmation of the equivariance property proved in the notes.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Written Homework 5</span>"
+    ]
+  },
+  {
+    "objectID": "homework/hw5.html#problem-5-10-points-semi-supervised-training-and-how-far-a-gcn-reaches",
+    "href": "homework/hw5.html#problem-5-10-points-semi-supervised-training-and-how-far-a-gcn-reaches",
+    "title": "13  Written Homework 5",
+    "section": "13.5 Problem 5 (10 points): Semi-supervised training and how far a GCN reaches",
+    "text": "13.5 Problem 5 (10 points): Semi-supervised training and how far a GCN reaches\nSuppose we train a 2-layer GCN on \\(P_4\\) for node classification, and only node \\(1\\) is labeled: \\(\\mathcal L = \\{1\\}\\).\n\nWrite the semi-supervised loss \\(L\\) for this specific labeled set, using the general formula from the notes.\nFor each of nodes \\(2\\), \\(3\\), and \\(4\\), determine whether that node’s own input features \\(\\mathbf x_v\\) (row \\(v\\) of \\(\\mathbf X = \\mathbf\nH^{(0)}\\)) can affect \\(L\\) at all, through the two aggregation steps a 2-layer network performs. Justify each answer by tracing which nodes’ features feed into node \\(1\\)’s layer-\\(1\\) and layer-\\(2\\) representations. (Hint: first find \\(N(1)\\), node \\(1\\)’s neighborhood including its self-loop, then find the neighborhood of each node in \\(N(1)\\).)\nIf the network had a third layer instead of two, would your answer to part (b) change for node \\(4\\)? Explain in one sentence.",
+    "crumbs": [
+      "Written Homework",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Written Homework 5</span>"
+    ]
   }
 ]
